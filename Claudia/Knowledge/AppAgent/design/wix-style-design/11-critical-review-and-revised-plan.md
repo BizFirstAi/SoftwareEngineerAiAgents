@@ -1,5 +1,7 @@
 # App Studio editor redesign: critical review and revised plan
 
+> **2026-12-11, final.** The owner accepted D1–D4 and approved commercial naming. The final design, architecture, delete-cascade rules, Toolbox sourcing with paging, and build plan are in [`13-final-design-and-architecture.md`](13-final-design-and-architecture.md). The no-capability-lost proof is [`12-capability-retention-matrix.md`](12-capability-retention-matrix.md). This document stays as the review record.
+
 **Date:** 2026-12-11
 **Reviews:** [`09-editor-usability-review-and-redesign.md`](09-editor-usability-review-and-redesign.md), [`10-editor-mockup-v2-mapping.md`](10-editor-mockup-v2-mapping.md), and the mockup [`10-editor-mockup-v2.html`](10-editor-mockup-v2.html), now **v2.1**, restyled on the new App Studio design.
 **Supersedes:** the build order in doc 10, section 4.

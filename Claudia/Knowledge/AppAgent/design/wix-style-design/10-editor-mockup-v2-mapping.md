@@ -1,5 +1,7 @@
 # App Studio editor: mockup v2, mapped to the real model
 
+> **Final design:** [`13-final-design-and-architecture.md`](13-final-design-and-architecture.md) and the matrix [`12-capability-retention-matrix.md`](12-capability-retention-matrix.md). UI names here predate the commercial naming in doc 13, section 5.
+>
 > **2026-12-11 update.** The mockup is now **v2.1**. It is restyled on the new App Studio design (`@bizfirst/ui-patterns` and the `--bf-*` tokens, light and dark), and it uses the live Save and Publish behaviour. The critical review and the **revised build order** are in [`11-critical-review-and-revised-plan.md`](11-critical-review-and-revised-plan.md), which supersedes section 4 below. F16/F17 have reportedly been fixed by the theme programme and need re-verifying. F22 (canvas text unreadable) and F23 (green Layers badges) are new.
 
 **Mockup:** [`10-editor-mockup-v2.html`](10-editor-mockup-v2.html). It is self-contained; open it in a browser.

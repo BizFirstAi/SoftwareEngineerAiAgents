@@ -437,6 +437,26 @@ textarea.inp{height:auto;min-height:72px;padding:8px 12px;resize:vertical;font-f
 .welcome .rows{border-top:1px solid var(--bf-border)}
 .welcome .rows .row{border-bottom:1px solid var(--bf-border);min-height:52px}
 
+.pager{display:flex;align-items:center;justify-content:flex-end;gap:2px;padding:6px 0 2px;font-size:12px;color:var(--bf-text2)}
+.pager span{margin-right:6px}
+.pop .pager{position:sticky;bottom:-12px;background:var(--bf-surface);border-top:1px solid var(--bf-border);padding-bottom:6px}
+.pop{max-height:min(460px,calc(100vh - 160px))!important}
+.pager .ibtn{font-size:16px;line-height:1}
+.wsrow{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 8px;border:0;border-bottom:1px solid var(--bf-border);background:var(--bf-surface);text-align:left;cursor:grab;font-size:13px}
+.wsrow:hover{background:var(--bf-hover)}
+.wsrow small{display:block;color:var(--bf-muted);font-size:12px}
+.wsrow .av{width:24px;height:24px;background:var(--bf-primary-subtle);color:var(--bf-link);display:flex;align-items:center;justify-content:center;flex:none}
+.wsgroup{border-top:1px solid var(--bf-border);margin-top:4px}
+.wsgroup>summary{list-style:none;display:flex;align-items:center;gap:6px;padding:8px 0;font-size:13px;font-weight:600;cursor:pointer}
+.wsgroup>summary::-webkit-details-marker{display:none}
+.wsgroup>summary small{font-weight:400;color:var(--bf-muted)}
+.menu{position:fixed;z-index:80;min-width:240px;background:var(--bf-surface);border:1px solid var(--bf-border-strong);box-shadow:var(--bf-shadow-2);padding:4px 0}
+.menu[hidden]{display:none}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 14px;border:0;background:none;text-align:left;font-size:14px;color:var(--bf-text)}
+.menu button:hover{background:var(--bf-hover)}
+.menu .mh{padding:8px 14px 4px;font-size:12px;color:var(--bf-muted)}
+.menu hr{border:0;border-top:1px solid var(--bf-border);margin:4px 0}
+.menu .ck{margin-left:auto;color:var(--bf-link)}
 /* theme panel */
 .th-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .th-card{border:1px solid var(--bf-border);border-radius:0;padding:0;overflow:hidden;background:var(--bf-surface);text-align:left}
@@ -512,7 +532,8 @@ textarea.inp{height:auto;min-height:72px;padding:8px 12px;resize:vertical;font-f
     <button class="ibtn" id="bindBtn" title="Show data bindings instead of sample data" aria-pressed="false"><svg class="i"><use href="#i-braces"/></svg></button>
     <button class="ibtn" id="histBtn" title="Version history" aria-label="Version history"><svg class="i"><use href="#i-clock"/></svg></button>
     <button class="ibtn" id="appSetBtn" title="App settings" aria-label="App settings"><svg class="i"><use href="#i-gear"/></svg></button>
-    <button class="btn" id="previewBtn"><svg class="i"><use href="#i-eye"/></svg><span>Preview</span></button>
+    <button class="ibtn" id="moreBtn" title="More" aria-label="More">⋯</button>
+    <button class="btn" id="previewBtn"><svg class="i"><use href="#i-eye"/></svg><span>Preview</span></button><button class="btn" id="previewMenuBtn" aria-label="More preview options" style="padding:0 6px;margin-left:-7px">▾</button>
     <button class="btn saved" id="saveBtn"></button>
     <button class="btn primary" id="publishBtn"><svg class="i"><use href="#i-up"/></svg>Publish</button>
   </div>
@@ -542,6 +563,7 @@ textarea.inp{height:auto;min-height:72px;padding:8px 12px;resize:vertical;font-f
     <aside class="insp" id="insp"></aside>
   </div>
 </div>
+<div class="menu" id="menu" role="menu" hidden></div>
 <div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
 <div class="modal-bg" id="modal" hidden></div>
 
@@ -643,7 +665,16 @@ const AGENTS = [
   { id: 51, name: "Invoice Approver", cat: 4, desc: "Matches invoices to POs and routes for approval." },
   { id: 52, name: "Expense Auditor", cat: 4, desc: "Flags out-of-policy expense lines before payout." },
 ];
-const CATS = [{ id: 3, name: "HR Agents" }, { id: 4, name: "Finance Agents" }];
+AGENTS.push(
+  { id: 44, name: "Payroll Query Helper", cat: 3, desc: "Explains payslip lines and deductions." },
+  { id: 45, name: "Exit Interview Agent", cat: 3, desc: "Runs a structured exit interview." },
+  { id: 53, name: "Vendor Onboarding", cat: 4, desc: "Collects vendor KYC and bank details." },
+  { id: 54, name: "Budget Variance Explainer", cat: 4, desc: "Explains spend against budget." },
+  { id: 61, name: "Lead Qualifier", cat: 5, desc: "Scores inbound leads." },
+  { id: 62, name: "Quote Builder", cat: 5, desc: "Drafts quotes from the price book." },
+  { id: 63, name: "Renewal Reminder", cat: 5, desc: "Chases renewals due this quarter." },
+  { id: 64, name: "Meeting Notes Summariser", cat: 5, desc: "Turns call notes into next steps." });
+const CATS = [{ id: 3, name: "HR Agents" }, { id: 4, name: "Finance Agents" }, { id: 5, name: "Sales Agents" }];
 /* Atlas forms — business forms shown first; system/node forms hidden behind a switch (today they flood the list) */
 const FORMS = [
   { id: 210, name: "Leave Request", cat: "HR", cols: ["Employee", "Type", "Days", "Status"] },
@@ -651,7 +682,21 @@ const FORMS = [
   { id: 305, name: "Customer", cat: "Sales", cols: ["Company", "Owner", "Region", "Stage"] },
   { id: 402, name: "Invoice", cat: "Finance", cols: ["Number", "Vendor", "Amount", "Status"] },
 ];
-const SYSTEM_FORM_COUNT = 104;
+["Department", "Position", "Holiday Calendar", "Timesheet", "Expense Claim", "Purchase Order", "Vendor", "Product", "Price Book", "Opportunity", "Contact", "Asset", "Training Request", "Performance Review", "Travel Request", "Project", "Task", "Support Ticket", "Contract", "Policy Acknowledgement"]
+  .forEach((n, i) => FORMS.push({ id: 500 + i, name: n, cat: ["HR", "Finance", "Sales", "Operations"][i % 4], cols: ["Name", "Owner", "Updated", "Status"] }));
+const SYSTEM_FORMS = ["Hash", "Key", "List", "Pubsub", "Set", "Stream", "String", "Zset"].flatMap(g => ["GET", "SET", "DEL", "SCAN", "LEN", "ADD", "REM", "RANGE", "POP", "PUSH", "COUNT", "EXISTS", "TTL"].map(op => "RedisNode_" + g + "_" + op)).slice(0, 104)
+  .map((n, i) => ({ id: 900 + i, name: n, cat: "System", cols: ["Key", "Value", "TTL", "Status"] }));
+const SYSTEM_FORM_COUNT = SYSTEM_FORMS.length;
+for (let i = 0; i < 12; i++) MEDIA.push({ ...MEDIA[i % 6], key: MEDIA[i % 6].key + "-" + i, name: ["town-hall", "offsite", "badge-day", "kitchen", "lobby", "roadmap"][i % 6] + "-" + (i + 1) + ".jpg" });
+/* paging: every server-backed list is searched and paged on the server (page size 6-8), never dumped */
+function pageOf(key, arr, size) { const pages = Math.max(1, Math.ceil(arr.length / size)); ui.pg[key] = Math.min(ui.pg[key] || 0, pages - 1); return arr.slice(ui.pg[key] * size, (ui.pg[key] + 1) * size); }
+function pager(key, total, size) {
+  if (total <= size) return "";
+  const pg = ui.pg[key] || 0, pages = Math.ceil(total / size);
+  return `<div class="pager"><span>${pg * size + 1}–${Math.min(total, (pg + 1) * size)} of ${total}</span><button class="ibtn" data-pg="${key}" data-d="-1" ${pg ? "" : "disabled"} aria-label="Previous page">‹</button><button class="ibtn" data-pg="${key}" data-d="1" ${pg >= pages - 1 ? "disabled" : ""} aria-label="Next page">›</button></div>`;
+}
+const match = (q, ...f) => !q || f.join(" ").toLowerCase().includes(q.toLowerCase());
+const formPool = () => ui.showSystemForms ? FORMS.concat(SYSTEM_FORMS) : FORMS;
 
 /* Theme presets (DataTemplate type 54). 88 are seeded; a representative set is listed. Tokens = the real 19 ThemeTokens. */
 const FONTS = { system: 'system-ui,-apple-system,"Segoe UI",sans-serif', inter: '"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif', serif: 'Georgia,"Times New Roman",serif', round: '"Trebuchet MS","Segoe UI",sans-serif', mono: 'Consolas,"Courier New",monospace' };
@@ -747,7 +792,7 @@ let state = {
   const side = S("Left menu", "left", null, "sidebar", [W("page-navigation", "Main menu", { orientation: "vertical" })], { pad: "s" });
   const content = S("Content", "main", "p-home", "primary", [
     W("content", "Welcome text", { format: "html", html: "<h1>Good morning, {{ user.firstName }}</h1><p>Here's what needs your attention in {{ app.name }} today.</p>", dynamic: false, cache: false }),
-    W("content", "Quick stats", { format: "html", html: TEMPLATES[1].html, dynamic: true, cache: true, template: "stats" }, { access: { mode: "roles", roles: ["admin"], public: false } }),
+    W("content", "Quick stats", { format: "html", html: TEMPLATES[1].html, dynamic: true, cache: true, template: "stats" }, { access: { mode: "roles", roles: ["admin"], public: false }, behaviour: { click: "navigate", target: "p-appr", forms: "inherit", chat: "inherit", approvals: "inherit", blocking: false } }),
     W("workflow-template-category", "HR agents", { categoryID: 3, showExecute: true, executeLabel: "Run", showRuns: true, runsLabel: "Past runs", resultIn: "modal", formIn: "modal" }, { chrome: { showHeader: true, title: "Ask an HR agent", showFooter: false, footer: "", container: false } }),
   ], { primary: true });
   const work = S("Work queue", "main", "p-home", "secondary", [
@@ -770,7 +815,7 @@ let state = {
   state.sections = [hdr, side, content, work, empSec, apprSec, repSec, repQ, setSec, foot];
 })();
 
-const ui = { sel: null, drawer: null, addTab: "elements", device: "desktop", preview: false, showBindings: false, editing: null, inspTab: {}, themeScope: "app", mediaTab: "Images", showSystemForms: false, addSearch: "" };
+const ui = { pg: {}, q: {}, sel: null, drawer: null, addTab: "elements", device: "desktop", preview: false, showBindings: false, editing: null, inspTab: {}, themeScope: "app", mediaTab: "Images", showSystemForms: false, addSearch: "" };
 let undoStack = [], redoStack = [];
 
 /* =====================================================================
@@ -894,7 +939,7 @@ function agentCard(a, c) {
 }
 function formBody(c) {
   const f = FORMS.find(x => x.id === c.formID) || FORMS[0];
-  const rows = { 211: [["Aswathy R", "People Ops", "HR Partner", "Mar 2022"], ["Rahul M", "Finance", "Analyst", "Jan 2024"], ["Meera K", "Sales", "Account Exec", "Aug 2023"]], 210: [["Rahul M", "Annual", "3", "Pending"], ["Meera K", "Sick", "1", "Approved"], ["Jon P", "Annual", "5", "Approved"]], 305: [["Contoso", "Meera K", "EMEA", "Proposal"], ["Fabrikam", "Jon P", "NA", "Won"]], 402: [["INV-2291", "Acme", "$12,400", "Pending"], ["INV-2288", "Globex", "$3,180", "Paid"]] }[f.id];
+  const rows = { 211: [["Aswathy R", "People Ops", "HR Partner", "Mar 2022"], ["Rahul M", "Finance", "Analyst", "Jan 2024"], ["Meera K", "Sales", "Account Exec", "Aug 2023"]], 210: [["Rahul M", "Annual", "3", "Pending"], ["Meera K", "Sick", "1", "Approved"], ["Jon P", "Annual", "5", "Approved"]], 305: [["Contoso", "Meera K", "EMEA", "Proposal"], ["Fabrikam", "Jon P", "NA", "Won"]], 402: [["INV-2291", "Acme", "$12,400", "Pending"], ["INV-2288", "Globex", "$3,180", "Paid"]] }[f.id] || [["Aswathy R", "People Ops", "Today", "Approved"], ["Rahul M", "Finance", "Yesterday", "Pending"]];
   if (c.mode === "list") {
     const tool = c.hideSearch ? "" : `<div class="x-ftool"><div class="x-in">${ic("search", "width:14px")}&nbsp;Search ${esc(f.name.toLowerCase())}s…</div>${c.readOnly ? "" : `<span class="x-btn">${ic("plus", "width:14px")} New</span>`}</div>`;
     if (c.view === "cards" || c.view === "gallery") return tool + `<div class="x-cards">${rows.map(r => `<div><b>${r[0]}</b><small>${r[1]} · ${r[2]}</small></div>`).join("")}</div>`;
@@ -1028,7 +1073,7 @@ function toolbarHtml() {
     <button class="icon" data-act="dup" title="Duplicate section">${ic("copy", "width:14px;height:14px")}</button>
     <button class="icon" data-act="up" title="Move section up">${ic("arrup", "width:14px;height:14px")}</button>
     <button class="icon" data-act="down" title="Move section down">${ic("arrdown", "width:14px;height:14px")}</button>
-    <button class="icon del" data-act="del" title="Delete section">${ic("trash", "width:14px;height:14px")}</button>`;
+    <button class="icon del" data-act="del" title="${s.primary ? "Clear page content" : "Delete section"}">${ic("trash", "width:14px;height:14px")}</button>`;
 }
 function renderCrumbs() {
   const pg = state.pages.find(p => p.id === state.page);
@@ -1076,9 +1121,10 @@ function insertTarget() {
   const s = visibleSecs("main").find(x => x.primary) || visibleSecs("main")[0];
   return { s, i: s.widgets.length };
 }
-function addWidget(type, tplKey, target) {
+function addWidget(type, tplKey, target, preset) {
   commit();
   const w = newWidget(type, tplKey), t = target || insertTarget();
+  if (preset) { const { name, ...cfg } = preset; Object.assign(w.cfg, cfg); if (name) w.name = name; }
   t.s.widgets.splice(t.i, 0, w);
   select("w", w.id);
   requestAnimationFrame(() => {
@@ -1110,18 +1156,47 @@ function deleteSel() {
     const f = findW(ui.sel.id); commit(); f.s.widgets.splice(f.i, 1);
     const next = f.s.widgets[Math.min(f.i, f.s.widgets.length - 1)];
     select(next ? "w" : "s", next ? next.id : f.s.id);
-    toast(`Deleted “${f.w.name}”`);
+    const left = defUses(f.w).length; toast(left ? `Deleted “${f.w.name}” here. Still used in ${left} other place${left > 1 ? "s" : ""}` : `Deleted “${f.w.name}”. Kept under Add ▸ Reusable ▸ Unused`);
   } else if (ui.sel.kind === "s") {
     const s = secById(ui.sel.id);
-    if (s.primary) { toast("The page's main content section can't be deleted. Clear its elements instead.", false); return; }
+    if (s.primary) { if (!s.widgets.length) { toast("The page content section is already empty.", false); return; } commit(); const n = s.widgets.length; s.widgets = []; renderAll(); toast(`Cleared page content (${n} elements). The section itself stays.`); return; }
     if (s.pageID === null) { confirmShared(s); return; }
-    commit(); state.sections.splice(state.sections.indexOf(s), 1); select(null); toast(`Deleted section “${s.name}” and its ${s.widgets.length} element${s.widgets.length === 1 ? "" : "s"}`);
+    commit(); state.sections.splice(state.sections.indexOf(s), 1); select(null); toast(`Deleted section “${s.name}” and its ${s.widgets.length} element${s.widgets.length === 1 ? "" : "s"} on this page`);
   }
 }
 function confirmShared(s) {
-  const pages = state.pages.length;
-  showModal(`<h3>Delete “${esc(s.name)}” from every page?</h3><p>This ${esc(regionName(s.region).toLowerCase())} section is shared, so it appears on all ${pages} pages. You can undo this straight afterwards.</p><div class="mf"><button class="btn" data-close>Keep it</button><button class="btn danger-solid" id="mOk">${ic("trash", "width:14px;height:14px")} Delete from all pages</button></div>`);
-  $("#mOk").onclick = () => { hideModal(); commit(); state.sections.splice(state.sections.indexOf(s), 1); select(null); toast(`Deleted shared section “${s.name}”`); };
+  // preview(): the true blast radius across every page (today the dialog counts only the current page)
+  const n = s.widgets.length;
+  showModal(`<h3>Delete “${esc(s.name)}” from every page?</h3><p>This ${esc(regionName(s.region).toLowerCase())} section is site-wide. Deleting it removes it and its ${n} element${n === 1 ? "" : "s"} from all ${state.pages.length} pages:</p><div class="rows" style="border-top:1px solid var(--bf-border)">${state.pages.map(p => `<div class="row" style="border-bottom:1px solid var(--bf-border)">${ic("page")}<span style="flex:1">${esc(p.title)}</span><small>${n} element${n === 1 ? "" : "s"}</small></div>`).join("")}</div><p style="margin-top:12px">You can undo straight afterwards, or restore it from Recently deleted for 30 days.</p><div class="mf"><button class="btn" data-close>Keep it</button><button class="btn danger-solid" id="mOk">Delete from all pages</button></div>`);
+  $("#mOk").onclick = () => { hideModal(); commit(); state.sections.splice(state.sections.indexOf(s), 1); select(null); toast(`Deleted site-wide section “${s.name}” (${n} elements)`); };
+}
+// page delete: preview of everything affected, child-page choice, link redirect, Home protection
+function deletePageDialog(p) {
+  if (p.isDefault) { showModal(`<h3>“${esc(p.title)}” is the home page</h3><p>Make another page the home page first. Visitors always need a page to land on.</p><div class="mf"><button class="btn primary" data-close>OK</button></div>`); return; }
+  const secs = state.sections.filter(s => s.pageID === p.id), els = secs.flatMap(s => s.widgets), kids = state.pages.filter(c => c.parent === p.id);
+  const links = allWidgets().filter(w => w.behaviour.click === "navigate" && w.behaviour.target === p.id);
+  const others = state.pages.filter(x => x.id !== p.id && x.parent !== p.id);
+  showModal(`<h3>Delete page “${esc(p.title)}”?</h3><p>Here is everything this affects:</p>
+    <div class="rows" style="border-top:1px solid var(--bf-border)">
+      <div class="row" style="border-bottom:1px solid var(--bf-border)">${ic("section")}<span>${secs.length} section${secs.length === 1 ? "" : "s"} and ${els.length} element${els.length === 1 ? "" : "s"} on this page are removed<small>Reusable elements stay wherever else they are used</small></span></div>
+      <div class="row" style="border-bottom:1px solid var(--bf-border)">${ic("menu")}<span>Removed from the menu (/${esc(p.slug)})</span></div>
+      ${kids.length ? `<div class="row" style="border-bottom:1px solid var(--bf-border);display:block">${kids.length} page${kids.length > 1 ? "s are" : " is"} inside it (${kids.map(k => esc(k.title)).join(", ")})<div class="seg" style="margin-top:6px" id="kidMode"><button data-v="lift" aria-pressed="true">Move to top level</button><button data-v="del" aria-pressed="false">Delete them too</button></div></div>` : ""}
+      <div class="row" style="border-bottom:1px solid var(--bf-border);display:block">${links.length === 1 ? "1 link or interaction points" : links.length + " links or interactions point"} here. Send visitors to: <select class="inp" id="redir" style="margin-top:6px">${others.map(o => `<option value="${o.id}">${esc(o.title)}</option>`).join("")}</select></div>
+    </div><p style="margin-top:12px">You can undo straight afterwards, or restore the page from Recently deleted for 30 days.</p>
+    <div class="mf"><button class="btn" data-close>Keep page</button><button class="btn danger-solid" id="mOk">Delete page</button></div>`);
+  $("#kidMode")?.addEventListener("click", e => { const b = e.target.closest("button"); if (b) $("#kidMode button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  $("#mOk").onclick = () => {
+    const delKids = $("#kidMode [aria-pressed=true]")?.dataset.v === "del", to = $("#redir").value;
+    hideModal(); commit();
+    const gone = new Set([p.id, ...(delKids ? kids.map(k => k.id) : [])]);
+    kids.forEach(k => { if (!delKids) k.parent = null; });
+    links.forEach(w => w.behaviour.target = to);
+    state.sections = state.sections.filter(s => !gone.has(s.pageID));
+    state.pages = state.pages.filter(x => !gone.has(x.id));
+    if (gone.has(state.page)) state.page = state.pages.find(x => x.isDefault).id;
+    ui.sel = null; renderAll();
+    toast(`Deleted page “${p.title}”${delKids && kids.length ? " and " + kids.length + " inside it" : ""}`);
+  };
 }
 function duplicateSel() {
   if (ui.sel?.kind === "w") { const f = findW(ui.sel.id); commit(); const c = JSON.parse(JSON.stringify(f.w)); c.id = uid("w"); c.def = uid("d"); c.name += " copy"; f.s.widgets.splice(f.i + 1, 0, c); select("w", c.id); toast("Duplicated"); }
@@ -1174,10 +1249,12 @@ function showFmt(el) {
    ===================================================================== */
 function openPop(anchorEl, html, w = 340) {
   const pop = $("#pop"), stage = $("#stage");
-  pop.style.width = w + "px"; pop.innerHTML = html; pop.hidden = false;
+  pop.dataset.wid = ""; pop.style.width = w + "px"; pop.innerHTML = html; pop.hidden = false;
   const r = anchorEl.getBoundingClientRect(), sr = stage.getBoundingClientRect();
   let top = r.top - sr.top + stage.scrollTop + 8, left = r.right - sr.left + stage.scrollLeft + 12;
   if (left + w > stage.scrollWidth - 8) left = Math.max(8, r.left - sr.left + stage.scrollLeft + 12);
+  const bottom = stage.scrollTop + stage.clientHeight - 44;   // keep the whole popover (and its pager) on screen
+  if (top + pop.offsetHeight > bottom) top = Math.max(stage.scrollTop + 8, bottom - pop.offsetHeight);
   pop.style.top = top + "px"; pop.style.left = left + "px";
   $("input", pop)?.focus();
 }
@@ -1188,20 +1265,21 @@ function openSetup(w) {
   let title = "", body = "";
   if (t === "workflow-template" || t === "chat-panel") {
     title = t === "chat-panel" ? "Which agent should people chat with?" : "Which agent should this card run?";
-    body = `<div class="search">${ic("search")}<input placeholder="Search agents" data-filter></div>` + CATS.map(c => `<div class="group">${esc(c.name)}</div><div class="picklist">${AGENTS.filter(a => a.cat === c.id).map(a => `<button class="pick ${w.cfg.agentID === a.id ? "on" : ""}" data-pick="agentID" data-val="${a.id}" data-name="${esc(a.name)}"><span class="av">${ic("bot")}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></span></button>`).join("")}</div>`).join("");
+    const list = AGENTS.filter(a => match(ui.q.agents, a.name, a.desc, CATS.find(c => c.id === a.cat).name));
+    body = `<div class="search">${ic("search")}<input placeholder="Search ${AGENTS.length} agents" data-psearch="agents" value="${esc(ui.q.agents || "")}"></div><div class="picklist">${pageOf("agents", list, 6).map(a => `<button class="pick ${w.cfg.agentID === a.id ? "on" : ""}" data-pick="agentID" data-val="${a.id}" data-name="${esc(a.name)}"><span class="av">${ic("bot")}</span><span><b>${esc(a.name)}</b><small>${esc(CATS.find(c => c.id === a.cat).name)} · ${esc(a.desc)}</small></span></button>`).join("") || `<div class="empty">No agents match “${esc(ui.q.agents)}”.</div>`}</div>${pager("agents", list.length, 6)}`;
   } else if (t === "workflow-template-category") {
     title = "Which agents should appear?";
     body = `<div class="picklist">${CATS.map(c => `<button class="pick ${w.cfg.categoryID === c.id ? "on" : ""}" data-pick="categoryID" data-val="${c.id}" data-name="${esc(c.name)}"><span class="av">${ic("gallery")}</span><span><b>${esc(c.name)}</b><small>${AGENTS.filter(a => a.cat === c.id).length} agents · new agents in this category show up automatically</small></span></button>`).join("")}</div>`;
   } else if (t === "form") {
     title = "Which form?";
-    const cats = [...new Set(FORMS.map(f => f.cat))];
-    body = `<div class="search">${ic("search")}<input placeholder="Search forms" data-filter></div>` + cats.map(c => `<div class="group">${c}</div><div class="picklist">${FORMS.filter(f => f.cat === c).map(f => `<button class="pick ${w.cfg.formID === f.id ? "on" : ""}" data-pick="formID" data-val="${f.id}" data-name="${esc(f.name)}"><span class="av">${ic("table")}</span><span><b>${esc(f.name)}</b><small>${f.cols.join(" · ")}</small></span></button>`).join("")}</div>`).join("") +
-      `<div class="tog" style="margin-top:10px"><span>Show ${SYSTEM_FORM_COUNT} system forms<small>Node and integration forms (e.g. RedisNode_Hash_HGET). Hidden by default.</small></span><button class="sw" role="switch" aria-checked="${ui.showSystemForms}" data-sysforms></button></div>` +
+    const list = formPool().filter(f => match(ui.q.forms, f.name, f.cat));
+    body = `<div class="search">${ic("search")}<input placeholder="Search ${formPool().length} forms" data-psearch="forms" value="${esc(ui.q.forms || "")}"></div><div class="picklist">${pageOf("forms", list, 6).map(f => `<button class="pick ${w.cfg.formID === f.id ? "on" : ""}" data-pick="formID" data-val="${f.id}" data-name="${esc(f.name)}"><span class="av">${ic("table")}</span><span><b>${esc(f.name)}</b><small>${esc(f.cat)} · ${f.cols.join(" · ")}</small></span></button>`).join("") || `<div class="empty">No forms match “${esc(ui.q.forms)}”.</div>`}</div>${pager("forms", list.length, 6)}` +
+      `<div class="tog" style="margin-top:10px"><span>Include ${SYSTEM_FORM_COUNT} system forms<small>Node and integration forms (e.g. RedisNode_Hash_GET). Hidden by default.</small></span><button class="sw" role="switch" aria-checked="${ui.showSystemForms}" data-sysforms></button></div>` +
       `<div class="group" style="margin-top:14px">Show it as</div><div class="seg" data-popseg="mode">${[["list", "List of records"], ["create", "Add new"], ["edit", "Edit"], ["view", "Read only"]].map(([v, l]) => `<button data-v="${v}" aria-pressed="${w.cfg.mode === v}">${l}</button>`).join("")}</div>`;
   } else {
     title = { image: "Choose an image", video: "Choose a video", audio: "Choose audio", pdf: "Choose a PDF" }[t] || "Choose a media folder";
     if (/gallery/.test(t)) body = `<div class="picklist">${["Marketing", "Training", "Policies", "Podcasts", "Events"].map(f => `<button class="pick ${w.cfg.source === f ? "on" : ""}" data-pick="source" data-val="${f}" data-name="${f}"><span class="av">${ic("gallery")}</span><span><b>${f}</b><small>Public assets in this Media folder</small></span></button>`).join("")}</div>`;
-    else body = `<div class="media">${MEDIA.map(m => `<button data-pick="media" data-val="${m.key}" data-name="${m.name}"><img src="${m.src}" alt=""><span>${m.name}</span></button>`).join("")}</div><div class="note">Upload or paste a URL from the Media panel. Files live in the Digital Assets library.</div>`;
+    else body = `<div class="media">${pageOf("media", MEDIA, 8).map(m => `<button data-pick="media" data-val="${m.key}" data-name="${m.name}"><img src="${m.src}" alt=""><span>${m.name}</span></button>`).join("")}</div><div class="note">Upload or paste a URL from the Media panel. Files live in the Digital Assets library.</div>`;
   }
   openPop(el, `<div class="ph"><b>${title}</b><button class="ibtn" data-closepop aria-label="Close">${ic("x")}</button></div><div class="pb">${body}</div><div class="pf"><button class="btn ghost sm" data-closepop>Set up later</button></div>`, 360);
   $("#pop").dataset.wid = w.id;
@@ -1247,7 +1325,7 @@ function renderInspector() {
     insp.innerHTML = headHtml("gear", state.app.name, "App settings · App #1053", true) + tabsHtml([["general", "General"], ["presentation", "Workflow windows"], ["seo", "SEO"], ["access", "Access"]], tab, "app") + `<div class="ibody">${appSettings(tab)}</div>`;
   }
 }
-const headHtml = (icon, name, sub, ro) => `<div class="ihead"><span class="ico">${ic(icon)}</span><div style="flex:1;min-width:0">${ro ? `<b style="font-size:14px">${esc(name)}</b>` : `<input data-p="${ui.sel.kind === "page" ? "title" : "name"}" value="${esc(name)}" aria-label="Name">`}<small>${sub}</small></div><button class="ibtn" data-act="desel" title="Close (Esc)" aria-label="Close">${ic("x")}</button></div>`;
+const headHtml = (icon, name, sub, ro) => `<div class="ihead"><span class="ico">${ic(icon)}</span><div style="flex:1;min-width:0">${ro ? `<b style="font-size:14px">${esc(name)}</b>` : `<input data-p="${ui.sel.kind === "page" ? "title" : "name"}" value="${esc(name)}" aria-label="Name">`}<small>${sub}</small></div><button class="ibtn" data-act="expand" title="Expand: properties beside a live preview" aria-label="Expand">⤢</button><button class="ibtn" data-act="desel" title="Close (Esc)" aria-label="Close">${ic("x")}</button></div>`;
 const tabsHtml = (tabs, cur, kind) => `<div class="itabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" data-itab="${kind}:${k}" aria-selected="${k === cur}">${l}</button>`).join("")}</div>`;
 function welcomeHtml() {
   return `<div class="welcome"><h3>Nothing selected</h3><p>Click anything on the page to change it. Text can be edited right where it is.</p>
@@ -1259,7 +1337,7 @@ function welcomeHtml() {
 }
 function frameFields(w) {
   return acc("Frame: title bar, footer, card", tog("chrome.container", w.chrome.container, "Show as a card", "Panel background, border and shadow from the theme") +
-    tog("chrome.showHeader", w.chrome.showHeader, "Title bar") + (w.chrome.showHeader ? fld("Title", txt("chrome.title", w.chrome.title, w.name)) : "") +
+    fld("Description", txt("chrome.description", w.chrome.description || "")) + fld("Icon", sel("chrome.icon", w.chrome.icon || "", [["", "None"], ["bot", "Agent"], ["table", "Table"], ["inbox", "Inbox"], ["star", "Star"]])) + tog("chrome.showHeader", w.chrome.showHeader, "Title bar") + (w.chrome.showHeader ? fld("Title", txt("chrome.title", w.chrome.title, w.name)) : "") +
     tog("chrome.showFooter", w.chrome.showFooter, "Footer note") + (w.chrome.showFooter ? fld("Footer text", txt("chrome.footer", w.chrome.footer)) : ""));
 }
 function wContent(w) {
@@ -1273,18 +1351,21 @@ function wContent(w) {
       break;
     case "workflow-template": { const a = AGENTS.find(x => x.id === c.agentID);
       h = fld("Agent", `<button class="pick on" data-act="primary"><span class="av">${ic("bot")}</span><span><b>${a ? esc(a.name) : "Choose an agent"}</b><small>${a ? "Change…" : "Required"}</small></span></button>`);
+      h += `<div style="display:flex;gap:8px;margin:-6px 0 14px"><button class="btn sm" data-act="ext">Edit template ↗</button><button class="btn sm" data-act="ext">Edit workflow ↗</button></div><div class="note">Runs for visitors: <b>not public</b>. Change it on the template.</div>`;
       h += runFields(c); break; }
     case "workflow-template-category": { const cat = CATS.find(x => x.id === c.categoryID);
       h = fld("Category", `<button class="pick on" data-act="primary"><span class="av">${ic("gallery")}</span><span><b>${cat ? esc(cat.name) : "Choose a category"}</b><small>${cat ? AGENTS.filter(a => a.cat === cat.id).length + " agents · Change…" : "Required"}</small></span></button>`);
       h += runFields(c); break; }
     case "chat-panel": { const a = AGENTS.find(x => x.id === c.agentID);
       h = fld("Agent", `<button class="pick on" data-act="primary"><span class="av">${ic("bot")}</span><span><b>${a ? esc(a.name) : "Choose an agent"}</b><small>Change…</small></span></button>`);
-      h += fld("Welcome title", txt("cfg.welcomeTitle", c.welcomeTitle)) + fld("Welcome message", txt("cfg.welcomeSubtitle", c.welcomeSubtitle)) + tog("cfg.convList", c.convList, "Show past conversations", "A list of the user's earlier chats beside the window"); break; }
+      h += acc("Advanced: IDs", fld("Process ID", txt("cfg.processID", c.processID || "PR-2211")) + fld("Execution template ID", txt("cfg.agentID", c.agentID))) + fld("Welcome title", txt("cfg.welcomeTitle", c.welcomeTitle)) + fld("Welcome message", txt("cfg.welcomeSubtitle", c.welcomeSubtitle)) + tog("cfg.convList", c.convList, "Show past conversations", "A list of the user's earlier chats beside the window"); break; }
     case "form": { const f = FORMS.find(x => x.id === c.formID);
       h = fld("Form", `<button class="pick on" data-act="primary"><span class="av">${ic("table")}</span><span><b>${f ? esc(f.name) : "Choose a form"}</b><small>${f ? f.cat + " · Change…" : "Required"}</small></span></button>`);
+      h += `<div style="margin:-6px 0 14px"><button class="btn sm" data-act="ext">Edit form fields…</button></div>`;
       h += fld("Show it as", seg("cfg.mode", c.mode, [["list", "List"], ["create", "Add new"], ["edit", "Edit"], ["view", "Read only"]]));
       if (c.mode === "list") h += fld("Layout", seg("cfg.view", c.view, [["grid", "Table", "table"], ["cards", "Cards", "gallery"], ["gallery", "Gallery", "image"]], true)) + fld("Rows per page", seg("cfg.pageSize", c.pageSize, [[5, "5"], [10, "10"], [25, "25"], [50, "50"]])) + tog("cfg.hideSearch", c.hideSearch, "Hide the search bar") + tog("cfg.autoSearch", c.autoSearch, "Load records straight away") + tog("cfg.readOnly", c.readOnly, "Read only", "Hides New and edit actions") + fld("When a row is clicked", sel("cfg.rowClick", c.rowClick, [["edit", "Open it for editing"], ["view", "Open it read-only"], ["page", "Go to a page"], ["none", "Do nothing"]]));
-      else h += tog("cfg.hideSubmit", c.hideSubmit, "Hide the submit button", "When another element submits the form") + fld("After submit", sel("cfg.after", c.after || "stay", [["stay", "Stay and show a confirmation"], ["page", "Go to a page"], ["refresh", "Refresh another element"]]));
+      h += acc("Extra parameters", `<div class="hint" style="margin-bottom:8px">Key and value pairs passed to the form.</div>` + fld("Key = value", area("cfg.params", c.params || "", "departmentID = 12")));
+      if (c.mode !== "list") h += tog("cfg.hideSubmit", c.hideSubmit, "Hide the submit button", "When another element submits the form") + fld("After submit", sel("cfg.after", c.after || "stay", [["stay", "Stay and show a confirmation"], ["page", "Go to a page"], ["refresh", "Refresh another element"]]));
       break; }
     case "image":
       h = fld("Image", `<button class="pick on" data-act="primary"><img src="${media(c.media)}" alt="" style="width:48px;height:36px;object-fit:cover;border-radius:5px"><span><b>${esc((MEDIA.find(m => m.key === c.media) || MEDIA[0]).name)}</b><small>Replace…</small></span></button>`);
@@ -1304,7 +1385,7 @@ function wContent(w) {
     case "page-navigation": h = fld("Direction", seg("cfg.orientation", c.orientation, [["horizontal", "Across", "cols"], ["vertical", "Down", "stack"]], true)) + `<div class="note">The menu lists every page with “Show in menu” on. <button class="btn sm" data-act="open-drawer" data-d="pages" style="margin-top:6px">Manage pages</button></div>`; break;
     case "signin": h = fld("Sign-in page", txt("cfg.signInUrl", c.signInUrl, "Default BizFirst sign-in"), "Signed-in users see their name and an account menu instead."); break;
     case "notifications": h = fld("“View all” goes to", sel("cfg.viewAllUrl", c.viewAllUrl, [["", "Notifications centre"], ...state.pages.map(p => ["/" + p.slug, p.title])])); break;
-    case "hil-inbox": h = `<div class="note">Shows approvals, forms and reviews waiting for the signed-in user. Nothing to set up. Change where they open in <b>Behaviour</b>.</div>`; break;
+    case "hil-inbox": h = `<div class="note">Shows approvals, forms and reviews waiting for the signed-in user. Nothing to set up. Change where they open in <b>Interactions</b>.</div>`; break;
   }
   return reusableNote(w) + h + frameFields(w);
 }
@@ -1389,9 +1470,17 @@ function pageSettings(p) {
     tog("showInMenu", p.showInMenu, "Show in menu") + (p.showInMenu ? fld("Menu label", txt("menuLabel", p.menuLabel, p.title)) : "") +
     fld("Inside", sel("parent", p.parent || "", [["", "Top level"], ...state.pages.filter(x => x.id !== p.id && !x.parent).map(x => [x.id, x.title])]), "Nested pages appear indented in the menu.") +
     tog("isDefault", p.isDefault, "Home page", "Opens first when someone visits the app") +
+    acc("Page type & menu", fld("This menu item is", seg("kind", p.kind, [["page", "A page"], ["record", "Record page"], ["url", "Link to URL"], ["anchor", "Anchor"]]), "Record page = one page per record of an entity (Virtual page).") +
+      (p.kind === "record" ? fld("Entity", sel("entityType", p.entityType || "Employee", ["Employee", "Customer", "Invoice", "Leave Request"])) : "") +
+      (p.kind === "url" ? fld("Address", txt("externalUrl", p.externalUrl || "", "https://")) + tog("newWindow", p.newWindow, "Open in a new tab") : "") +
+      (p.kind === "anchor" ? fld("Section to scroll to", sel("anchor", p.anchor || "", state.sections.filter(s => s.pageID === p.id).map(s => [s.id, s.name]))) : "") +
+      fld("Content kind", seg("category", p.category || "content", [["content", "Content page"], ["data", "Data page"]])) +
+      fld("Menu position", seg("menuPos", p.menuPos || "side", [["top", "Top"], ["side", "Side"]])) +
+      `<div style="display:flex;gap:8px"><button class="btn sm" data-act="page-up">Move up</button><button class="btn sm" data-act="page-down">Move down</button></div>`) +
     acc("Search engines (SEO)", fld("Title in search results", txt("seoTitle", p.seoTitle, p.title + " · " + state.app.name)) + fld("Description", area("seoDesc", p.seoDesc, "One or two sentences about this page")) + tog("noindex", p.noindex, "Hide from search engines")) +
     acc("Look", `<div class="tog"><span>Own theme for this page<small>${p.theme ? "Overrides some app theme values" : "Uses the app theme"}</small></span><button class="btn sm" data-act="page-theme">${p.theme ? "Edit" : "Customise"}</button></div>`) +
-    acc("Where workflow windows open", ["forms", "chat", "approvals"].map(k => fld(k[0].toUpperCase() + k.slice(1), seg("presentation." + k, p.presentation?.[k] || "inherit", [["inherit", "App default"], ["modal", "Popup"], ["window", "Floating"], ["widget", "In place"], ["right-sidebar", "Side panel"]]))).join(""));
+    acc("Where workflow windows open", ["forms", "chat", "approvals"].map(k => fld(k[0].toUpperCase() + k.slice(1), seg("presentation." + k, p.presentation?.[k] || "inherit", [["inherit", "App default"], ["modal", "Popup"], ["window", "Floating"], ["widget", "In place"], ["right-sidebar", "Side panel"]]))).join("")) +
+    acc("Delete page", `<p style="color:var(--bf-text2);font-size:13px">Shows exactly what is removed before anything happens.</p><button class="btn danger sm" data-act="del-page">Delete “${esc(p.title)}”…</button>`);
 }
 function appSettings(tab) {
   const a = state.app;
@@ -1411,7 +1500,8 @@ function appSettings(tab) {
    10. Drawers
    ===================================================================== */
 function renderDrawer() {
-  const d = $("#drawer");
+  const d = $("#drawer"), keep = d.querySelector(".dbody")?.scrollTop || 0, was = ui.drawerShown;
+  queueMicrotask(() => { const b = d.querySelector(".dbody"); if (b && was === ui.drawer) b.scrollTop = keep; ui.drawerShown = ui.drawer; });
   $$(".rail button").forEach(b => b.setAttribute("aria-pressed", b.dataset.drawer === ui.drawer));
   $("#app").classList.toggle("drawer-open", !!ui.drawer);
   if (!ui.drawer) { d.hidden = true; return; }
@@ -1457,6 +1547,7 @@ function addDrawer() {
     }
     const tpl = TEMPLATES.filter(t => !q || t.label.toLowerCase().includes(q));
     if (tpl.length) h += `<div class="group">Ready-made blocks <small>editable text</small></div><div class="tiles">${tpl.map(t => `<button class="tile" draggable="true" data-add="content" data-tpl="${t.key}"><span class="thumb">${ic(t.icon, "width:22px;height:22px;color:var(--bf-muted)")}</span><b>${t.label}</b></button>`).join("")}</div>`;
+    h += workspaceGroups(q);
     return tabs + search + hint + (h || `<div class="empty">Nothing matches “${esc(q)}”.</div>`);
   }
   if (ui.addTab === "sections") {
@@ -1466,7 +1557,17 @@ function addDrawer() {
     <div class="group">Side & footer</div><div class="rows"><button class="row" data-addregion="right">${ic("layout")}<span>Right sidebar<small>On every page</small></span></button><button class="row" data-addregion="left">${ic("layout")}<span>Left sidebar<small>${visibleSecs("left").length ? "Already has one; adds another" : "On every page"}</small></span></button></div>`;
   }
   const seen = new Set(), saved = allWidgets().filter(w => !(w.type === "content" && w.name === "Page title") && !seen.has(w.def) && seen.add(w.def));
-  return tabs + `<div class="hint" style="margin:0 0 10px;font-size:12px;color:var(--bf-muted)">Elements already built in this app. Placing one again links it: edit it once, it changes everywhere. Use Duplicate instead for an independent copy.</div><div class="rows">${saved.map(w => `<button class="row" data-reuse="${w.id}">${ic(WT[w.type].icon)}<span style="flex:1">${esc(w.name)}<small>${WT[w.type].label}</small></span>${defUses(w).length > 1 ? `<span class="chip blue">${defUses(w).length} places</span>` : ""}</button>`).join("")}</div>`;
+  return tabs + `<div class="hint" style="margin:0 0 10px;font-size:12px;color:var(--bf-muted)">Elements already built in this app. Placing one again links it: edit it once, it changes everywhere. Use Duplicate instead for an independent copy.</div><div class="rows">${pageOf("reuse", saved, 8).map(w => `<button class="row" data-reuse="${w.id}">${ic(WT[w.type].icon)}<span style="flex:1">${esc(w.name)}<small>${WT[w.type].label}</small></span>${defUses(w).length > 1 ? `<span class="chip blue">${defUses(w).length} places</span>` : ""}</button>`).join("")}</div>${pager("reuse", saved.length, 8)}`;
+}
+function workspaceGroups(q) {
+  const ag = AGENTS.filter(a => match(q, a.name, a.desc)), ct = CATS.filter(c => match(q, c.name)), fm = formPool().filter(f => match(q, f.name, f.cat));
+  const item = (type, preset, icon, title, sub) => `<button class="wsrow" draggable="true" data-add="${type}" data-preset='${esc(JSON.stringify(preset))}' title="Click to add, or drag onto the page"><span class="av">${ic(icon, "width:14px;height:14px")}</span><span style="flex:1">${esc(title)}<small>${esc(sub)}</small></span></button>`;
+  const grp = (key, label, n, body, open) => `<details class="wsgroup" ${open ? "open" : ""}><summary>${label} <small>${n}</small></summary>${body}</details>`;
+  return `<div class="group" style="margin-top:20px">From your workspace <small>live, searched and paged on the server</small></div>` +
+    grp("wsagents", "AI agents", ag.length, pageOf("wsagents", ag, 6).map(a => item("workflow-template", { agentID: a.id, name: a.name }, "bot", a.name, CATS.find(c => c.id === a.cat).name)).join("") + pager("wsagents", ag.length, 6), true) +
+    grp("wscats", "Agent galleries", ct.length, pageOf("wscats", ct, 6).map(c => item("workflow-template-category", { categoryID: c.id, name: c.name }, "gallery", c.name, AGENTS.filter(a => a.cat === c.id).length + " agents")).join("") + pager("wscats", ct.length, 6), !!q) +
+    grp("wsforms", "Forms", fm.length, pageOf("wsforms", fm, 6).map(f => item("form", { formID: f.id, name: f.name + " list" }, "table", f.name, f.cat)).join("") + pager("wsforms", fm.length, 6) +
+      `<div class="tog"><span style="font-size:12px">Include ${SYSTEM_FORM_COUNT} system forms</span><button class="sw" role="switch" aria-checked="${ui.showSystemForms}" data-sysforms aria-label="Include system forms"></button></div>`, !!q);
 }
 function pagesDrawer() {
   const top = state.pages.filter(p => !p.parent);
@@ -1475,7 +1576,11 @@ function pagesDrawer() {
 }
 function layersDrawer() {
   const regions = ["header", "left", "main", "right", "footer"];
-  let h = "";
+  let h = `<div class="tabs"><button data-lscope="page" aria-selected="${!ui.layersAll}">This page</button><button data-lscope="all" aria-selected="${!!ui.layersAll}">All pages</button></div>`;
+  if (ui.layersAll) {
+    return h + state.pages.map(pg => { const secs = state.sections.filter(s => s.region === "main" && s.pageID === pg.id); return `<div class="group">${esc(pg.title)}</div><div class="rows">${secs.flatMap(s => s.widgets).map(w => `<button class="row" data-gow="${w.id}" data-gop="${pg.id}">${ic(WT[w.type].icon)}<span style="flex:1">${esc(w.name)}<small>${WT[w.type].label}</small></span>${defUses(w).length > 1 ? `<span class="chip blue">reusable</span>` : ""}${w.access.public ? "" : ic("lock", "width:12px;height:12px")}</button>`).join("") || `<div class="empty">No elements.</div>`}</div>`; }).join("") +
+      `<div class="group">Site-wide</div><div class="rows">${state.sections.filter(s => s.pageID === null).flatMap(s => s.widgets).map(w => `<button class="row" data-selw="${w.id}">${ic(WT[w.type].icon)}<span>${esc(w.name)}<small>${WT[w.type].label}</small></span></button>`).join("")}</div>`;
+  }
   for (const r of regions) {
     const secs = visibleSecs(r); if (!secs.length) continue;
     h += `<div class="group">${regionName(r)} ${r === "main" ? `<small>${esc(state.pages.find(p => p.id === state.page).title)}</small>` : `<small>all pages</small>`}</div><div class="rows">`;
@@ -1521,8 +1626,8 @@ function dataDrawer() {
   <div class="group">Interactions</div><div class="empty" style="padding-top:0">${inter ? inter + " element(s) react to clicks." : "No click interactions yet. Add one in an element's Interactions tab."}</div>`;
 }
 function mediaDrawer() {
-  return `<div class="tabs">${["Images", "Videos", "Audio", "PDFs"].map(t => `<button data-mtab="${t}" aria-selected="${ui.mediaTab === t}">${t}</button>`).join("")}</div><div class="search">${ic("search")}<input placeholder="Search media"></div>` +
-    (ui.mediaTab === "Images" ? `<div class="media">${MEDIA.map(m => `<button draggable="true" data-dragmedia="${m.key}" title="Drag onto the page"><img src="${m.src}" alt=""><span>${m.name}</span></button>`).join("")}</div><div class="hint" style="margin-top:8px;font-size:11.5px;color:var(--c-dim)">Drag an image onto the page to add it, or onto an image to replace it.</div>` : `<div class="empty">Sample library: no ${ui.mediaTab.toLowerCase()} yet.</div>`);
+  return `<div class="tabs">${["Images", "Videos", "Audio", "PDFs", "Other"].map(t => `<button data-mtab="${t}" aria-selected="${ui.mediaTab === t}">${t}</button>`).join("")}</div><div class="search">${ic("search")}<input placeholder="Search media"></div>` +
+    (ui.mediaTab === "Images" ? `<div class="media">${MEDIA.map(m => `<button draggable="true" data-dragmedia="${m.key}" title="Drag onto the page"><img src="${m.src}" alt=""><span>${m.name}</span></button>`).join("")}</div>${pager("media", MEDIA.length, 8)}<div class="hint" style="margin-top:8px;font-size:11.5px;color:var(--c-dim)">Drag an image onto the page to add it, or onto an image to replace it.</div>` : `<div class="empty">Sample library: no ${ui.mediaTab.toLowerCase()} yet.</div>`);
 }
 function historyDrawer() {
   const rows = [["Now", "Unsaved edits", false], ["Today 09:42", "Autosave", false], ["Yesterday 17:10", "Published · v12", true], ["8 Dec 11:03", "Published · v11", true], ["2 Dec 15:28", "Autosave", false]];
@@ -1542,6 +1647,13 @@ document.addEventListener("click", e => {
   const dt = t.closest("[data-drawer-tab]"); if (dt) { ui.drawer = dt.dataset.drawerTab; renderDrawer(); renderCanvas(); return; }
   const ptb = t.closest("[data-ptab]"); if (ptb) { state.page = ptb.dataset.ptab; ui.sel = null; renderAll(); return; }
   if (t.closest("#saveBtn")) return saveNow();
+  if (t.closest("#moreBtn")) return openMenu(t.closest("#moreBtn"), [
+    ["h", "View"], ["labels", "Always show labels", ui.labels], ["state", "Show state inspector", ui.stateInspector], ["-"],
+    ["h", "App"], ["savever", "Save a named version…"], ["hist", "Version history"], ["publishset", "Publish targets and home app…"], ["-"],
+    ["keys", "Keyboard shortcuts"], ["classic", "Switch to classic editor"]]);
+  if (t.closest("#previewMenuBtn")) return openMenu(t.closest("#previewMenuBtn"), [["pv-editor", "Preview here"], ["pv-visitor", "Preview as a visitor (custom domain)"], ["pv-live", "View live app in a new tab"], ["-"], ["pv-domain", "Map a domain…"]]);
+  const mi = t.closest("#menu [data-mi]"); if (mi) { $("#menu").hidden = true; menuAct(mi.dataset.mi); return; }
+  if (!t.closest("#menu")) $("#menu").hidden = true;
   if (t.closest("#themeBtn")) { const h = document.documentElement; h.dataset.theme = h.dataset.theme === "dark" ? "light" : "dark"; return; }
   // top bar
   if (t.closest("[data-dev]")) { ui.device = t.closest("[data-dev]").dataset.dev; $$("[data-dev]").forEach(b => b.setAttribute("aria-pressed", b.dataset.dev === ui.device)); renderCanvas(); renderInspector(); return; }
@@ -1566,7 +1678,8 @@ document.addEventListener("click", e => {
     closePop(); renderAll(); toast(`Set to ${pk.dataset.name}`); return;
   }
   const ao = t.closest("[data-aiopt]"); if (ao) { const f = findW(ui.sel?.id); if (!f) return; commit(); f.w.cfg.html = AI_FX[ao.dataset.aiopt](f.w.cfg.html); closePop(); renderAll(); toast("AI: " + AI_OPTS.find(o => o[0] === ao.dataset.aiopt)[1].toLowerCase()); return; }
-  if (t.closest("[data-sysforms]")) { ui.showSystemForms = !ui.showSystemForms; t.closest("[data-sysforms]").setAttribute("aria-checked", ui.showSystemForms); if (ui.showSystemForms) toast(`${SYSTEM_FORM_COUNT} system forms would be listed under “System”`, false); return; }
+  if (t.closest("[data-sysforms]")) { ui.showSystemForms = !ui.showSystemForms; ui.pg.forms = 0; ui.pg.wsforms = 0; refreshLists(); return; }
+  const pgb = t.closest("[data-pg]"); if (pgb && !pgb.disabled) { ui.pg[pgb.dataset.pg] = (ui.pg[pgb.dataset.pg] || 0) + +pgb.dataset.d; refreshLists(); return; }
   const ps = t.closest("[data-popseg] button"); if (ps) { const f = findW($("#pop").dataset.wid); commit(); f.w.cfg.mode = ps.dataset.v; $$("button", ps.parentElement).forEach(b => b.setAttribute("aria-pressed", b === ps)); renderCanvas(); return; }
   if (!t.closest("#pop") && !$("#pop").hidden && !t.closest("[data-act=primary]")) closePop();
   // format bar
@@ -1584,7 +1697,7 @@ document.addEventListener("click", e => {
   const al = t.closest("[data-al]"); if (al) { const [x, y] = al.dataset.al.split(","); const s = selTarget(); commit(); s.ax = x; s.ay = y; renderCanvas(); renderInspector(); return; }
   // drawers
   const at = t.closest("[data-addtab]"); if (at) { ui.addTab = at.dataset.addtab; renderDrawer(); return; }
-  const ad = t.closest("[data-add]"); if (ad) { addWidget(ad.dataset.add, ad.dataset.tpl); return; }
+  const ad = t.closest("[data-add]"); if (ad) { addWidget(ad.dataset.add, ad.dataset.tpl, null, ad.dataset.preset ? JSON.parse(ad.dataset.preset) : null); return; }
   const as = t.closest("[data-addsec]"); if (as) { addSection(visibleSecs("main").length, as.dataset.addsec); return; }
   const ar = t.closest("[data-addregion]"); if (ar) { commit(); const s = S(ar.dataset.addregion === "right" ? "Right sidebar" : "Left panel", ar.dataset.addregion, null, "sidebar", []); state.sections.push(s); select("s", s.id); toast("Added sidebar on every page"); return; }
   const pt = t.closest("[data-pattern]"); if (pt) { toast(`“${pt.dataset.pattern}” would replace the header (patterns load from templates)`, false); return; }
@@ -1594,6 +1707,8 @@ document.addEventListener("click", e => {
   const ss = t.closest("[data-selsec]"); if (ss) { select("s", ss.dataset.selsec); scrollToSel(); return; }
   const sw = t.closest("[data-selw]"); if (sw) { select("w", sw.dataset.selw); scrollToSel(); return; }
   const pr = t.closest("[data-preset]"); if (pr) { const p = PRESETS.find(x => x.name === pr.dataset.preset); commit(); state.app.theme = { preset: p.name, tokens: { ...p.t } }; renderCanvas(); renderDrawer(); toast(`Applied “${p.name}” theme`); return; }
+  const lsc = t.closest("[data-lscope]"); if (lsc) { ui.layersAll = lsc.dataset.lscope === "all"; renderDrawer(); return; }
+  const gw = t.closest("[data-gow]"); if (gw) { state.page = gw.dataset.gop; renderAll(); select("w", gw.dataset.gow); scrollToSel(); return; }
   const tsc = t.closest("[data-tscope]"); if (tsc) { ui.themeScope = tsc.dataset.tscope; renderDrawer(); return; }
   const tv = t.closest("[data-tokv]"); if (tv) { setToken(tv.dataset.tokv, isNaN(+tv.dataset.v) ? tv.dataset.v : +tv.dataset.v); return; }
   const tr = t.closest("[data-tokreset]"); if (tr) { const pg = state.pages.find(p => p.id === state.page); commit(); delete pg.theme.tokens[tr.dataset.tokreset]; if (!Object.keys(pg.theme.tokens).length) pg.theme = null; renderCanvas(); renderDrawer(); return; }
@@ -1630,6 +1745,10 @@ function doAct(a, el) {
     case "primary": { const wid = el?.closest?.("#site [data-wid]")?.dataset.wid; if (wid && ui.sel?.id !== wid) select("w", wid); const f = findW(ui.sel?.id); if (!f) return; if (f.w.type === "content") startEditing(f.w.id, true); else if (f.w.type === "page-navigation") setDrawer("pages"); else if (["signin", "notifications", "hil-inbox", "site-branding"].includes(f.w.type)) { ui.inspTab.w = "content"; renderInspector(); } else openSetup(f.w); break; }
     case "tab": ui.inspTab[ui.sel.kind] = el.dataset.tab; renderInspector(); break;
     case "ai": openAiPop(el); break;
+    case "page-up": case "page-down": { const p = selTarget(), i = state.pages.indexOf(p), j = i + (a === "page-up" ? -1 : 1); if (!state.pages[j]) return; commit(); [state.pages[i], state.pages[j]] = [state.pages[j], state.pages[i]]; renderAll(); break; }
+    case "del-page": deletePageDialog(selTarget()); break;
+    case "expand": toast("Expanded view: properties on the left, live preview on the right (as today)", false); break;
+    case "ext": toast("Opens in a new tab", false); break;
     case "detach": { const w = selTarget(); commit(); w.def = uid("d"); renderAll(); toast("Made a separate copy: changes here no longer affect the other places"); break; }
     case "classic": showModal(`<h3>Switch to the classic editor?</h3><p>During the transition release the classic editor is one click away. Both edit the same app, nothing is converted or lost, and you can come back any time.</p><div class="mf"><button class="btn" data-close>Stay here</button><button class="btn primary" data-close>Open classic editor</button></div>`); break;
     case "do-publish": hideModal(); toast("Published as version 13"); break;
@@ -1662,6 +1781,28 @@ const AI_FX = {
 function openAiPop(anchor) {
   openPop(anchor, `<div class="ph"><b>Improve with AI</b><button class="ibtn" data-closepop aria-label="Close">${ic("x")}</button></div><div class="pb"><div class="picklist">${AI_OPTS.map(([k, l]) => `<button class="pick" data-aiopt="${k}"><span class="av">${ic("spark")}</span><span><b>${l}</b></span></button>`).join("")}</div><div class="note">AI edits are ordinary edits: one Undo reverts them. Dynamic values like {{ user.firstName }} are kept.</div></div>`, 300);
 }
+function refreshLists() {
+  const pop = $("#pop");
+  if (!pop.hidden && pop.dataset.wid && findW(pop.dataset.wid)) openSetup(findW(pop.dataset.wid).w); else renderDrawer();
+}
+function openMenu(anchor, items) {
+  const m = $("#menu"), r = anchor.getBoundingClientRect();
+  m.innerHTML = items.map(([k, l, on]) => k === "-" ? "<hr>" : k === "h" ? `<div class="mh">${l}</div>` : `<button role="menuitem" data-mi="${k}">${l}${on ? `<span class="ck">✓</span>` : ""}</button>`).join("");
+  m.hidden = false; m.style.top = r.bottom + 4 + "px"; m.style.left = Math.min(r.left, innerWidth - 260) + "px";
+}
+function menuAct(k) {
+  if (k === "labels") { ui.labels = !ui.labels; renderCanvas(); toast(ui.labels ? "Labels always shown" : "Labels on hover", false); }
+  else if (k === "state") { ui.stateInspector = !ui.stateInspector; toast("State inspector " + (ui.stateInspector ? "shown" : "hidden"), false); }
+  else if (k === "savever") showModal(`<h3>Save a named version</h3><p>Keeps a restore point in Version history. It does not publish.</p><input class="inp" placeholder="Label, e.g. Before theme change" autofocus><div class="mf"><button class="btn" data-close>Cancel</button><button class="btn primary" data-close>Save version</button></div>`);
+  else if (k === "hist") setDrawer("history");
+  else if (k === "publishset") toast("Opens Publish settings (targets: Local, S3, Cloudflare R2; static app; tenant home app)", false);
+  else if (k === "keys") showModal(`<h3>Keyboard shortcuts</h3><div class="rows">${[["Ctrl+S", "Save"], ["Ctrl+Z / Ctrl+Y", "Undo / Redo"], ["Delete", "Delete selection (Undo available)"], ["Ctrl+D", "Duplicate"], ["Alt+↑ / Alt+↓", "Move up / down"], ["Enter", "Open: edit text or choose"], ["Esc", "Select parent / close"], ["Alt+F10", "Focus the element toolbar"], ["A P L D T M", "Add, Pages, Layers, Data, Theme, Media"]].map(([k2, l]) => `<div class="row"><span style="width:130px;font-family:IBM Plex Mono,Consolas,monospace;font-size:12px">${k2}</span><span>${l}</span></div>`).join("")}</div><div class="mf"><button class="btn primary" data-close>Close</button></div>`);
+  else if (k === "classic") doAct("classic");
+  else if (k === "pv-editor") togglePreview();
+  else if (k === "pv-visitor") toast("Opens the verified custom domain signed out. Disabled with a reason when no domain is mapped.", false);
+  else if (k === "pv-live") toast("Opens the live app in a new tab", false);
+  else if (k === "pv-domain") toast("Opens Custom Domains in Tenant Admin", false);
+}
 function openSectionPop(anchor, at) {
   const items = [["stack", "Stacked", "stack"], ["row", "Side by side", "cols"], ["wrap", "Card grid", "wrap"], ["hero", "Hero", "hero"], ["stats", "Stats row", "chart"], ["agents", "Agent gallery", "bot"], ["cta", "Call to action", "mega"], ["faq", "FAQ", "help"]];
   openPop(anchor, `<div class="ph"><b>Add a section here</b><button class="ibtn" data-closepop aria-label="Close">${ic("x")}</button></div><div class="pb"><div class="tiles">${items.map(([k, l, i]) => `<button class="tile" data-secat="${at}" data-kind="${k}"><span class="thumb" style="height:40px">${ic(i, "width:20px;height:20px;color:var(--bf-muted)")}</span><b>${l}</b></button>`).join("")}</div></div>`, 320);
@@ -1674,7 +1815,8 @@ let pendingSnap = null;
 document.addEventListener("focusin", e => { if (e.target.matches("#insp [data-p], #drawer [data-tok]")) pendingSnap = snapshot(); });
 document.addEventListener("input", e => {
   const t = e.target;
-  if (t.id === "addSearch") { ui.addSearch = t.value; const pos = t.selectionStart; renderDrawer(); const n = $("#addSearch"); n.focus(); n.setSelectionRange(pos, pos); return; }
+  if (t.dataset.psearch) { ui.q[t.dataset.psearch] = t.value; ui.pg[t.dataset.psearch] = 0; const pos = t.selectionStart, key = t.dataset.psearch; refreshLists(); const n = $(`[data-psearch="${key}"]`); if (n) { n.focus(); n.setSelectionRange(pos, pos); } return; }
+  if (t.id === "addSearch") { ui.addSearch = t.value; ["wsagents", "wscats", "wsforms"].forEach(k => ui.pg[k] = 0); const pos = t.selectionStart; renderDrawer(); const n = $("#addSearch"); n.focus(); n.setSelectionRange(pos, pos); return; }
   if (t.matches("#insp [data-p]")) {
     if (pendingSnap) { undoStack.push(pendingSnap); redoStack = []; pendingSnap = null; syncUndo(); }
     const o = selTarget(); let v = t.value; if (t.dataset.num !== undefined) v = +v;
@@ -1761,7 +1903,7 @@ document.addEventListener("keydown", e => {
 let drag = null;
 document.addEventListener("dragstart", e => {
   const tile = e.target.closest("[data-add]"), m = e.target.closest("[data-dragmedia]"), w = e.target.closest("#site [data-wid]");
-  if (tile) drag = { kind: "new", type: tile.dataset.add, tpl: tile.dataset.tpl, label: WT[tile.dataset.add].label };
+  if (tile) drag = { kind: "new", type: tile.dataset.add, tpl: tile.dataset.tpl, preset: tile.dataset.preset ? JSON.parse(tile.dataset.preset) : null, label: tile.dataset.preset ? JSON.parse(tile.dataset.preset).name : WT[tile.dataset.add].label };
   else if (m) drag = { kind: "media", key: m.dataset.dragmedia, label: "Image" };
   else if (w && !ui.editing) drag = { kind: "move", id: w.dataset.wid, label: findW(w.dataset.wid).w.name };
   else return;
@@ -1799,7 +1941,7 @@ document.addEventListener("drop", e => {
   const tw = e.target.closest?.("#site [data-wid]");
   if (drag.kind === "media" && tw && findW(tw.dataset.wid).w.type === "image") { commit(); findW(tw.dataset.wid).w.cfg.media = drag.key; select("w", tw.dataset.wid); toast("Image replaced"); drag = null; return; }
   const sp = dropSpot(e); if (!sp) { drag = null; return; }
-  if (drag.kind === "new") addWidget(drag.type, drag.tpl, { s: sp.sec, i: sp.i });
+  if (drag.kind === "new") addWidget(drag.type, drag.tpl, { s: sp.sec, i: sp.i }, drag.preset);
   else if (drag.kind === "media") { commit(); const w = newWidget("image"); w.cfg.media = drag.key; sp.sec.widgets.splice(sp.i, 0, w); select("w", w.id); toast("Added image"); }
   else if (drag.kind === "move") {
     const f = findW(drag.id); commit();
