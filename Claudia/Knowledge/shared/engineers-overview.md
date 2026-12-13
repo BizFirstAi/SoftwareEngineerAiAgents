@@ -66,7 +66,7 @@ Adding a 4th+ role: create the same `agents\`/`mcp-servers\`/`rag\`/`testing\` s
   for this session's real behavior changes) + `testing\app-studio-test-strategy.html`.
 - `design\visual-editor-design\` — the App Studio Designer builder-UX design series (click-to-edit,
   freeform positioning, undo/redo, responsive editing, widget toolbox, etc.) + a real
-  Visual-builders/Vercel/App-Studio capability comparison.
+  Visual-builders/App-Studio capability comparison.
 - `design\targets\` — 5 App Studio target/design specs (page-first-design, pages-navigation,
   project-app-unification, section-layout-model, workflow-widgets).
 - `architecture.md`/`design-and-plan.md`/`STATUS.md`/`lessons\` — project history.

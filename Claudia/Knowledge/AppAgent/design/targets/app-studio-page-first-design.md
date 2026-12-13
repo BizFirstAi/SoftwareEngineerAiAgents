@@ -57,9 +57,9 @@ that target's `AppPage`/`AppNavMenu`/routing-engine work is correct and stays; w
   entityType: page.entityType})` — this stays correct for Physical/Virtual page navigation;
   what's new is menu items that AREN'T page navigation at all (Part 5).
 
-## Part 0 — industry research: Webflow/Squarespace's page-first model, confirmed pattern
+## Part 0 — industry research: the visual-builder page-first model, confirmed pattern
 
-All three (and WordPress's block editor to a lesser extent) share the same information
+Typical visual builders share the same information
 architecture, which is the inverse of App Studio's current one:
 
 - **The Pages list is the primary navigation of the editor itself**, not a config screen you
@@ -73,7 +73,7 @@ architecture, which is the inverse of App Studio's current one:
   page's own content list.
 - **A menu item's target is explicitly polymorphic**, always at least: an internal page, an
   external URL (opens in the same or a new tab), and an anchor/scroll-to-section on the current
-  page. a typical visual builder's own menu-item editor literally offers this as a type selector when you add an item.
+  page. A typical visual builder's own menu-item editor literally offers this as a type selector when you add an item.
   This directly matches Binoy's point 5 above — not a novel idea, it's the universal baseline.
 
 Design conclusion: adopt this shape wholesale. The rest of this spec is the mechanical mapping

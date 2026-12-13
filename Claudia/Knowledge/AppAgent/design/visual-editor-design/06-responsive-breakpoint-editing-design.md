@@ -101,7 +101,7 @@ Builder needs):
 
 768/1024 are the two most common device-class boundaries in real analytics data (iPad portrait is
 768px wide; 1024px is the standard "small laptop / large tablet landscape" cutoff) and are already
-what visual builders, Squarespace, and Webflow all converge on. Picking anything more exotic would fight
+what visual builders all converge on. Picking anything more exotic would fight
 designer intuition for no benefit — this is a case where "match the incumbent" is the right call,
 not a novel choice to defend.
 

@@ -60,7 +60,7 @@ landed.
 want matching usability [to visual builders]." Every design doc was explicitly checked against real visual builders UX
 patterns (Task 2's floating-overlay model, Task 3's flow-vs-canvas opt-in matching visual-builder editors's own
 retreat from pure free-position, Task 5's session-local undo matching a typical visual builder's own model, Task 6's
-3-breakpoint device model matching Squarespace/Webflow convention) — a deviation from a design
+3-breakpoint device model matching common visual-builder convention) — a deviation from a design
 doc's stated UX behavior is meant to be flagged back as a regression during build, not quietly taken
 as a shortcut.
 

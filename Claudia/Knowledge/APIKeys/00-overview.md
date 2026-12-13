@@ -207,7 +207,7 @@ Workflow → API Node → Configure with API key
 
 ### Third-Party Services
 ```
-Zapier → BizFirst → Authenticate with API key
+Automation tool → BizFirst → Authenticate with API key
 ```
 
 ## Related Documentation

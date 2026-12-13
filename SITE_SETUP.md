@@ -32,14 +32,7 @@ https://yourusername.github.io/SoftwareEngineerAiAgents/Claudia/AGENTS.md
 3. Deploy
 4. Files served at: `https://your-project.pages.dev/`
 
-### Option 3: Vercel
-
-1. Import GitHub repo
-2. Framework = Other
-3. Deploy
-4. Files served at: `https://your-project.vercel.app/`
-
-### Option 4: Self-Hosted (Apache/Nginx)
+### Option 3: Self-Hosted (Apache/Nginx)
 
 **Apache (.htaccess)**
 ```
@@ -132,5 +125,4 @@ To update files:
 For hosting questions:
 - GitHub Pages: https://docs.github.com/en/pages
 - Cloudflare Pages: https://developers.cloudflare.com/pages/
-- Vercel: https://vercel.com/docs
 - Nginx: https://nginx.org/en/docs/

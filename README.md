@@ -80,6 +80,6 @@ This documentation is designed for public hosting. To serve these files:
 4. Use [sitemap.txt](sitemap.txt) for crawler navigation
 5. [robots.txt](robots.txt) permits all crawlers
 
-Popular hosting: GitHub Pages, Cloudflare Pages, Vercel, or self-hosted.
+Popular hosting: GitHub Pages, Cloudflare Pages, or self-hosted.
 
 Once hosted, AI tools can read the index and fetch files as needed without GitHub's rate limits.

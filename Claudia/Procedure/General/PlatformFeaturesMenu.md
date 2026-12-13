@@ -135,7 +135,7 @@ For power users and advanced scenarios.
   - CRM: Salesforce, HubSpot, Pipedrive
   - Communication: Slack, Teams, Email, SMS
   - Data: Elasticsearch, MongoDB, PostgreSQL, SQL Server
-  - Tools: Zapier, Make, IFTTT
+  - Tools: automation platforms, IFTTT
   - ERP: Odoo, SAP, NetSuite
 - **Complexity:** Intermediate to Advanced
 - **🚀 Explore Integrations**
