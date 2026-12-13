@@ -216,14 +216,14 @@ The unit tests pass because they run on SQLite. Stamps written by the cascade it
 | L19 | New untracked backend files under `src/mvc-server/AI/...` and `Controllers/AI/AppStudio/` | The index already mixes `Ai/` (18,341 entries) and `AI/` (102). `Web.Server.Core.csproj` has explicit `Compile Include="Controllers\Ai\AppStudio\AppStudioTextAssistController.cs"` and `...DeletedAppController.cs`, which won't match `AI/` on a case-sensitive checkout (Linux CI or containers). | Normalise to `Ai/` with `git mv` before committing. |
 | L20 | `Extended.Services/DependencyInjection.cs:35-47` | `IAgentLlmClient` exists only as a side effect of the FlowAiAgent node plugin. A host without that plugin returns 500 at controller activation instead of 503. | Register it explicitly (`TryAddScoped`). |
 | L21 | `app-handlers-generic/src/services/session/AuthTokenSessionProvider.ts:24-30`, `AppEngine.ts:318-323` | The visitor is decoded only on `loadApp`/`refreshSession`. When the token expires or is revoked mid-session, the signed-in UI, `{{ user.* }}` values and role-gated elements stay visible until reload. This is UI only: the APIs still reject the token. | Re-read on token refresh or logout events, or re-check `exp` in `getSession()`. |
-| L22 | Comments in product source | Competitor names remain: `app-handlers-core/src/types/FlexLayout.ts:22` (Figma, Framer, Webflow), `ThemeTokens.ts:49` (Shopify), `designer-components-react/src/assetPicker/AssetPickerPopover.tsx:41` (WordPress), backend `Ai/AIExtension/.../Entities/AppPage.cs:52` (Webflow). **No "Wix" occurrence remains anywhere** in `src/app-studio` or the backend AI/Web.Server trees. None of these names was added by this diff. | Reword the comments neutrally. |
+| L22 | Comments in product source | Third-party product names remain in comments: `app-handlers-core/src/types/FlexLayout.ts:22` (third-party tool names), `ThemeTokens.ts:49` (third-party product name), `designer-components-react/src/assetPicker/AssetPickerPopover.tsx:41` (third-party product name), backend `Ai/AIExtension/.../Entities/AppPage.cs:52` (third-party product name). **No "Wix" occurrence remains anywhere** in `src/app-studio` or the backend AI/Web.Server trees. None of these names was added by this diff. | Reword the comments neutrally. |
 
 ## NIT
 
 1. Botched competitor-name scrub left meaningless text:
-   - `app-handlers-core/src/types/AppSection.ts:83` ("Figma Studio both make…")
+   - `app-handlers-core/src/types/AppSection.ts:83` (garbled comment text)
    - `FlexLayout.ts:52` ("site builders Studio's four position types")
-   - `designer-components-react/src/ui/FlexPropertiesEditor.tsx:161` ("Figma Studio both use")
+   - `designer-components-react/src/ui/FlexPropertiesEditor.tsx:161` (garbled comment text)
 2. `publish/publishChecklistModel.ts:44`: `ALT_RE` matches `alt=` inside another attribute's value, giving a false "has alt". Parse with a `<template>` instead of regex.
 3. `editing/EditHistoryToasts.tsx:52-53`: a document-wide subtree MutationObserver runs for the designer's lifetime just to position toasts. A ResizeObserver on the canvas would do.
 4. `api-client deletion-types.ts`: `DeletedAppUser.userID: number`, but backend `DeletedAppActor.UserID` is `int?`.
