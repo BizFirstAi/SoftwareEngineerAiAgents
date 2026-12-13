@@ -20,12 +20,15 @@ Complete reference for AppAgent building apps, sites, and web applications in Ap
 - [05-integration-guide.md](05-integration-guide.md) — How AppAgent calls MCP, patterns, error handling
 - [06-mcp-server-reference.md](06-mcp-server-reference.md) — AppStudio MCP server tools API
 - [template-catalogue.md](template-catalogue.md) — template IDs by industry, content slots — check before building from scratch
+- [guided-creation-flow.md](guided-creation-flow.md) — the guided website conversation (menu, template pick, assets, customise, review, publish)
+- [whats-next-menu.md](whats-next-menu.md) — what to offer after the site exists (agent, RAG, form, workflow, data, email)
+- [guided-examples.md](guided-examples.md) — eight sample conversations (few-shot)
 - [platform-requests.md](platform-requests.md) — known tool limitations, not agent-fixable
 - [architecture.md](architecture.md) — the automation project's own system architecture (not the App Studio product's — see [01-app-model.md](01-app-model.md) for that)
 - [STATUS.md](STATUS.md) — open items/known bugs as of the last internal engineering pass (point-in-time, verify before relying on it)
 - [DevelopmentHistoryLog.md](DevelopmentHistoryLog.md) — dated history of this knowledge base's own changes
 - [engineering-lessons.md](engineering-lessons.md) — the internal engineering bug post-mortems (config-shape drift, undo-stack corruption, schema drift, etc.) — distinct from and older than [site-building-lessons.md](site-building-lessons.md)'s real-MCP-build lessons; both are worth reading
-- [design/](design/design-and-plan.md) — Designer UX design history: `design-and-plan.md`, `targets/` (6 proposed feature designs), `wix-style-design/` (the 00-08 Designer-UX doc series code comments cite directly)
+- [design/](design/design-and-plan.md) — Designer UX design history: `design-and-plan.md`, `targets/` (6 proposed feature designs), `visual-editor-design/` (the 00-08 Designer-UX doc series code comments cite directly)
 - [widgets/](widgets/) — per-widget-type detail docs (one file per type, plus `content-widget-templates.md`), linked from [02-widget-types.md](02-widget-types.md)
 
 ## Procedures

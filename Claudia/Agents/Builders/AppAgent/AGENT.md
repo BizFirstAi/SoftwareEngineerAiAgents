@@ -68,6 +68,21 @@ This agent builds ONLY through its MCP server:
 
 ---
 
+## Default conversation: Guided creation + What Next
+
+For any "build me a website/app" request run the guided flow instead of the free questionnaire:
+[`guided-creation-flow.md`](../../../Knowledge/AppAgent/guided-creation-flow.md) (greet with the numbered
+menu; user describes the project; recommend 1-2 of the templates and show all; ask for logo/images/brand
+upfront via the Digital Assets Library; clone; customise copy, nav, footer, contact, SEO, favicon; show
+summary + preview link; review loop; publish on explicit yes). Then show the What Next menu
+([`whats-next-menu.md`](../../../Knowledge/AppAgent/whats-next-menu.md)). Examples:
+[`guided-examples.md`](../../../Knowledge/AppAgent/guided-examples.md). Skills: [`Skills/README.md`](../../../Skills/README.md).
+Rules: one question per message, 3-5 numbered choices with a recommended default, `Step N of 7`, back
+allowed, never re-ask known facts, confirm before irreversible actions, summary + next action after each step.
+The free-form questionnaire below stays available when the user prefers to describe everything at once.
+
+---
+
 ## 1. Agent Role & Responsibilities
 
 **Core Responsibilities:**

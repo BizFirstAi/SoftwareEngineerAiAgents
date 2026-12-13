@@ -3,8 +3,8 @@
 Living status file. Updated as work completes — single source of truth for what's done vs. not, not
 a changelog. See `design-and-plan.md` for the plan and `lessons/README.md` for accumulated findings.
 `architecture.md` is the end-to-end reference. The authoritative, most granular live-status file for
-the wix-style-design build phase specifically remains
-`Documentation\Employees\agentic-coding\docs\wix-style-design\00-implementation-status.md` — this
+the visual-editor-design build phase specifically remains
+`Documentation\Employees\agentic-coding\docs\visual-editor-design\00-implementation-status.md` — this
 file summarizes it, doesn't replace it.
 
 ## Done
@@ -14,7 +14,7 @@ file summarizes it, doesn't replace it.
   built as a reusable Clone-App template per Binoy's explicit "anyone can clone from this" goal.
   Uncovered the nested-`AppSection.appSections` Designer gap (see `architecture.md` §2) — fixed via
   the shared `sectionTree.ts` helper module, now the single place all section-tree logic lives.
-- **All 6 wix-style-design design docs** (Tasks 1-6) — written, consolidated-reviewed together for
+- **All 6 visual-editor-design design docs** (Tasks 1-6) — written, consolidated-reviewed together for
   file-overlap risk before any implementation started, sequencing derived from that review (2 → 6 →
   3, with 1/4/5 running in parallel where genuinely independent).
 - **Task 2 (click-to-edit unified Designer) — all 6 phases built and typecheck-clean.** Unified the
@@ -66,9 +66,9 @@ file summarizes it, doesn't replace it.
 - **Real infrastructure cleanup**: killed 11 leftover MSBuild build-server nodes eating ~350MB on this
   memory-constrained (~7.7GB) dev box, applied 3 rounds of DB migrations to close schema drift between
   the live dev DB and the declarative SSDT source (in both directions — see `lessons/README.md`).
-- **A Wix vs. Vercel Hobby vs. App Studio comparison chart**, built as a real HTML file (not an
+- **A visual builders vs. Vercel Hobby vs. App Studio comparison chart**, built as a real HTML file (not an
   externally-hosted Artifact, per project policy) at
-  `Documentation\Employees\agentic-coding\docs\wix-style-design\comparison-wix-vercel-appstudio.html`
+  `Documentation\Employees\agentic-coding\docs\visual-editor-design\comparison-visual-builders.html`
   — App Studio's column filled honestly from actually-verified capabilities, not aspirational claims.
 
 ## Not started
@@ -85,7 +85,7 @@ file summarizes it, doesn't replace it.
   blocked on the cross-workspace package-consumption wiring (`architecture.md` §6) being actually set
   up, not just documented. Digital-assets-library's backend prerequisite is now done.
 - **Task 8 ("View" menu → Always Show Labels toggle)** — scope fully specified (one toggle, not two;
-  default hover-only reveal for both labels and the action button, matching Wix/Webflow/Squarespace/
+  default hover-only reveal for both labels and the action button, matching Webflow/Squarespace/
   Framer convention), small enough to build directly, not yet dispatched.
 - **Task 4c (analytics backend)** and **Task 5 Phase 2 (full Category-B undo coverage)** —
   deliberately out of scope for this batch per each task's own design doc; revisit only if asked.

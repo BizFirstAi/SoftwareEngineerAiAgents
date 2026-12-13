@@ -1,4 +1,4 @@
-1# Target: App Studio — Page-first design (Wix-style primary canvas) + page-scoped widgets + multi-target menu items
+1# Target: App Studio — Page-first design (visual-builder-style primary canvas) + page-scoped widgets + multi-target menu items
 
 ## Problem statement
 
@@ -11,10 +11,10 @@ Binoy, across several messages, live in the Designer:
    here." Landed on a hybrid after discussion: a Page owns a set of widgets (not one), the primary
    section is an empty-by-default "outlet," and adding a widget while a page is being edited
    auto-tags it to that page — no separate assign-to-page step.
-3. "What you think is a better choice. Any product like Wix, they lead with page design. Our
+3. "What you think is a better choice. Any product like visual builders, they lead with page design. Our
    design is anti usability pattern." — direct push to commit to page-first as the Designer's
    primary interaction model, not a secondary screen bolted onto section/layout editing.
-4. "Write it up as a target spec... just copy the usability style of wix that would be more than
+4. "Write it up as a target spec... just copy the usability style of modern visual builders that would be more than
    enough."
 5. "also remember, not all menu items load widgets. some menu items will open a url on a new
    window, some will just focus on a bookmark etc" / "keep various types of targets when designing
@@ -57,7 +57,7 @@ that target's `AppPage`/`AppNavMenu`/routing-engine work is correct and stays; w
   entityType: page.entityType})` — this stays correct for Physical/Virtual page navigation;
   what's new is menu items that AREN'T page navigation at all (Part 5).
 
-## Part 0 — industry research: Wix/Webflow/Squarespace's page-first model, confirmed pattern
+## Part 0 — industry research: Webflow/Squarespace's page-first model, confirmed pattern
 
 All three (and WordPress's block editor to a lesser extent) share the same information
 architecture, which is the inverse of App Studio's current one:
@@ -73,7 +73,7 @@ architecture, which is the inverse of App Studio's current one:
   page's own content list.
 - **A menu item's target is explicitly polymorphic**, always at least: an internal page, an
   external URL (opens in the same or a new tab), and an anchor/scroll-to-section on the current
-  page. Wix's own menu-item editor literally offers this as a type selector when you add an item.
+  page. a typical visual builder's own menu-item editor literally offers this as a type selector when you add an item.
   This directly matches Binoy's point 5 above — not a novel idea, it's the universal baseline.
 
 Design conclusion: adopt this shape wholesale. The rest of this spec is the mechanical mapping
@@ -176,7 +176,7 @@ This is the structural change, not just a picker fix:
 ## Part 4 — reconciliation with tonight's other builds (read before touching any of these)
 
 - `AppConfigScreen.tsx` (General/Sections/Widgets tabs, full-screen, replaces the old Properties
-  sidebar) **stays** — it's a secondary/admin surface (matches Wix's own separate "Site Settings"
+  sidebar) **stays** — it's a secondary/admin surface (matches a typical visual builder's own separate "Site Settings"
   concept), not the primary canvas. Only its Widgets tab gains the Page-grouping above.
 - `CanvasPanel.tsx` **splits**: its Section/Layout-editing half becomes "Layout Design" (Part 3);
   its widget-add/edit/remove machinery (`SectionCard`/`WidgetChip`/`AddWidgetModal`/
@@ -196,7 +196,7 @@ Binoy: "not all menu items load widgets. some menu items will open a url on a ne
 will just focus on a bookmark etc... keep various types of targets when designing menu item."
 
 A menu-visible `AppPage` today implicitly means "target = this page's widgets." Generalize: a menu
-item's target gets an explicit type, matching Wix's own menu-item type selector (Part 0):
+item's target gets an explicit type, matching a typical visual builder's own menu-item type selector (Part 0):
 
 ```csharp
 /// MenuTargetType: "Page" | "ExternalUrl" | "Anchor" — CHECK-constrained, same convention as

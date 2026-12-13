@@ -12,7 +12,7 @@ App Studio exposes how the page is built (sections, regions, flex properties, wi
 template bindings) instead of letting people work on what the page looks like, so every change
 takes a detour through a drawer, a side panel or a modal.
 
-Wix feels easy for one reason: **you edit the thing itself, where it is, and the controls come to
+Visual builders feel easy for one reason: **you edit the thing itself, where it is, and the controls come to
 you.** Everything below follows from that.
 
 ## What I hit, in the order a new user hits it
@@ -125,7 +125,7 @@ you.** Everything below follows from that.
 | P4 | Bindings and logo rendered in Design and Preview, outlines on hover only, Layers with hidden items | Makes the canvas trustworthy (F2, F3, F11) | M |
 | P5 | Create app from anywhere, template gallery with thumbnails, app cards | Fixes the start (F1) | M |
 
-Each phase is shippable alone. P1 and P2 together are what will make it feel like Wix.
+Each phase is shippable alone. P1 and P2 together are what will make it feel like a modern visual builder.
 
 ## Code pointers (for whoever builds it)
 

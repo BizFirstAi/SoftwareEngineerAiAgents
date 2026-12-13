@@ -1,7 +1,7 @@
 # Widget Toolbox + Cross-Section Drag-and-Drop — Design
 
 Status: Design + build combined (Binoy's instruction for this task: "Spec it out as a design doc
-and complete the coding for this"). Companion to the other `wix-style-design` docs — this one is a
+and complete the coding for this"). Companion to the other `visual-editor-design` docs — this one is a
 new post-batch feature request, not one of the original nine tasks; it builds on Task 2's unified
 canvas/overlay/drawer shell and Task 3's native-pointer-drag precedent.
 
@@ -60,10 +60,10 @@ Two capabilities, neither of which exists today (confirmed by reading the real c
 
 ## 3. The four drag interactions — and how a real user tells them apart
 
-Adding this feature makes FOUR distinct drag gestures exist in the same UI. Wix itself keeps these
+Adding this feature makes FOUR distinct drag gestures exist in the same UI. Visual builders themselves keeps these
 visually distinguishable mostly through *where the cursor starts* and *what element moves under it*
 — not through a mode toggle — so this design follows the same principle instead of adding new UI
-chrome (a legend, a mode switch) that Wix itself doesn't need either:
+chrome (a legend, a mode switch) that Visual builders themselves doesn't need either:
 
 | # | Drag starts on… | Drag ends on… | What happens | Where it's available |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ section reorders, dropping in a different one moves it, both from the exact same
   it's #2 or #3, since from the target section's point of view both are simply "something is about
   to be added to me," which is the only fact that section-level UI needs to communicate.
 - The Toolbox panel's own hint text ("Drag an item onto any section to place it there") sets
-  expectation before the user starts dragging at all — Wix's own Add Elements panel carries the
+  expectation before the user starts dragging at all — a typical visual builder's own Add Elements panel carries the
   same kind of one-line hint.
 
 ## 4. Drag mechanics: native HTML5 drag-and-drop, not `@dnd-kit`
@@ -235,7 +235,7 @@ already use (Task 2, Phase 4) — not a new panel type, not a permanent sidebar.
 `DesignerDrawer` union grows from `'pages' | 'structure' | null` to `'pages' | 'structure' | 'toolbox'
 | null`; `DesignerToolbar.tsx` gets a third icon button next to the existing Pages/Site Structure pair
 (`FiBox`, "Toolbox — drag new or existing widgets onto any section"). Rejected alternative: a
-permanent docked palette column (closer to some Wix-adjacent tools' literal layout) — rejected because
+permanent docked palette column (closer to some visual-builder adjacent tools' literal layout) — rejected because
 this codebase already settled on "drawers for anything that isn't the always-visible canvas itself"
 as its own convention this session (Pages, Site Structure), and a fourth, fifth interaction surface
 competing for permanent screen width would fight the unified-canvas philosophy Task 2 established.

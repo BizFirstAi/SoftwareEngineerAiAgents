@@ -84,10 +84,10 @@ Do **not** replace the flow layout engine. Two reasons, one architectural and on
   renders correctly after this session's nested-section and region-grid work landed. Free
   positioning should follow the same rule: a new optional `AppSection.layoutMode?: 'flow' |
   'canvas'` (default `'flow'`, i.e. unset = today's behavior, byte-identical for every existing app).
-- **Product**: Wix itself has been moving *away* from pure free-position as the default. Its
+- **Product**: Visual builders themselves has been moving *away* from pure free-position as the default. Its
   original Editor (2013-era) was 100% absolute-position and became notorious for unusable mobile
   layouts and accessibility problems, because free position has no inherent responsive behavior —
-  every element needs hand-tuned per-breakpoint coordinates or it breaks. Wix's newer "Editor X" /
+  every element needs hand-tuned per-breakpoint coordinates or it breaks. a typical visual builder's newer "Editor X" /
   Studio product deliberately reintroduced flex/grid-based "smart" layout as the recommended default,
   with free positioning kept as an option for specific marketing/hero-style sections. That's a
   strong signal to copy the *option*, not make it the primary model: keep flow sections as the
@@ -114,7 +114,7 @@ Do **not** replace the flow layout engine. Two reasons, one architectural and on
    session's `LivePreviewPanel` click-to-select surface, which already emits `data-widget`
    attributes to hook into) — drag updates a local x/y during the gesture, commits via a new
    `updateWidgetPosition(appWidgetID, {top,left,width,height,zIndex})` store action on drop.
-   Wix-parity expectations that materially add scope here: snap-to-grid/alignment guides against
+   visual-builder parity expectations that materially add scope here: snap-to-grid/alignment guides against
    sibling widgets, resize handles (not just move), keyboard arrow-key nudging, multi-select drag.
 5. **Persistence**: `updateWidgetPosition` merges into the widget's existing
    `styleConfiguration.widgetContainer.style` and PUTs through `AppWidgetsApiClient.update` — the
@@ -138,7 +138,7 @@ Do **not** replace the flow layout engine. Two reasons, one architectural and on
 | **Total** | **Single-breakpoint (desktop-only) canvas mode** | **~20–27 dev-days (4–6 weeks)** |
 
 This estimate is for **one** coordinate set (no responsive breakpoints yet). Per-breakpoint
-coordinates (true Wix parity — independent desktop/tablet/mobile placement) is Task 6's scope and
+coordinates (true visual builders parity — independent desktop/tablet/mobile placement) is Task 6's scope and
 would add meaningfully more on top of this; it is not included above.
 
 ## 5. Blockers / risks

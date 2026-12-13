@@ -1,4 +1,4 @@
-# Wix-Style Design Series — Implementation Status
+# visual-builder-style Design Series — Implementation Status
 
 **Purpose of this file**: single source of truth for where this multi-task build stands. If this
 session drops, read this file first — it tells you what's done, what's running, what's next, and
@@ -276,7 +276,7 @@ memory-constrained-machine hold as Task 2's fetch-timeout fix).
 Approved design (Binoy: "i go with your recommendation"): ONE toggle, not two. A "View" top menu
 with a single "Always Show Labels" item (off by default). Default behavior is hover-only reveal for
 BOTH section/widget name labels AND the "..." action-button affordance (no separate toggle for the
-action button — folds into the same hover/selection reveal, matching Wix/Webflow/Squarespace/Framer
+action button — folds into the same hover/selection reveal, matching Webflow/Squarespace/Framer
 convention). "Always Show Labels" is the power-user escape hatch (matches Webflow's actual "element
 outlines" toggle) for seeing a whole complex layout's structure without hovering each element.
 Retains 100% of Task 2's existing click-to-edit inline behavior — hover only changes chrome
@@ -286,7 +286,7 @@ here).
 
 ## Task 9 (new, built 2026-08-30) — Widget Toolbox + Cross-Section Drag-and-Drop
 
-Not one of the original nine wix-style-design tasks — a new post-batch feature request (Binoy: "is
+Not one of the original nine visual-editor-design tasks — a new post-batch feature request (Binoy: "is
 widget be dragged from one section to another? also a widget can be dragged from a toolbox? In the
 toolbox, i like to see new widgets and existing widgets as toolbox items?" ... "Spec it out as a
 design doc and complete the coding for this"). Design doc + build combined, same pattern as Task 1.
@@ -353,7 +353,7 @@ design doc and complete the coding for this"). Design doc + build combined, same
 The third independent review (dispatched per Binoy: "you could also do one more critical review
 wusing a bg agent. do thorough review. also review all apps") was explicitly tasked to re-verify
 rounds 1 and 2's fixes rather than trust them, and to cover `app-player`, `document-manager`,
-`knowledge-app`, digital-assets-library's backend, and `atlas-forms`, not just the wix-style-design
+`knowledge-app`, digital-assets-library's backend, and `atlas-forms`, not just the visual-editor-design
 diff.
 
 - **CRITICAL, FIXED**: `cssInjector.ts`'s round-1/round-2 blocklist guards
@@ -614,10 +614,10 @@ Do not start building this until prerequisites 1-2 above are both confirmed land
 
 ## Usability mandate (applies to every wave)
 
-Binoy: "dont forget, this is a usability project... I want matching usability [to Wix]." Every
-design doc above was explicitly written against real Wix UX patterns (Task 2's overlay/floating
-panel model, Task 3's flow-vs-canvas opt-in matching Wix Editor X's own evolution, Task 5's
-session-local undo matching Wix's model, Task 6's 3-breakpoint device model matching Wix/Squarespace/
+Binoy: "dont forget, this is a usability project... I want matching usability [to visual builders]." Every
+design doc above was explicitly written against real visual builders UX patterns (Task 2's overlay/floating
+panel model, Task 3's flow-vs-canvas opt-in matching visual-builder editors's own evolution, Task 5's
+session-local undo matching a typical visual builder's model, Task 6's 3-breakpoint device model matching Squarespace/
 Webflow convention). When implementing, treat any deviation from the design doc's stated UX
 behavior as a regression to flag back, not a shortcut to quietly take.
 
@@ -757,7 +757,7 @@ and `BizFirst.Ai.AppStudio.Api.Base/DevelopmentHistoryLog.md` (both same date).
 
 ## Designer canvas vs preview background-color bug — investigated and FIXED (2026-08-30/31)
 
-New, separate bug report from Binoy, not part of the wix-style-design six-task batch or any of the
+New, separate bug report from Binoy, not part of the visual-editor-design six-task batch or any of the
 four review rounds above: "I see a serious issue with the designer vs preview app. On the preview
 app, many sections have bg color white. however on the designer i dont see that. Are you actually
 applying the app style, section style and widget styles to the designer? Also the app style must

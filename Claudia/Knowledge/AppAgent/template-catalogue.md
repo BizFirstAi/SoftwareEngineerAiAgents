@@ -44,3 +44,11 @@ so expectations are set up front, not discovered at review time.
 ---
 
 **See Also:** [site-building-lessons.md](site-building-lessons.md) | [Create from Template](../../Procedure/AppAgent/02-create-from-template.md)
+
+## Current starter templates (names confirmed by the platform owner)
+
+Northfold, Saffron, Hearth, Northbeam, Canvasly, Canvasly Pro. They are rows in the App Studio DB
+(DataTemplateType 50, listed through `list_templates`), not files in the repo, so their descriptions,
+IDs and page lists are **TODO verify**: read them from the live list and clone once to record the real
+page list and content slots. The guided flow ([`guided-creation-flow.md`](guided-creation-flow.md))
+recommends from the live description, never from this file.

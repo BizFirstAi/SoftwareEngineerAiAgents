@@ -161,7 +161,7 @@ interface FlexItemProps {
   basis?: string;
   forceNewLine?: boolean;
   /** ADDED after industry research (2026-09-02, see §4.1a) — replaces the section-level
-   *  `layoutMode: 'canvas'` whole-section switch with Figma's/Wix Studio's own model: free
+   *  `layoutMode: 'canvas'` whole-section switch with Figma's/visual builders's own model: free
    *  positioning is a PER-ITEM escape hatch inside an otherwise flex-arranged parent, not a
    *  parent-wide mode. `'absolute'` reads `top`/`left`/`right`/`bottom` from this same node's
    *  existing `styleConfiguration.widgetContainer.style` (Task 3's fields, unchanged) instead of
@@ -200,14 +200,14 @@ gesture instead of creating a second top-level sibling. No engine change needed 
 ### 4.1a Industry validation (2026-09-02, before implementation continued)
 
 Binoy asked for a check against real prior art before writing more code. Researched: Webflow, Framer
-(Stacks vs. Frames), Figma (Auto Layout vs. absolute), Wix Studio (this app's own explicit reference
+(Stacks vs. Frames), Figma (Auto Layout vs. absolute), visual builders (this app's own explicit reference
 point elsewhere). Verdict: the container/item property model and `base→tablet→mobile` cascade
 direction match Webflow almost field-for-field — no change needed there. Two real findings, both
 adopted ("yes let us follow industry models"):
 
 - **`padding`** — present in every tool researched, missing from the first draft. Added to
   `FlexContainerProps` above.
-- **Canvas mode is per-item everywhere, not per-section.** Figma's "ignore auto layout" and Wix
+- **Canvas mode is per-item everywhere, not per-section.** Figma's "ignore auto layout" and visual builders
   Studio's four position types (Absolute/Stack/Fixed/Sticky) are both assigned to ONE child inside
   an otherwise flex-arranged parent — never a whole-container mode switch. Our existing
   `AppSection.layoutMode: 'flow'|'canvas'` is exactly that whole-container switch, which is now the
@@ -484,7 +484,7 @@ build on real (not assumed) earlier ones:
   - New: `moveSectionToTarget` (`@app-studio/core`'s `sectionTree.ts`, cycle-guarded) + matching
     store action (routed through `mutateLayoutWithUndo`, undo-tracked for free — `moveSection`'s
     existing up/down swap already worked this way, contrary to this doc's own earlier "sections
-    are untracked" note elsewhere in the wix-style-design series).
+    are untracked" note elsewhere in the visual-editor-design series).
   - New `section-chip` drag payload kind (`dragPayload.ts`), drag handle + drop-zone visuals on
     `SectionCard.tsx`, R3's amber/blue color distinction extended to `AppPlayer.tsx`'s own
     studio-mode section/widget borders and labels (not just the tree).

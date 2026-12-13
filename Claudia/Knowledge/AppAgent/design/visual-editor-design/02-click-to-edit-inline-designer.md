@@ -119,7 +119,7 @@ treatment than a full removal.
 ## Part 1 — the overlay panel (replaces the docked Details panel)
 
 **Decision: overlay/popover anchored to the clicked element, not a docked side panel — this is
-what Binoy explicitly asked for ("overlays a Editor text box on top of it"), and it's what Wix
+what Binoy explicitly asked for ("overlays a Editor text box on top of it"), and it's what visual builders
 actually does.** The shipped docked panel (`CanvasPanel.tsx`'s `styles.detailsPanel`, 320px) is
 real, working, un-thrown-away logic — it gets *repositioned*, not rebuilt: same
 `WidgetDetailsContent`/`SectionDetailsContent`/`WidgetEditorFields` components, wrapped in a new
@@ -131,7 +131,7 @@ positioning shell.
   collision-avoidance any tooltip/popover library provides. Use `@floating-ui/react` (new
   dependency — small, no heavy deps, the de facto standard for this exact problem; do not
   hand-roll viewport-edge math) rather than a bespoke positioning function.
-- **Modality**: non-modal — the canvas behind stays interactive (Wix's own panel doesn't block the
+- **Modality**: non-modal — the canvas behind stays interactive (a typical visual builder's own panel doesn't block the
   rest of the page). Clicking a *different* widget/section swaps the panel's target and content in
   place (same component, new props) rather than closing/reopening. Clicking empty canvas space
   (outside any `[data-widget]`/`[data-section]` and outside the panel itself) closes it.
@@ -180,8 +180,8 @@ This is the literal "overlays a Editor text box on top of it" ask.
 
 Binoy's message groups "Layout" and "Pages" as the two links he wants collapsed — but they are not
 symmetric concepts. A Page's content and a site's header/footer/nav chrome are different editing
-surfaces in every Wix-class product too (Part 0 of the existing page-first spec already documented
-this: "Edit Site Header" is Wix's own deliberately-secondary surface, not folded into the page
+surfaces in every visual-builder class product too (Part 0 of the existing page-first spec already documented
+this: "Edit Site Header" is a typical visual builder's own deliberately-secondary surface, not folded into the page
 canvas). Recommendation: **don't eliminate Layout Design as a concept — eliminate it as a
 full-screen toolbar destination.**
 
@@ -194,7 +194,7 @@ full-screen toolbar destination.**
 - What's removed: the **toolbar's separate "Layout Design" button and `designerMode: 'layout'`
   full-screen mode**. What's removed is the *destination*, not the editing capability — Add
   Section (today's `CanvasPanel` header button) becomes a small "+" affordance at the top/bottom
-  edge of the live canvas (Wix's own "Add Section" hover-affordance pattern between existing
+  edge of the live canvas (a typical visual builder's own "Add Section" hover-affordance pattern between existing
   sections), and the left Sections-list-as-navigator (`REGION_GROUPS`/`SectionCard` tree) becomes
   the content of a second slide-out drawer — same drawer mechanism as Pages (Part 4), a different
   trigger ("Site Structure" or similar, next to the Pages menu icon), not a new full-screen route.
@@ -308,7 +308,7 @@ Phase breakdown.
 
 1. Should the "Site Structure" drawer (Layout Design's replacement) be reachable from every page's
    canvas, or only relevant when actually on a chrome section? Recommendation: always reachable
-   (matches Wix's own persistent "Site" vs. "Page" panel switcher) — but confirm before building.
+   (matches a typical visual builder's own persistent "Site" vs. "Page" panel switcher) — but confirm before building.
 2. Overlay dismiss-to-save for content widgets (Part 2) — confirm this is the wanted behavior vs.
    an explicit Save button even for the inline case; "leave it" in Binoy's own wording suggests
    dismiss-to-save, but worth a one-line confirmation before it becomes the pattern every other
@@ -393,7 +393,7 @@ What shipped:
   A safe no-op for every other widget type / every caller that never enables landing mode.
 - `WidgetDetailsContent.tsx` is now also `forwardRef`, forwarding straight through to
   `WidgetEditorFields`'s ref and passing `enableContentLanding` — this is the ONLY host that opts
-  in (matches Task 2's design doc: this is a Wix-editor-specific behavior, not a global
+  in (matches Task 2's design doc: this is a visual-builder-specific behavior, not a global
   `WidgetEditorFields` change).
 - `CanvasPanel.tsx` holds the ref and calls `saveIfDirty()` at every point a content widget's
   landing view could be left without its own Save button: `closeOverlay` (dismiss/× the whole

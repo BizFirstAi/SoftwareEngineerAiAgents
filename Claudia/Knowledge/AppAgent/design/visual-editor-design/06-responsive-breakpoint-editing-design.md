@@ -1,7 +1,7 @@
 # Responsive Breakpoint Editing — Design
 
-Status: Design only, no code written. Companion to the other `wix-style-design` docs (this one
-covers Task 6: per-device style editing, Wix-style).
+Status: Design only, no code written. Companion to the other `visual-editor-design` docs (this one
+covers Task 6: per-device style editing, visual-builder-style).
 
 ## 1. Current state (verified against source)
 
@@ -91,7 +91,7 @@ says, or base if tablet didn't touch it either").
 
 ## 3. Breakpoint cutoffs
 
-Two breakpoints (tablet, mobile), three zones — matches Wix Editor's own three-device model (not
+Two breakpoints (tablet, mobile), three zones — matches visual builders's own three-device model (not
 five/six-tier frameworks like Tailwind's, which is more granularity than a visual-only Style
 Builder needs):
 
@@ -101,7 +101,7 @@ Builder needs):
 
 768/1024 are the two most common device-class boundaries in real analytics data (iPad portrait is
 768px wide; 1024px is the standard "small laptop / large tablet landscape" cutoff) and are already
-what Wix, Squarespace, and Webflow all converge on. Picking anything more exotic would fight
+what visual builders, Squarespace, and Webflow all converge on. Picking anything more exotic would fight
 designer intuition for no benefit — this is a case where "match the incumbent" is the right call,
 not a novel choice to defend.
 
@@ -128,7 +128,7 @@ selection silently affecting slots the user didn't intend to touch) is worse.
 **Canvas preview width toggle**: add a matching 3-button Desktop/Tablet/Mobile control to
 `LivePreviewPanel`'s own toolbar (not `StyleSlotEditor` — this one IS global, since the whole canvas
 renders at one width at a time). Selecting a device sets the preview `<div>` wrapper's `width` to a
-fixed value (1280px / 834px / 390px — representative, not exact-device, matches how Wix's own
+fixed value (1280px / 834px / 390px — representative, not exact-device, matches how a typical visual builder's own
 device toggle works) and lets normal CSS `@media` queries (now real, see section 5) do the rest;
 the Designer does not need to fake `window.innerWidth` for `AppPlayer` — a narrower **container**
 combined with real `@media (max-width: ...)` rules on the injected classes produces the correct

@@ -64,9 +64,9 @@ Adding a 4th+ role: create the same `agents\`/`mcp-servers\`/`rag\`/`testing\` s
   app-studio-rag-v1-2026-08-30\`) attempt — see that RAG set's own `DevelopmentHistoryLog.md`.
 - `testing\widgets\` — 18 per-widget-type QA testing READMEs (junior-developer-facing, kept updated
   for this session's real behavior changes) + `testing\app-studio-test-strategy.html`.
-- `design\wix-style-design\` — the App Studio Designer builder-UX design series (click-to-edit,
+- `design\visual-editor-design\` — the App Studio Designer builder-UX design series (click-to-edit,
   freeform positioning, undo/redo, responsive editing, widget toolbox, etc.) + a real
-  Wix/Vercel/App-Studio capability comparison.
+  Visual-builders/Vercel/App-Studio capability comparison.
 - `design\targets\` — 5 App Studio target/design specs (page-first-design, pages-navigation,
   project-app-unification, section-layout-model, workflow-widgets).
 - `architecture.md`/`design-and-plan.md`/`STATUS.md`/`lessons\` — project history.

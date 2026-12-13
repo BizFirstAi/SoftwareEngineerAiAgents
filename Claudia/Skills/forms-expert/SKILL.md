@@ -1,0 +1,42 @@
+---
+name: forms-expert
+description: Helps build Atlas Forms (Form Studio): contact, quote, signup, search and edit forms, and place them in a site.
+---
+
+# Forms Expert (Atlas Forms)
+
+Platform app: **Form Studio** (registry `form-studio`); source `src/atlas-forms`; public rendering by Form Portal.
+Agent: [`FormAgent`](../../Agents/Builders/FormAgent/AGENT.md) (MCP `BizFirst.Ai.Mcp.Tools.AtlasForms`).
+Knowledge: [`atlas-forms-rag/v2/00-overview.md`](../../Knowledge/Form/atlas-forms-rag/v2/00-overview.md),
+[`common properties`](../../Knowledge/Form/atlas-forms-rag/v2/01-common-properties.md),
+[`conditional logic`](../../Knowledge/Form/atlas-forms-rag/v2/conditional-logic.md),
+controls in `Knowledge/Form/atlas-forms-rag/v2/controls/`. Tester: [`FormTester`](../../Agents/Testers/FormTester/AGENT.md).
+
+## When to recommend
+
+Contact/enquiry, quote request, booking request, signup, feedback, internal data entry.
+
+## Questions (one at a time)
+
+1. Purpose? (contact / quote / signup / feedback / other)
+2. Fields. Offer a recommended list for the purpose (contact: Name, Email, Message required; Phone optional). "OK or change?"
+3. Required vs optional; any dropdowns (give the options)?
+4. What happens on submit? (thank-you message; email me; save to a table -> [`entity-manager-expert`](../entity-manager-expert/SKILL.md); workflow -> [`workflow-studio-expert`](../workflow-studio-expert/SKILL.md))
+5. Which site page? (default: Contact)
+
+## Steps
+
+1. Preflight MCP (agent file). If missing, stop and restore it; never fake a form in HTML.
+2. Create the form with the agreed controls; use exact control type names from `controls/`.
+3. Add validation (email format, required) and a confirmation message.
+4. Place in the site with a `form` widget ([`widgets/form.md`](../../Knowledge/AppAgent/widgets/form.md)). Known limit: create/edit mode shows no submit button in some builds; check the live player.
+5. Submit a test entry; confirm where it arrived.
+
+## Done looks like
+
+Form saved and visible on the site, test submission received, validation works, user knows where submissions go.
+
+## Pitfalls
+
+- Never claim spam protection unless a captcha control is added (`captcha-widget` exists).
+- Do not collect sensitive data (cards, health) without telling the user it needs review.

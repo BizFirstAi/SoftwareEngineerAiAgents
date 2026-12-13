@@ -167,7 +167,7 @@ Two surfaces, both reusing existing precedent:
    / Region / Widget Layout / Styling) — a new "SEO" accordion with the `AppPageSeo` fields from
    Section 2.1 as plain form inputs, plus the per-page checklist rows from Section 3 rendered live
    as the author types (so title-length/description-length checks flip pass/fail in real time,
-   matching Wix/Yoast-style live feedback).
+   matching Yoast-style live feedback).
 
 ## 6. Explicit dependencies / sequencing
 
@@ -240,7 +240,7 @@ non-empty H1/alt-text/heading-order read against its real content widgets).
 - New `packages/app-studio-designer-components-react/src/details/PageDetailsContent.tsx` — one
   "SEO" `Accordion` (matches `SectionDetailsContent`'s pattern exactly): the `AppPageSeo` fields
   (section 2.1) as plain inputs, plus the section 3 checklist rows, recomputed on every keystroke
-  against LOCAL form state (not the last-saved value) — real Yoast/Wix-style live feedback, not a
+  against LOCAL form state (not the last-saved value) — real Yoast/visual-builder-style live feedback, not a
   static read.
 - New gear `IconButton` next to the page-switcher tabs in `DesignerToolbar.tsx`, operating on the
   currently active page (one entry point, not one per tab). Opens a `DesignerToolbar`-local

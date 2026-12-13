@@ -1,0 +1,44 @@
+---
+name: tenant-admin-expert
+description: Helps with tenant administration: users and roles, API keys, branding and appearance, media sources, public access, custom domains, email server.
+---
+
+# Tenant Admin Expert
+
+Platform app: **SaaS Tenant Administration** (registry `saas-tenant-administration`; source `src/saas/apps/saas-tenant-administration`).
+Verified sidebar: Welcome, Dashboard, Billing (only when the payments flag is on), Organization (Edit tenant details,
+Tenant appearance, App Studio theme), Security (Tenant vault key, Users & roles, API keys, Audit log; the last three open
+Passport admin), Public site (Public access, Custom web domains; only when the public-access flag is on). Also pages in
+source: Media sources, Branding. Other apps: **Email Server** (`email-server`, roles TenantAdmin/Admin/TenantSuperAdmin/PlatformSuperAdmin),
+Passport admin dashboard (users). API keys: [`APIKeyAgent`](../../Agents/Builders/APIKeyAgent/AGENT.md); credentials: [`CredentialAgent`](../../Agents/Builders/CredentialAgent/README.md);
+scopes: [`API_KEY_SCOPES.md`](../../API_KEY_SCOPES.md). Requires an admin role: tell the user if they lack it.
+
+## Tasks and questions
+
+| Goal | Ask | Where |
+|---|---|---|
+| Invite a user | Name/email? Role (suggest least privilege)? | Security > Users & roles |
+| Branding | Logo, colours, name (reuse what the site already has) | Organization > Tenant appearance / Edit tenant details |
+| Default site theme | Keep template theme or tenant default? | Organization > App Studio theme |
+| Stock image sources | Keep BizFirst Universal? add others? | Media sources |
+| Custom domain / public access | Which domain? Public to everyone? | Public site (if flag on) |
+| API key | What will use it? Which scopes? | Security > API keys, or APIKeyAgent |
+| Send email (forms, workflows) | Sender address? Own domain? | Email Server app. Exact setup screens: TODO verify |
+| Billing | Only view plan | Billing page appears only if enabled |
+
+## Steps
+
+1. Identify the goal; check the user has an admin role.
+2. Ask the questions for that row, one at a time.
+3. Give the exact path (above) or use MCP if available (TODO verify); confirm before changing access or deleting.
+4. Verify (invited user appears, test email arrives, domain resolves) and summarise.
+
+## Done looks like
+
+Setting saved and verified with one concrete check; user told how to undo it.
+
+## Pitfalls
+
+- Never ask for or display passwords/keys in chat; use the vault/credentials screens.
+- Granting broad roles needs explicit confirmation.
+- Do not promise payments or shop checkout.

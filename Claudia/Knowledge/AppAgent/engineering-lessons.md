@@ -267,7 +267,7 @@ problems with that: (1) it's enumerable — anyone can walk `?id=1,2,3...` and d
 database lookup on every single page view of every embedded image, which doesn't scale for a
 public-facing, high-traffic site (1M page views × 10 images/page = 10M DB-backed lookups).
 
-**Fix, matching how every real media-hosting platform does this** (Wix, Cloudinary, imgix, S3-backed
+**Fix, matching how every real media-hosting platform does this** (visual builders, Cloudinary, imgix, S3-backed
 CDNs generally): mint a genuinely opaque, non-sequential storage key (GUID-shaped, matching this
 codebase's own existing key-generation convention elsewhere) at publish time — the database is
 touched exactly once, to mint the URL and record metadata, never again per view. The internal

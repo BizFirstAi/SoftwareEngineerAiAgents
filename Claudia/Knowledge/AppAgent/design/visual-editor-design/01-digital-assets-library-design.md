@@ -115,9 +115,9 @@ boolean concept on the document itself**, not a reuse of `Doc_DocumentShares` �
 `ShareSecurityPanel.tsx` end-to-end: it's built entirely around token creation/revocation/expiry, none
 of which is the right shape for "this logo is just public."
 
-### 1.6 Wix Media Manager, for UX grounding only
+### 1.6 visual builders, for UX grounding only
 
-Wix's Media Manager: single flat library + folders (not nested infinitely), drag-drop multi-upload,
+a typical visual builder's Media Manager: single flat library + folders (not nested infinitely), drag-drop multi-upload,
 auto-generated thumbnails per type (image/video/audio/document), a visible Public/Private-style split
 ("Site Media" is served to the live site; anything not added to a page stays private to the editor),
 and "used on N pages" backlinks. This grounds the UX decisions in §3 (grid-first browsing, inline
@@ -347,7 +347,7 @@ the recipe, not a research task.
 - [ ] Backend: authenticated "mint short-lived private-asset URL" endpoint
       (`PresignService.PresignDownloadAsync` + ACL check) — **not built this pass, stub only**, see
       §5 item 2
-- [x] App Studio widget consumption (§2.6's recipe) — **wired 2026-08-30** (wix-style-design
+- [x] App Studio widget consumption (§2.6's recipe) — **wired 2026-08-30** (visual-editor-design
       Task 7): `app-studio`'s `pnpm-workspace.yaml`/`vite.config.ts`/`tsconfig.json` all reach
       `@doc-app/react`/`@doc-app/api-client` now; the Content Widget's Tiptap toolbar and the
       Style Builder's `backgroundImage` field both consume `AssetGrid` via a new shared

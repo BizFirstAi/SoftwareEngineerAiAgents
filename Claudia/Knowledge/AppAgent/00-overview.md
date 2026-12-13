@@ -132,5 +132,5 @@ evidence — a professional-looking page is not compliance.
 - [MCP Integration Guide](05-integration-guide.md)
 - [MCP Server Reference](06-mcp-server-reference.md)
 - [Architecture](architecture.md) · [Status/Open Items](STATUS.md) · [Development History](DevelopmentHistoryLog.md)
-- [Design History (wix-style-design series, design targets)](design/design-and-plan.md)
+- [Design History (visual-editor-design series, design targets)](design/design-and-plan.md)
 - [Procedures](../../../Procedure/AppAgent/README.md)

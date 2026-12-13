@@ -59,7 +59,7 @@ fails would be a regression from that standard, not an enhancement.
 
 ## 3. Decision: client-side, in-memory, immer-patch stack — Save is still the durable checkpoint
 
-- **In-memory only, not persisted per-keystroke.** Matches Wix's own model (undo is a live-session
+- **In-memory only, not persisted per-keystroke.** Matches a typical visual builder's own model (undo is a live-session
   affordance; Save/Publish/Version snapshot are the durable checkpoints) and avoids a write-heavy
   "persist every undo step" design nobody asked for. The stack is lost on page reload — acceptable,
   since `isDirty` already means "reload will discard this" today; undo/redo doesn't change that
@@ -90,7 +90,7 @@ fails would be a regression from that standard, not an enhancement.
 
 - **Interaction with `saveVersion`/Save:** independent, not reset by either. Saving does not clear
   the undo stack (a user should be able to Save, keep editing, and still Ctrl+Z the pre-save edit —
-  this matches every real editor, Wix included). The stack IS cleared on `selectApp()`/
+  this matches every real editor, visual builders included). The stack IS cleared on `selectApp()`/
   `loadSelectedApp()` (switching apps, or a hard reload) since it has no meaning across a different
   `layout` object.
 
@@ -124,7 +124,7 @@ model change into "add undo/redo."
 - **Toolbar:** two small icon buttons in `DesignerToolbar.tsx`'s left/center cluster (undo/redo
   arrows, disabled when the respective stack is empty), positioned near `SaveStatus` since both are
   "state of my edits" indicators. Tooltip shows the entry's `label` ("Undo: Move section").
-- **Visual scrubbable history timeline** (Wix has one): out of scope for v1. The `label` field is
+- **Visual scrubbable history timeline** (visual builders has one): out of scope for v1. The `label` field is
   captured now specifically so a future timeline/list view (Phase 2, once Category B is covered and
   the stack is large enough to be worth visualizing) doesn't require a data-model change later —
   but building that list UI now, for a stack that only covers two action types, isn't worth it yet.

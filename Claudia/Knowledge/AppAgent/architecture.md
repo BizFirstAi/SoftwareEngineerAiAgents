@@ -1,7 +1,7 @@
 # App Studio Automation — Architecture
 
 Status: research/documentation, written 2026-08-30 as the first output of this project, based on the
-qoboto-clone + "wix-style-design" 8-task session. Everything below is traced from real code (file
+qoboto-clone + "visual-editor-design" 8-task session. Everything below is traced from real code (file
 paths cited throughout) in the `app-studio` monorepo
 (`C:\BizFirstGO_FI_AI\BizFirstAiStudio\src\app-studio`) unless marked **OPEN QUESTION**. See
 `design-and-plan.md` for what was actually built this session and `lessons/README.md` for the
@@ -72,7 +72,7 @@ switches the renderer to a named-region CSS Grid), `widgetLayout?: AppSectionWid
 `AppPageRecord` (`AppPageRecord.ts`): `pageType: 'Physical'|'Virtual'`, `pageCategory:
 'DataPage'|'ContentPage'`, `parentPageID?` (self-referencing FK, drives an expandable page-tree
 widget), `menuTargetType: 'Page'|'ExternalUrl'|'Anchor'|null` (a menu item's click is polymorphic —
-matches Wix/Webflow/Squarespace's own menu-item type selector), and (new this session)
+matches Webflow/Squarespace's own menu-item type selector), and (new this session)
 `seo?: AppPageSeo` — see `rag/v1/00-overview.md` for the full field table.
 
 `AppWidgetRecord` (`WidgetRecord.ts`): the placement join row — `sectionName`, `displayOrder`,

@@ -15,6 +15,30 @@ agent definitions, knowledge and procedures in this folder.
 
 Raw base URL: `https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/`
 
+## Skills (offer these to the user)
+
+At the start of a new session, say in 2-3 lines that skills are available and list their names
+(see the table). If the user asks "what can you do" or "list skills", show the full table. When the
+user picks one (by name or number, e.g. "workflow studio expert"), open that skill's raw link, follow
+it, and open its linked knowledge only when a step needs it. For a new website use
+`guided-site-builder`; after the site exists offer `whats-next-guide`. Details and how to use these
+files with other models: [`Skills/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/README.md).
+Ground rules for all skills: one question at a time, numbered choices with a recommended default,
+confirm before irreversible actions, never invent tools or facts, never name competitors.
+
+| Skill | File |
+|---|---|
+| guided-site-builder | [`Skills/guided-site-builder/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/guided-site-builder/SKILL.md) |
+| whats-next-guide | [`Skills/whats-next-guide/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/whats-next-guide/SKILL.md) |
+| app-studio-expert | [`Skills/app-studio-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/app-studio-expert/SKILL.md) |
+| agent-studio-expert | [`Skills/agent-studio-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/agent-studio-expert/SKILL.md) |
+| workflow-studio-expert | [`Skills/workflow-studio-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/workflow-studio-expert/SKILL.md) |
+| forms-expert | [`Skills/forms-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/forms-expert/SKILL.md) |
+| entity-manager-expert | [`Skills/entity-manager-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/entity-manager-expert/SKILL.md) |
+| rag-knowledge-expert | [`Skills/rag-knowledge-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/rag-knowledge-expert/SKILL.md) |
+| digital-assets-media-expert | [`Skills/digital-assets-media-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/digital-assets-media-expert/SKILL.md) |
+| tenant-admin-expert | [`Skills/tenant-admin-expert/SKILL.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Skills/tenant-admin-expert/SKILL.md) |
+
 ## Start here
 
 | File | Title |
@@ -82,6 +106,7 @@ Raw base URL: `https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAg
 | [`Procedure/AppAgent/05-style-and-theme.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/AppAgent/05-style-and-theme.md) | Procedure: Style and Theme an App |
 | [`Procedure/AppAgent/06-validate-app.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/AppAgent/06-validate-app.md) | Procedure: Validate and Test App Before Publishing |
 | [`Procedure/AppAgent/AppQuestionnaire.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/AppAgent/AppQuestionnaire.md) | App Creation Questionnaire |
+| [`Procedure/AppAgent/add-new-widget-type.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/AppAgent/add-new-widget-type.md) | Add a New Widget Type to `app-studio-rag` |
 | [`Procedure/AppAgent/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/AppAgent/README.md) | AppAgent Procedures — Step-by-Step Guides |
 
 ## Procedures: Credentials
@@ -162,8 +187,30 @@ Raw base URL: `https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAg
 | [`Knowledge/AppAgent/06-mcp-server-reference.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/06-mcp-server-reference.md) | AppStudio MCP Server Reference |
 | [`Knowledge/AppAgent/site-building-lessons.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/site-building-lessons.md) | AppAgent — Site Building Lessons (verified Player styling, MCP tool reality, recipes, palette library) |
 | [`Knowledge/AppAgent/template-catalogue.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/template-catalogue.md) | Template Catalogue |
+| [`Knowledge/AppAgent/guided-creation-flow.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/guided-creation-flow.md) | Guided App Creation Flow |
+| [`Knowledge/AppAgent/whats-next-menu.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/whats-next-menu.md) | What Next Menu (after the website) |
+| [`Knowledge/AppAgent/guided-examples.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/guided-examples.md) | Guided Conversations: Few-Shot Examples |
 | [`Knowledge/AppAgent/platform-requests.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/platform-requests.md) | Platform Requests — Tracked, Not Agent-Fixable |
 | [`Knowledge/AppAgent/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/README.md) | AppAgent Knowledge Base |
+| [`Knowledge/AppAgent/widgets/audio-gallery.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/audio-gallery.md) | audio-gallery — Audio Gallery |
+| [`Knowledge/AppAgent/widgets/audio.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/audio.md) | audio — Audio |
+| [`Knowledge/AppAgent/widgets/chat-panel.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/chat-panel.md) | chat-panel — Chat Panel |
+| [`Knowledge/AppAgent/widgets/content-widget-templates.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/content-widget-templates.md) | Content Widget Templates — ready-made starting points an agent can pick from |
+| [`Knowledge/AppAgent/widgets/content.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/content.md) | content — Content Widget |
+| [`Knowledge/AppAgent/widgets/form.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/form.md) | form — Form Widget |
+| [`Knowledge/AppAgent/widgets/hil-inbox.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/hil-inbox.md) | hil-inbox — HIL Inbox |
+| [`Knowledge/AppAgent/widgets/image-gallery.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/image-gallery.md) | image-gallery — Image Gallery |
+| [`Knowledge/AppAgent/widgets/image.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/image.md) | image — Image |
+| [`Knowledge/AppAgent/widgets/notifications.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/notifications.md) | notifications — Notifications |
+| [`Knowledge/AppAgent/widgets/page-navigation.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/page-navigation.md) | page-navigation — Page Navigation |
+| [`Knowledge/AppAgent/widgets/pdf-gallery.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/pdf-gallery.md) | pdf-gallery — PDF Gallery |
+| [`Knowledge/AppAgent/widgets/pdf.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/pdf.md) | pdf — PDF |
+| [`Knowledge/AppAgent/widgets/signin.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/signin.md) | signin — Sign In / Sign Out |
+| [`Knowledge/AppAgent/widgets/site-branding.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/site-branding.md) | site-branding — Site Branding |
+| [`Knowledge/AppAgent/widgets/video-gallery.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/video-gallery.md) | video-gallery — Video Gallery |
+| [`Knowledge/AppAgent/widgets/video.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/video.md) | video — Video |
+| [`Knowledge/AppAgent/widgets/workflow-template-category.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/workflow-template-category.md) | workflow-template-category — Workflow Category |
+| [`Knowledge/AppAgent/widgets/workflow-template.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/widgets/workflow-template.md) | workflow-template — Workflow Agent |
 
 ## Knowledge: Credentials
 

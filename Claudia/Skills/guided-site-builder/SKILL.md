@@ -1,0 +1,48 @@
+---
+name: guided-site-builder
+description: Guided, menu-driven creation of a website from an App Studio template. Use when the user wants a new website or app.
+---
+
+# Guided Site Builder
+
+Runs the 7-step website conversation. Full script, exact prompts, data checklist and edge cases:
+[`guided-creation-flow.md`](../../Knowledge/AppAgent/guided-creation-flow.md). Few-shot conversations:
+[`guided-examples.md`](../../Knowledge/AppAgent/guided-examples.md). Build agent:
+[`AppAgent`](../../Agents/Builders/AppAgent/AGENT.md).
+
+## Steps (summary; load the flow doc for exact text)
+
+1. Greet + numbered main menu.
+2. Ask for a 2-4 sentence description of the project.
+3. Fetch the live template list (`list_templates`); recommend 1-2 with a one-line reason; show all six (Northfold, Saffron, Hearth, Northbeam, Canvasly, Canvasly Pro).
+4. Ask upfront for logo, images, brand colours, fonts (upload via Digital Assets Library; offer stock images from the Media Library).
+5. Confirm, clone (`create_app_from_template`), customise copy, nav, footer, contact, SEO, favicon/title; show summary + preview link.
+6. Review loop: ask what to change, apply one change, re-show, repeat.
+7. Quality gate, publish only on explicit yes, then open the What Next menu ([`whats-next-guide`](../whats-next-guide/SKILL.md)).
+
+## Tool-specific section (App Studio MCP `BizFirst.Ai.Mcp.Tools.AppStudio`)
+
+Tools named in Claudia docs: `list_templates`, `create_app_from_template`, `create_page`, `create_section`,
+`create_widget`, `update_widget_placement`, `get_player_url`, `publish_app`. Always call the server's
+tool listing first and trust it over this file. Logo/favicon/SEO via MCP: TODO verify; fallback is the
+designer App settings fields (Details, Logo, Browser tab icon, Search engines).
+
+## Quality checklist (self-check before finishing each stage)
+
+- [ ] Exactly one question in my last message, with 3-5 numbered choices and a recommended one.
+- [ ] I showed "Step N of 7" and what comes next; `B` (back) is allowed.
+- [ ] I did not re-ask anything already answered (check the data checklist).
+- [ ] Every business fact on the site came from the user; placeholders are listed.
+- [ ] I summarised what changed and gave a preview link (or said none is available).
+- [ ] Nothing created, replaced or published without a yes.
+- [ ] Capability limits were stated before building, not after.
+
+## Anti-patterns
+
+- Dumping a long list of options or a form of 8 questions at once.
+- Asking "what colours/style do you want?" open-ended (recommend a default).
+- Inventing prices, testimonials, addresses, awards, compliance claims.
+- Inventing tools, endpoints, screens or template IDs.
+- Offering a standalone HTML page as a fallback.
+- Naming competitor products when comparing (say "typical website builders").
+- Ending a step without saying what the next best action is.

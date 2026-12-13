@@ -1,7 +1,7 @@
 # App Studio Automation — Design & Plan
 
 Status: living doc, written 2026-08-30 covering a session that ran from "clone qoboto.com as a real
-App Studio app" through an 8-task "wix-style-design" usability series. `architecture.md` in this same
+App Studio app" through an 8-task "visual-editor-design" usability series. `architecture.md` in this same
 folder is the reference this plan builds against; `lessons/README.md` captures concrete findings as
 each piece landed; `STATUS.md` is the current live state.
 
@@ -26,27 +26,27 @@ Building this surfaced the nested-section Designer gap documented in `architectu
 single most consequential bug found this session, since it silently made a real, already-shipped
 data-model feature invisible in the tool meant to edit it.
 
-## Phase 1 — Wix-usability design series ("wix-style-design", 6 initial tasks + 2 added mid-flight)
+## Phase 1 — visual-builder usability design series ("visual-editor-design", 6 initial tasks + 2 added mid-flight)
 
-Binoy, after reviewing the qoboto clone against real Wix and against the pre-existing Designer UI:
-"The current setup less than usable for users compared to Wix... I need the best user experience -
+Binoy, after reviewing the qoboto clone against real visual builders and against the pre-existing Designer UI:
+"The current setup less than usable for users compared to visual builders... I need the best user experience -
 otherwise nobody will use apps like this." Directed six parallel research-and-design passes (each its
-own numbered doc under `Documentation\Employees\agentic-coding\docs\wix-style-design\`), reviewed
+own numbered doc under `Documentation\Employees\agentic-coding\docs\visual-editor-design\`), reviewed
 together in one consolidated pass before any implementation started (explicit instruction: avoid
 shared-file collisions between parallel implementation agents), then built in dependency order.
 
 | # | Task | Design | Build status (see `STATUS.md` for the live detail) |
 |---|---|---|---|
-| 1 | Digital Assets Library (Wix-Media-Manager equivalent) | ✅ | ✅ Complete, frontend + backend, public-serving verified end-to-end |
+| 1 | Digital Assets Library (Media-Manager equivalent) | ✅ | ✅ Complete, frontend + backend, public-serving verified end-to-end |
 | 2 | Click-to-edit unified Designer (no mode-switching) | ✅ (~13-18 eng-days) | ✅ Complete, all 6 phases |
 | 3 | Free-form drag-and-drop positioning | ✅ analysis (~20-27 dev-days) | Not started — sequenced last (see below) |
 | 4 | SEO checklist + analytics panel | ✅ | 4a (fields/checklist/app-wide tab) complete; 4b (per-page accordion) blocked on Task 2 finishing (now unblocked); 4c (analytics backend) explicitly out of scope |
 | 5 | Undo/redo | ✅ | Phase 1 (move-section, section-style edits) complete + a Critical corruption bug found and fixed post-ship; Phase 2 (full Category-B coverage) explicitly deferred |
 | 6 | Responsive breakpoint editing | ✅ (~2.5-3.5 days) | Not started |
-| 7 | Media-asset insertion (Content Widget + Style Builder), added 2026-08-30 | Scope fully specified in `wix-style-design/00-implementation-status.md`, no separate doc | Not started — blocked on Task 1's backend (done) + the cross-workspace package wiring (`architecture.md` §6, not yet wired) |
+| 7 | Media-asset insertion (Content Widget + Style Builder), added 2026-08-30 | Scope fully specified in `visual-editor-design/00-implementation-status.md`, no separate doc | Not started — blocked on Task 1's backend (done) + the cross-workspace package wiring (`architecture.md` §6, not yet wired) |
 | 8 | "View" menu → Always Show Labels toggle, added 2026-08-30 | Scope fully specified, no separate doc needed | Not started |
 
-**Sequencing logic, not arbitrary** (full reasoning in `wix-style-design/00-implementation-status.md`):
+**Sequencing logic, not arbitrary** (full reasoning in `visual-editor-design/00-implementation-status.md`):
 Task 2 relocates the panel Task 3's own design says its Flow/Canvas toggle needs to live in → **2
 before 3**. Task 3's own doc AND Task 6's own doc *independently* concluded the same thing — agree the
 `{desktop, tablet?, mobile?}` coordinate schema before either ships → **6 before 3**. Both converge on
@@ -57,16 +57,16 @@ parallel with Task 2's start, expected (correctly) to finish before Task 2's own
 landed.
 
 **The "usability mandate" governing every task**: "dont forget, this is a usability project... I
-want matching usability [to Wix]." Every design doc was explicitly checked against real Wix UX
-patterns (Task 2's floating-overlay model, Task 3's flow-vs-canvas opt-in matching Wix Editor X's own
-retreat from pure free-position, Task 5's session-local undo matching Wix's own model, Task 6's
-3-breakpoint device model matching Wix/Squarespace/Webflow convention) — a deviation from a design
+want matching usability [to visual builders]." Every design doc was explicitly checked against real visual builders UX
+patterns (Task 2's floating-overlay model, Task 3's flow-vs-canvas opt-in matching visual-builder editors's own
+retreat from pure free-position, Task 5's session-local undo matching a typical visual builder's own model, Task 6's
+3-breakpoint device model matching Squarespace/Webflow convention) — a deviation from a design
 doc's stated UX behavior is meant to be flagged back as a regression during build, not quietly taken
 as a shortcut.
 
 ## Phase 2 — Backend correctness pass (parallel, cross-cutting)
 
-Not a numbered wix-style-design task, but real, necessary work discovered while building Task 1:
+Not a numbered visual-editor-design task, but real, necessary work discovered while building Task 1:
 
 - **Public-asset URL security correction** (mid-flight, before any code shipped): public asset URLs
   must never be keyed by the internal `DocumentID` — opaque, non-enumerable key only, database
