@@ -12,11 +12,25 @@ Source: `widget-handlers-workflow-template-widget\src\WorkflowTemplateWidgetConf
 | Field (JSON key) | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `executionTemplateID` | number | **Yes** | — | The one agent this widget renders. Best set via the Toolbox's "Workflow Agents" drag-list (lists templates by real name), not the modal's bare numeric field. |
+| `resultDisplayMode` | `"modal"` or `"selector"` | No | `"selector"` | Where the post-Execute region (status lines plus any Form/Chat the run surfaces) shows: `selector` = inline in the widget's own place on the page, `modal` = popped-out overlay. |
+| `formDisplayPosition` | `"widget"`, `"modal"` or `"right-sidebar"` | No | unset | Finer override for only the Form/Chat a run surfaces on a HIL pause; when set it wins over `resultDisplayMode`. |
+| `showExecuteButton` | boolean | No | `true` | Show the run (Execute) button. Never affects Chat Now or the past-runs link. |
+| `executeButtonLabel` | string | No | `"Execute"` | Run button text; empty/absent uses the default. Only used while `showExecuteButton` is not `false`. |
+| `showExecutions` | boolean | No | `true` | Show the past-runs ("Executions") link and its list. |
+| `executionsLabel` | string | No | `"Executions"` | Text of the past-runs link and its list heading; empty/absent uses the default. |
+| `chrome` | object | No | absent | Shared widget presentation common to every widget type; see below. |
+
+**Shared `chrome` key (all widget types).** Stored under one `chrome` key in the widget's
+configuration JSON: `title`, `icon`, `showHeader`, `headerText`, `headerIcon`, `image`, `imageAlt`,
+`showFooter`, `footerText`, `enableContainer`. The widget description uses the existing
+`Widget.Description` column, not `chrome`. A widget with no `chrome` key renders exactly as before
+(header, footer and container are opt-in and default to false). Source:
+`app-handlers-core\src\utils\widgetChrome.ts`.
 
 ## Example
 
 ```json
-{ "executionTemplateID": 42 }
+{ "executionTemplateID": 42, "resultDisplayMode": "selector", "showExecuteButton": true, "executeButtonLabel": "Run", "showExecutions": true }
 ```
 
 ## Runtime behavior (not config, but essential to generating a correct workflow around this widget)
