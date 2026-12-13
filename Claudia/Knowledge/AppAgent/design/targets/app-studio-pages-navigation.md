@@ -17,21 +17,21 @@ top of an engine that already works.
 
 ## Industry research — synthesis (full findings below; this is the design rationale)
 
-Researched WordPress, Webflow, SharePoint modern pages, OutSystems, Power Apps, Retool, and
+Researched common site builders, SharePoint modern pages, OutSystems, Power Apps, and
 Next.js/Remix routing conventions. One pattern recurs across every single one of them, split along
 exactly the axis Binoy described as "virtual vs physical":
 
-- **Physical = a fixed, uniquely-authored composition.** Webflow's *Static Page*, WordPress's
+- **Physical = a fixed, uniquely-authored composition.** A typical builder's *Static Page* /
   ordinary *Page*, Next.js's *static route* (`/about/page.tsx`), SharePoint's manually-built
   *Article page*. One design, always the same content, authored once.
-- **Virtual = one composition, many records, parameterized by URL/data.** Webflow's *CMS
-  Collection Page* (one template, Webflow generates one page per collection item automatically),
+- **Virtual = one composition, many records, parameterized by URL/data.** a typical builder's *CMS
+  Collection Page* (one template, one generated page per collection item automatically),
   Next.js's *dynamic route* (`/blog/[slug]/page.tsx` — one file serves every post), Power Apps'
   *model-driven Form/View* (auto-rendered from a table's schema, not hand-built per record). This
   is the closest industry match to Binoy's "data page."
 - **Menu membership is universally a separate, optional concern from the page's existence.**
-  WordPress models a nav menu item as its own row (a `nav_menu_item` post referencing the target),
-  decoupled from the page itself. Retool confirms pages/apps remain independently reachable by
+  Typical site builders model a nav menu item as its own row referencing the target,
+  decoupled from the page itself. Pages/apps commonly remain independently reachable by
   direct URL regardless of navigation placement, and menu visibility is commonly permission-gated
   separately from the page's own access. This confirms "a page may or may not have a menu item" is
   the industry default, not an unusual ask — build it that way with confidence, no need to
@@ -40,7 +40,7 @@ exactly the axis Binoy described as "virtual vs physical":
 Design conclusion drawn from this: a **Physical page** targets one fixed widget (no record
 parameter). A **Virtual page** targets one widget but is parameterized by `entityType`/`dataID` —
 the SAME page definition renders different content depending on which record's ID is in the route,
-exactly like a Webflow Collection Page or a Next.js `[slug]` route. Both cases already have a
+exactly like a CMS collection page or a Next.js `[slug]` route. Both cases already have a
 real, working resolution mechanism in this codebase — see below, don't build a second one.
 
 ## Part 1 — this is NOT green-field: the routing engine already exists and works
@@ -67,7 +67,7 @@ Confirmed by reading `AppEngine.ts`, `RouteResolverService.ts`, `BrowserHistoryS
     (e.g. a `form` widget in `view`/`edit` mode), but the `entityType`/`dataID` route segments
     (already flow into `TokenResolverService`'s `{{url.segment.X}}` token scope, confirmed in
     `AppEngine.executeAction`'s `resolveToken` call) parameterize what it shows. This is exactly
-    the Webflow Collection Page / Next.js `[param]` pattern, already mechanically supported.
+    the CMS collection page / Next.js `[param]` pattern, already mechanically supported.
 - **A `'navigate'` app-scope action is already registered** in `AppEngine.registerBuiltInActions()`
   — a widget's own click handler can already trigger real navigation today, this target doesn't
   need to invent that either.
@@ -109,8 +109,8 @@ rule:
   `MenuPosition`/`DisplayOrder` are what the new nav menu actually reads. Do not deprecate
   `AppWidget.ShowInNav`/`NavPosition`/`Routable` — they stay as the widget's own routability flag
   (whether a route CAN target it at all); the Page entity is what makes a route a real, named,
-  creatable, menu-placeable thing. This mirrors WordPress's own separation (a post has
-  `post_status`; a menu item is still its own separate row referencing it).
+  creatable, menu-placeable thing. This mirrors the common separation (a page has
+  its own status; a menu item is still its own separate row referencing it).
 - **Controller pattern to mirror exactly** (`BaseAppStudioAppWidgetController.cs`): abstract base
   controller class + `IAppStudioXService` interface, `[ApiLimit]` + `[AuthorizeRegularUserAttribute]`
   (read) / `[AuthorizeTenantAdminAttribute]` (write) attributes, `GetByIdWebRequest`/`IDInfo`
@@ -144,7 +144,7 @@ public class AppPage : BaseEntity
     /// PageType: "Physical" | "Virtual" — CHECK-constrained, same convention as
     /// Widget.WidgetType / AppWidget.NavPosition (see Part 2). Physical = fixed widget target,
     /// no record parameter. Virtual = same widget, parameterized by EntityType+a runtime DataID
-    /// (Webflow Collection Page / Next.js [param]-route analog — see industry synthesis above).
+    /// (CMS collection page / Next.js [param]-route analog — see industry synthesis above).
     [Required, StringLength(50)]
     public string PageType { get; set; } = "Physical";
 
@@ -168,9 +168,9 @@ public class AppPage : BaseEntity
     /// item here has no independent identity or behavior beyond "show this page in the menu, with
     /// this label, at this position" — a separate table would be an unjustified join for a
     /// 1:0-or-1 relationship with no fields of its own beyond what's listed here (this repo's own
-    /// "no premature abstraction" rule). WordPress's separate nav_menu_item row exists because a
+    /// "no premature abstraction" rule). Other builders keep a separate menu-item row because a
     /// menu item there can target things that are NOT pages (external URLs, categories); this
-    /// codebase's menu only ever targets one of ITS OWN Pages, so the WordPress split doesn't
+    /// codebase's menu only ever targets one of ITS OWN Pages, so that split doesn't
     /// apply here.
     public bool ShowInMenu { get; set; } = false;
 

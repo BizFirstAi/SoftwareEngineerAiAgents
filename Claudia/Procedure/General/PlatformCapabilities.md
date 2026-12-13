@@ -267,7 +267,7 @@ Detailed reference guide for all platform capabilities.
   - **Communication:** Slack, Teams, Email, SMS
   - **Data:** Elasticsearch, MongoDB, PostgreSQL, SQL Server, MySQL
   - **Analytics:** Google Analytics, Tableau, Looker
-  - **Automation:** Zapier, Make, IFTTT
+  - **Automation:** automation platforms, IFTTT
   - **ERP:** Odoo, SAP, NetSuite
   - **Payments:** Stripe, PayPal, Square
   - **Cloud:** AWS, Azure, Google Cloud

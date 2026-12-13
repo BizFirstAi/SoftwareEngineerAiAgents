@@ -43,7 +43,7 @@ Create → Store securely → Use in session → Expires → Revoke (optional)
 
 ## Integration API Key
 
-**Purpose:** Allow external systems to integrate with BizFirst (webhooks, Zapier, custom apps).
+**Purpose:** Allow external systems to integrate with BizFirst (webhooks, automation tools, custom apps).
 
 **Characteristics:**
 - Created for a specific integration/partner
@@ -54,21 +54,21 @@ Create → Store securely → Use in session → Expires → Revoke (optional)
 
 **Properties:**
 ```
-Name: "Zapier Workflow Integration"
-Description: "Used by Zapier to trigger workflows"
+Name: "Automation Tool Workflow Integration"
+Description: "Used by an automation tool to trigger workflows"
 Type: Integration
 Expiration: 90 days (with rotation schedule)
 Scopes:
   - execute:workflows
   - read:apps
   - write:logs
-IP Whitelist: Zapier IP ranges (optional)
+IP Whitelist: automation tool IP ranges (optional)
 Rate Limit: 100 req/min
 Rotation: Monthly
 ```
 
 **When to Use:**
-- Connecting third-party tools (Zapier, Slack, Make)
+- Connecting third-party tools (automation tools, Slack)
 - Webhook receivers (GitHub, Stripe, etc. calling your workflows)
 - Partner integrations
 - Custom dashboard reading platform data

@@ -55,7 +55,7 @@ Common combinations:
 - Direct API calls (curl, HTTP requests)
 - SDK/Library (programmatic access)
 - Workflow integration (BizFirst workflows)
-- Third-party service (Zapier, Make, etc.)
+- Third-party service (automation tools, etc.)
 - Webhook/Callback (incoming events)
 
 **Question 8: Will this key be shared?**

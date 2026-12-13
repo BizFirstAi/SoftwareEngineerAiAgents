@@ -103,7 +103,7 @@ When you click "Create API Key", a form appears with these fields:
 
 **1. Key Name**
 - What you want to call this key
-- Examples: "Chat Assistant Session", "Zapier Integration", "Daily Backup Service"
+- Examples: "Chat Assistant Session", "Automation Tool Integration", "Daily Backup Service"
 - Should be descriptive and unique
 - 50 character limit
 

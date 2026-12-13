@@ -37,7 +37,7 @@ thing — do not conflate them when telling a user how to point an external syst
    registration that predates this change.
 
 Both routes are **fire-and-forget, async-only, unconditionally** — the HTTP response never carries
-workflow output data, no matter what node runs last. There is no n8n-style "wait for the last node"
+workflow output data, no matter what node runs last. There is no "wait for the last node"
 or "Respond to Webhook node" synchronous mode today. **Do not tell a user they can get a workflow's
 result back in the webhook response** — if they need that, the workflow must itself call back out
 (e.g. an outbound HTTP Request node, or writing a result somewhere the caller polls).
@@ -105,6 +105,6 @@ actual live curl test against a running host — not by sampling `ConfigurationS
   is actually running; `NodeExecutorFactory.GetExecutorForNodeType` throws
   `NodeTypeNotRegisteredException` if it isn't, independent of any webhook-specific bug.
 - **Async is the only response mode, full stop** (repeated from above because it's the single most
-  likely wrong assumption to carry over from n8n familiarity): no "wait for completion," no
+  likely wrong assumption to carry over from familiarity with other workflow tools): no "wait for completion," no
   "Respond to Webhook" node, no synchronous result in the trigger response, on either endpoint
   family, for any connector.

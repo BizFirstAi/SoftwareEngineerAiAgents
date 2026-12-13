@@ -272,7 +272,7 @@ Where's your inventory data?
   ☑ Database (internal)
   ☐ API (external system)
   ☐ Spreadsheet
-  ☐ Real-time sync (Shopify, etc.)
+  ☐ Real-time sync (e-commerce platforms, etc.)
 
 USER: Database
 

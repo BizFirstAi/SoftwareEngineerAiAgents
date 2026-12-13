@@ -215,7 +215,7 @@ Plans, analysis, and recommendations.
 
 This repository is optimized for public hosting. To serve online:
 
-- See [SITE_SETUP.md](SITE_SETUP.md) for hosting options (GitHub Pages, Cloudflare, Vercel, self-hosted)
+- See [SITE_SETUP.md](SITE_SETUP.md) for hosting options (GitHub Pages, Cloudflare, self-hosted)
 - Files are plain markdown — no special server needed
 - Use [robots.txt](robots.txt) to allow crawlers
 - Use [sitemap.txt](sitemap.txt) for crawler discovery

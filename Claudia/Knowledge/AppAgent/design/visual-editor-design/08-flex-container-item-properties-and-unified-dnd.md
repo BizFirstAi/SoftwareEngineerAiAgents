@@ -142,7 +142,7 @@ interface FlexContainerProps {
   wrap?: boolean;
   gap?: number;
   /** ADDED after industry research (2026-09-02, see §4.1a) — present in every tool researched
-   *  (Figma Auto Layout, Framer Stacks, Webflow), absent from the first draft of this doc. Uniform
+   *  (common visual-builder auto-layout models), absent from the first draft of this doc. Uniform
    *  padding on all four sides for v1 — per-side values are an additive future extension of the
    *  same field's shape, not a breaking change, if ever needed. */
   padding?: number;
@@ -161,7 +161,7 @@ interface FlexItemProps {
   basis?: string;
   forceNewLine?: boolean;
   /** ADDED after industry research (2026-09-02, see §4.1a) — replaces the section-level
-   *  `layoutMode: 'canvas'` whole-section switch with Figma's/visual builders's own model: free
+   *  `layoutMode: 'canvas'` whole-section switch with common visual builders' own model: free
    *  positioning is a PER-ITEM escape hatch inside an otherwise flex-arranged parent, not a
    *  parent-wide mode. `'absolute'` reads `top`/`left`/`right`/`bottom` from this same node's
    *  existing `styleConfiguration.widgetContainer.style` (Task 3's fields, unchanged) instead of
@@ -199,15 +199,15 @@ gesture instead of creating a second top-level sibling. No engine change needed 
 
 ### 4.1a Industry validation (2026-09-02, before implementation continued)
 
-Binoy asked for a check against real prior art before writing more code. Researched: Webflow, Framer
-(Stacks vs. Frames), Figma (Auto Layout vs. absolute), visual builders (this app's own explicit reference
+Binoy asked for a check against real prior art before writing more code. Researched: common design tools
+(stack vs. frame layouts, auto layout vs. absolute), visual builders (this app's own explicit reference
 point elsewhere). Verdict: the container/item property model and `base→tablet→mobile` cascade
-direction match Webflow almost field-for-field — no change needed there. Two real findings, both
+direction match typical visual builders almost field-for-field — no change needed there. Two real findings, both
 adopted ("yes let us follow industry models"):
 
 - **`padding`** — present in every tool researched, missing from the first draft. Added to
   `FlexContainerProps` above.
-- **Canvas mode is per-item everywhere, not per-section.** Figma's "ignore auto layout" and visual builders
+- **Canvas mode is per-item everywhere, not per-section.** The common "ignore auto layout" option and visual builders
   Studio's four position types (Absolute/Stack/Fixed/Sticky) are both assigned to ONE child inside
   an otherwise flex-arranged parent — never a whole-container mode switch. Our existing
   `AppSection.layoutMode: 'flow'|'canvas'` is exactly that whole-container switch, which is now the

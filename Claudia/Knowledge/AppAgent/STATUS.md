@@ -66,7 +66,7 @@ file summarizes it, doesn't replace it.
 - **Real infrastructure cleanup**: killed 11 leftover MSBuild build-server nodes eating ~350MB on this
   memory-constrained (~7.7GB) dev box, applied 3 rounds of DB migrations to close schema drift between
   the live dev DB and the declarative SSDT source (in both directions — see `lessons/README.md`).
-- **A visual builders vs. Vercel Hobby vs. App Studio comparison chart**, built as a real HTML file (not an
+- **A visual builders vs. App Studio comparison chart**, built as a real HTML file (not an
   externally-hosted Artifact, per project policy) at
   `Documentation\Employees\agentic-coding\docs\visual-editor-design\comparison-visual-builders.html`
   — App Studio's column filled honestly from actually-verified capabilities, not aspirational claims.
@@ -85,8 +85,8 @@ file summarizes it, doesn't replace it.
   blocked on the cross-workspace package-consumption wiring (`architecture.md` §6) being actually set
   up, not just documented. Digital-assets-library's backend prerequisite is now done.
 - **Task 8 ("View" menu → Always Show Labels toggle)** — scope fully specified (one toggle, not two;
-  default hover-only reveal for both labels and the action button, matching Webflow/Squarespace/
-  Framer convention), small enough to build directly, not yet dispatched.
+  default hover-only reveal for both labels and the action button, matching common visual-builder
+  convention), small enough to build directly, not yet dispatched.
 - **Task 4c (analytics backend)** and **Task 5 Phase 2 (full Category-B undo coverage)** —
   deliberately out of scope for this batch per each task's own design doc; revisit only if asked.
 

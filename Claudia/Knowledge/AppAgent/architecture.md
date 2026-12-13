@@ -72,7 +72,7 @@ switches the renderer to a named-region CSS Grid), `widgetLayout?: AppSectionWid
 `AppPageRecord` (`AppPageRecord.ts`): `pageType: 'Physical'|'Virtual'`, `pageCategory:
 'DataPage'|'ContentPage'`, `parentPageID?` (self-referencing FK, drives an expandable page-tree
 widget), `menuTargetType: 'Page'|'ExternalUrl'|'Anchor'|null` (a menu item's click is polymorphic —
-matches Webflow/Squarespace's own menu-item type selector), and (new this session)
+matches a typical visual builder's menu-item type selector), and (new this session)
 `seo?: AppPageSeo` — see `rag/v1/00-overview.md` for the full field table.
 
 `AppWidgetRecord` (`WidgetRecord.ts`): the placement join row — `sectionName`, `displayOrder`,

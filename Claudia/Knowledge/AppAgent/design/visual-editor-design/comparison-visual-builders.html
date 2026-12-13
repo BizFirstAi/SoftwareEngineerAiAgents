@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Visual builders vs Vercel vs App Studio — Comparison</title>
+<title>Visual builders vs App Studio — Comparison</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +188,7 @@
   <header>
     <div class="eyebrow">Internal comparison — 2026-08-30</div>
     <h1>Where App Studio actually stands</h1>
-    <p class="sub">A verified, honest read against a typical visual builder and Vercel Hobby — not a pitch. Every App Studio cell reflects only what was confirmed built and live-tested this session; anything less certain is marked <span class="tag unconfirmed" style="margin:0 2px;">unconfirmed</span> rather than assumed.</p>
+    <p class="sub">A verified, honest read against a typical visual builder — not a pitch. Every App Studio cell reflects only what was confirmed built and live-tested this session; anything less certain is marked <span class="tag unconfirmed" style="margin:0 2px;">unconfirmed</span> rather than assumed.</p>
     <div class="datestamp">Compiled from the visual-editor-design implementation session · BizFirstGO / App Studio</div>
   </header>
 
@@ -200,7 +200,6 @@
           <tr>
             <th>Capability</th>
             <th>Typical visual builder<span class="price">hosted SaaS</span></th>
-            <th>Vercel Hobby<span class="price">$0</span></th>
             <th class="studio-col">App Studio<span class="price">BizFirstGO internal</span></th>
           </tr>
         </thead>
@@ -209,13 +208,11 @@
           <tr>
             <td>Hosting</td>
             <td><span class="mark yes">&#10003;</span></td>
-            <td><span class="mark yes">&#10003;</span></td>
             <td class="studio-col">Self-hosted<span class="note">Deployed on BizFirst infrastructure, not a public managed hosting tier.</span></td>
           </tr>
 
           <tr>
             <td>HTTPS / CDN</td>
-            <td><span class="mark yes">&#10003;</span></td>
             <td><span class="mark yes">&#10003;</span></td>
             <td class="studio-col">Handled by BizFirst infra<span class="note">Not a product-level feature — inherited from internal deployment, not verified this session.</span><span class="tag unconfirmed">Unconfirmed</span></td>
           </tr>
@@ -223,98 +220,84 @@
           <tr>
             <td>Custom domain</td>
             <td><span class="mark yes">&#10003;</span></td>
-            <td><span class="mark warn">&#9888;</span> You need your domain</td>
             <td class="studio-col">Not applicable<span class="note">Internal platform, not a SaaS product with per-customer domains.</span><span class="tag na">N/A</span></td>
           </tr>
 
           <tr>
             <td>Drag-and-drop builder</td>
             <td><span class="mark yes">&#10003;</span></td>
-            <td><span class="mark no">&#10007;</span></td>
             <td class="studio-col"><span class="mark no">&#10007;</span> Not yet<span class="note">Free-form positioning (Task 3) is designed — additive "canvas mode" per section, ~20&ndash;27 dev-days estimated — but not started. Today's Designer has click-to-edit inline editing and section/widget management, not free drag placement.</span></td>
           </tr>
 
           <tr>
             <td>Templates</td>
             <td><span class="mark yes">&#10003;</span> 2,000+</td>
-            <td><span class="mark no">&#10007;</span></td>
             <td class="studio-col">Emerging<span class="note">"Clone App" capability exists; one real template (Qoboto, a decentralized-website-builder clone) was purpose-built this session as the first proof case. Not a library yet.</span></td>
           </tr>
 
           <tr>
             <td>Non-technical user</td>
             <td><span class="mark">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
-            <td><span class="mark">&#9733;</span></td>
             <td class="studio-col"><span class="mark">&#9733;&#9733;&#9733;</span><span class="note">Meaningfully improved this session: unified WYSIWYG canvas, click-anywhere inline editing, no more mode-switching between Pages/Layout/Config. Still rough — a real permanent-loading regression was found and fixed today but not yet fully re-verified with live data.</span></td>
           </tr>
 
           <tr>
             <td>Git / deployment</td>
             <td>Not the focus</td>
-            <td><span class="mark">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
             <td class="studio-col">One-click Publish exists<span class="note">A real Publish action (<code>AppsApiClient.publish</code>) ships changes from the Designer. The deployment pipeline/target behind it wasn't inspected this session.</span><span class="tag unconfirmed">Partially confirmed</span></td>
           </tr>
 
           <tr>
             <td>SEO tools</td>
             <td>Built-in</td>
-            <td>You build it</td>
             <td class="studio-col"><span class="mark yes">&#10003;</span> Built-in<span class="note">Shipped this session: a 10-check SEO checklist (title/description length, heading order, alt-text coverage, canonical URL, etc.) plus per-page meta tags, computed from real page content — not mocked.</span><span class="tag shipped">Shipped 2026-08-30</span></td>
           </tr>
 
           <tr>
             <td>Forms</td>
             <td>Built-in</td>
-            <td>Build / integrate</td>
             <td class="studio-col"><span class="mark yes">&#10003;</span> Built-in<span class="note">Real embeddable forms via Atlas Forms integration (FormWidgetHandler renders live Atlas Forms inside a page) — pre-existing capability, reused, not built this session.</span></td>
           </tr>
 
           <tr>
             <td>Blog</td>
             <td>Built-in</td>
-            <td>Build / integrate</td>
             <td class="studio-col"><span class="mark no">&#10007;</span> Not built</td>
           </tr>
 
           <tr>
             <td>Booking</td>
             <td>Built-in</td>
-            <td>Build / integrate</td>
             <td class="studio-col"><span class="mark no">&#10007;</span> Not built</td>
           </tr>
 
           <tr>
             <td>Ecommerce</td>
             <td>Available on higher plans</td>
-            <td>Build / integrate</td>
             <td class="studio-col"><span class="mark no">&#10007;</span> Not built</td>
           </tr>
 
           <tr>
             <td>Business tools</td>
             <td>Marketing, forms, etc.</td>
-            <td>Mostly infrastructure</td>
-            <td class="studio-col">Different category<span class="note">App Studio sits inside a broader AI/workflow platform — AI-agent widgets, workflow-template widgets, HIL inbox — real differentiators visual builders and Vercel don't have, but they're workflow/AI tooling, not marketing/CRM tooling.</span></td>
+            <td class="studio-col">Different category<span class="note">App Studio sits inside a broader AI/workflow platform — AI-agent widgets, workflow-template widgets, HIL inbox — real differentiators visual builders don't have, but they're workflow/AI tooling, not marketing/CRM tooling.</span></td>
           </tr>
 
           <tr>
             <td>Customer support</td>
             <td>24/7</td>
-            <td>Limited on Hobby</td>
             <td class="studio-col">Not applicable<span class="note">Internal tool — supported by the internal dev team, not a vendor support line.</span><span class="tag na">N/A</span></td>
           </tr>
 
           <tr>
             <td>Maintenance</td>
             <td>The vendor handles it</td>
-            <td>Developer handles application</td>
             <td class="studio-col">Internal dev team<span class="note">No SaaS vendor in the loop — the same team building App Studio also operates it.</span></td>
           </tr>
 
           <tr>
             <td>Commercial use</td>
             <td><span class="mark yes">&#10003;</span></td>
-            <td><span class="mark no">&#10007;</span> Hobby is for personal/non-commercial use</td>
             <td class="studio-col">Not applicable<span class="note">Internal/BizFirst use only — not a licensing tier that applies here.</span><span class="tag na">N/A</span></td>
           </tr>
 

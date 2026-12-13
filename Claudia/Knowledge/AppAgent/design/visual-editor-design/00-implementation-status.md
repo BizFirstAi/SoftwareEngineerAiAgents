@@ -276,8 +276,8 @@ memory-constrained-machine hold as Task 2's fetch-timeout fix).
 Approved design (Binoy: "i go with your recommendation"): ONE toggle, not two. A "View" top menu
 with a single "Always Show Labels" item (off by default). Default behavior is hover-only reveal for
 BOTH section/widget name labels AND the "..." action-button affordance (no separate toggle for the
-action button — folds into the same hover/selection reveal, matching Webflow/Squarespace/Framer
-convention). "Always Show Labels" is the power-user escape hatch (matches Webflow's actual "element
+action button — folds into the same hover/selection reveal, matching common visual-builder
+convention). "Always Show Labels" is the power-user escape hatch (matches the common "element
 outlines" toggle) for seeing a whole complex layout's structure without hovering each element.
 Retains 100% of Task 2's existing click-to-edit inline behavior — hover only changes chrome
 visibility, never interaction. Not yet built — queued behind current fixes/live-verification, small
@@ -617,8 +617,8 @@ Do not start building this until prerequisites 1-2 above are both confirmed land
 Binoy: "dont forget, this is a usability project... I want matching usability [to visual builders]." Every
 design doc above was explicitly written against real visual builders UX patterns (Task 2's overlay/floating
 panel model, Task 3's flow-vs-canvas opt-in matching visual-builder editors's own evolution, Task 5's
-session-local undo matching a typical visual builder's model, Task 6's 3-breakpoint device model matching Squarespace/
-Webflow convention). When implementing, treat any deviation from the design doc's stated UX
+session-local undo matching a typical visual builder's model, Task 6's 3-breakpoint device model matching common
+visual-builder convention). When implementing, treat any deviation from the design doc's stated UX
 behavior as a regression to flag back, not a shortcut to quietly take.
 
 ## Cross-cutting correction already applied

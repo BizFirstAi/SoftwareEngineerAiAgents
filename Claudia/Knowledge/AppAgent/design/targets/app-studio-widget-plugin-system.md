@@ -169,7 +169,7 @@ requires, none of which exists today:
   `postMessage` contract (safest, most isolation, worst DX/performance — no shared React tree,
   no easy access to the theme cascade since `--app-var-*` custom properties don't cross an iframe
   boundary without explicit relay), or a Web Component boundary with a constrained API surface
-  (better DX, weaker isolation, requires real Shadow DOM + CSP discipline), or (Shopify's actual
+  (better DX, weaker isolation, requires real Shadow DOM + CSP discipline), or (the host-owned-slot
   model, see Part 3) *no client-side third-party code execution at all* — the "plugin" only ever runs
   server-side/at-publish-time, emitting data the host renders with host-owned components.
 - A **bundle-fetch-and-execute pipeline** — versioning, integrity verification (subresource
@@ -193,39 +193,40 @@ with its own design doc, its own security review, and a real cost," not a checkb
 
 ## Part 3 — Industry grounding, checked against Part 1's finding
 
-- **WordPress**: real third-party plugin ecosystem, but the reason it works is structural, not just
-  policy — PHP plugins execute **server-side**, in a shared-fate single-tenant-per-install model (one
-  WordPress site = one process, one plugin author's code affects that site owner only, not a
-  multi-tenant platform's other customers). BizFirst is multi-tenant SaaS; a WordPress-style
-  "any code runs" model would mean one tenant's installed plugin executing in the same runtime other
-  tenants' apps render through — categorically different, worse blast radius. WordPress's own
-  security track record (a constant stream of plugin-sourced vulnerabilities) is the visible cost of
-  this model even in its single-tenant-friendlier context.
-- **Webflow**: **no true third-party widget/element plugin system**, despite being a mature,
-  well-funded page builder — custom code is embed-only (an `<iframe>`/raw HTML/JS embed block a
+- **Server-side plugin ecosystems (single-tenant-per-install)**: real third-party plugin ecosystems
+  exist, but the reason they work is structural, not just policy — plugins execute **server-side**, in a
+  shared-fate single-tenant-per-install model (one site = one process, one plugin author's code affects
+  that site owner only, not a multi-tenant platform's other customers). BizFirst is multi-tenant SaaS;
+  an "any code runs" model would mean one tenant's installed plugin executing in the same runtime other
+  tenants' apps render through — categorically different, worse blast radius. The constant stream of
+  plugin-sourced vulnerabilities in such ecosystems is the visible cost of this model even in its
+  single-tenant-friendlier context.
+- **Embed-only site builders**: many mature, well-funded page builders have **no true third-party
+  widget/element plugin system** — custom code is embed-only (an `<iframe>`/raw HTML/JS embed block a
   designer manually pastes in, not a registered, catalog-listed component type). This is the closest
-  precedent to App Studio's own `content` widget's `allowScripts` escape hatch. Telling, per the task
-  brief's framing: a serious competitor with every incentive to build a plugin marketplace has not,
-  which is real evidence that "constrained embed, not a registered extensible type system" is a
-  reasonable, defensible product position, not merely a limitation.
-- **Shopify**: the actual sanctioned model for what BizFirst is asking about. Theme App
-  Extensions and App Blocks are the mechanism closest to "install a third-party widget type" —
-  crucially, the extension's UI is either (a) rendered through **host-owned, sandboxed injection
-  points** the theme explicitly declares (App Blocks — a merchant places a pre-approved block into a
-  pre-defined slot; the block's own logic runs through Shopify's own controlled surface, not
-  arbitrary injected script) or (b) served through **App Bridge inside an iframe** for the admin-side
-  app surface, with a real app review process gating the public App Store. This is a real, working
+  precedent to App Studio's own `content` widget's `allowScripts` escape hatch. Telling: platforms with
+  every incentive to build a plugin marketplace have not, which is real evidence that "constrained
+  embed, not a registered extensible type system" is a reasonable, defensible product position, not
+  merely a limitation.
+- **Host-owned extension-slot models (commerce platforms)**: the actual sanctioned model for what
+  BizFirst is asking about. Theme-app-extension / app-block style mechanisms are closest to "install a
+  third-party widget type" — crucially, the extension's UI is either (a) rendered through **host-owned,
+  sandboxed injection points** the theme explicitly declares (a merchant places a pre-approved block into
+  a pre-defined slot; the block's own logic runs through the host's own controlled surface, not
+  arbitrary injected script) or (b) served through **a bridge inside an iframe** for the admin-side
+  app surface, with a real app review process gating the public app store. This is a real, working
   precedent for option (c) done safely — and it is a materially bigger engineering + policy
   investment than anything in App Studio today, matching this proposal's Part 2(c) cost estimate,
   not undercutting it.
-- **Notion**: embeds are iframe-sandboxed third-party URLs (a Figma/Loom/etc. embed), not a
-  registered "widget type" with access to Notion's own data model or theme — the same
-  iframe-isolation-over-integration trade-off Webflow and a cautious version of Shopify both make.
+- **Document/workspace tools**: embeds are iframe-sandboxed third-party URLs, not a
+  registered "widget type" with access to the host's own data model or theme — the same
+  iframe-isolation-over-integration trade-off embed-only builders and a cautious version of the
+  host-owned-slot model both make.
 
 **Synthesis**: every platform that has genuinely opened itself to third-party code either (1) accepts
-a single-tenant blast radius (WordPress) that does not apply to BizFirst, (2) declines to do it at
-all and offers embed-only escape hatches instead (Webflow, and App Studio's own `content` widget
-today), or (3) pays for a real sandboxing/review investment (Shopify) of the size Part 2(c) describes.
+a single-tenant blast radius (server-side plugin ecosystems) that does not apply to BizFirst, (2) declines to do it at
+all and offers embed-only escape hatches instead (embed-only builders, and App Studio's own `content` widget
+today), or (3) pays for a real sandboxing/review investment (host-owned-slot models) of the size Part 2(c) describes.
 There is no precedent anywhere for "third-party widget types, lightly built, low cost" — that
 combination does not exist in the wild for good reason.
 
@@ -304,8 +305,8 @@ Named honestly, per the task brief's own instruction not to soften this: this is
 and ship a second, sandboxed rendering runtime" than "extend the widget system." Before it can be
 proposed as its own initiative, it needs, at minimum:
 
-- A decided sandboxing model (iframe+postMessage vs. Web Component vs. Shopify-style host-owned
-  injection slots — Part 3's synthesis suggests the Shopify model, where the host controls the actual
+- A decided sandboxing model (iframe+postMessage vs. Web Component vs. host-owned
+  injection slots — Part 3's synthesis suggests the host-owned-slot model, where the host controls the actual
   injection points and the third party supplies data/behavior through a constrained bridge, is the
   only one of the three industry precedents that has actually been proven safe at scale for a
   multi-tenant SaaS platform).
@@ -349,8 +350,8 @@ surface would actually need to expose.
 - `Documentation\Employees\agentic-development-engineers\app-development-engineer\design\targets\
   app-studio-pages-navigation.md` (Physical/Virtual `AppPage`, `entityType`/`dataID` routing —
   confirmed live via `AppStudio\DevelopmentHistoryLog.md`'s 2026-08-26/27 entries)
-- Industry grounding: WordPress plugin model, Webflow Custom Code/embed model, Shopify Theme App
-  Extensions/App Blocks/App Bridge, Notion embeds (general knowledge, cross-checked against Part 1's
+- Industry grounding: server-side plugin models, embed-only custom-code models, host-owned app-extension
+  slot models, workspace-tool embeds (general knowledge, cross-checked against Part 1's
   codebase findings rather than taken at face value).
 
 ## Constraints
