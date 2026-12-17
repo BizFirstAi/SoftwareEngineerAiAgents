@@ -10,6 +10,10 @@ WorkflowTemplateCategoryWidgetConfig.ts`.
 | Field (JSON key) | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `executionTemplateCategoryID` | number | **Yes** | — | The one category this widget's grid is scoped to. |
+| `showExecuteButton` | boolean | No | `true` | Show the run (Execute) button on every card. |
+| `executeButtonLabel` | string | No | `"Execute"` | Run button text. |
+| `showExecutions` | boolean | No | `true` | Show the past-runs link (and list) on every card. |
+| `executionsLabel` | string | No | `"Executions"` | Past-runs link and heading text. |
 
 ## Example
 
