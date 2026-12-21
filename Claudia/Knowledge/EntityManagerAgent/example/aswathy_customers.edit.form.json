@@ -4,7 +4,8 @@
     "formID": "form-aswathy-customers-edit",
     "title": "Aswathy Customers - Edit",
     "code": "aswathy_customers_edit_v1",
-    "formContentStyle": "input"
+    "formContentStyle": "input",
+    "numberOfColumns": 1
   },
   "controls": [
     {

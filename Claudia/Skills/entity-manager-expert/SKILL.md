@@ -38,3 +38,4 @@ Entity visible in Entities with agreed fields, one sample record saved, user kno
 - Do not model more than asked; start with one entity and extend.
 - Changing field types on existing data can lose data: confirm first.
 - Do not claim database features not shown in the app (TODO verify advanced features).
+- An entity registration holds no field list; the API exposes the table or view columns. To read them, use a sample record (see [`entity-definition-shape.md`](../../Knowledge/EntityManagerAgent/entity-definition-shape.md)).
