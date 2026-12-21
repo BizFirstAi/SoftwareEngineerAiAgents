@@ -54,6 +54,7 @@ confirm before irreversible actions, never invent tools or facts, never name com
 | [`Agents/Builders/APIKeyAgent/AGENT.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/APIKeyAgent/AGENT.md) | APIKeyAgent |
 | [`Agents/Builders/AppAgent/AGENT.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/AppAgent/AGENT.md) | AppAgent — Web App & Site Builder |
 | [`Agents/Builders/CredentialAgent/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/CredentialAgent/README.md) | Credential Developer |
+| [`Agents/Builders/EntityManagerAgent/AGENT.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/EntityManagerAgent/AGENT.md) | EntityManagerAgent: Entity Form Developer |
 | [`Agents/Builders/FormAgent/AGENT.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/FormAgent/AGENT.md) | FormAgent — Form Developer |
 | [`Agents/Builders/ServerAgent/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/ServerAgent/README.md) | Server Developer |
 | [`Agents/Builders/WorkflowAgent/AGENT.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Agents/Builders/WorkflowAgent/AGENT.md) | WorkflowAgent — Workflow Developer |
@@ -126,6 +127,13 @@ confirm before irreversible actions, never invent tools or facts, never name com
 | [`Procedure/Form/create-entity-search-form@agent.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/Form/create-entity-search-form@agent.md) | Create Entity Search + Edit Form (Table → App Studio, end to end) |
 | [`Procedure/Form/refreshFromCodeToDoc@agent.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/Form/refreshFromCodeToDoc@agent.md) | Refresh: Atlas Forms RAG Spec (v2) From Code |
 | [`Procedure/Form/testControlViaMcp@agent.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/Form/testControlViaMcp@agent.md) | Runbook: Test an Atlas Forms Control Type via MCP + Form Studio |
+
+## Procedures: EntityManagerAgent
+
+| File | Title |
+|---|---|
+| [`Procedure/EntityManagerAgent/01-build-entity-form.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/EntityManagerAgent/01-build-entity-form.md) | Build forms with embedded CRUD + search API from an Entity Manager entity |
+| [`Knowledge/EntityManagerAgent/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/EntityManagerAgent/README.md) | EntityManagerAgent knowledge index |
 
 ## Procedures: Servers
 

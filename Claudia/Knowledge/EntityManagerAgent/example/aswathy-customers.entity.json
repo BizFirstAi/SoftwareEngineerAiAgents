@@ -1,0 +1,23 @@
+{
+  "entityName": "aswathy-customers",
+  "displayName": "Aswathy Customers",
+  "primaryKey": "AswathyCustomerID",
+  "allowRead": true,
+  "allowSearch": true,
+  "allowInsert": true,
+  "allowUpdate": true,
+  "allowDelete": true,
+  "columns": [
+    { "name": "AswathyCustomerID", "sqlType": "int", "nullable": false, "isPrimaryKey": true, "isIdentity": true },
+    { "name": "CustomerName", "sqlType": "nvarchar", "nullable": false, "maxLength": 200 },
+    { "name": "Email", "sqlType": "nvarchar", "nullable": true, "maxLength": 254 },
+    { "name": "Phone", "sqlType": "nvarchar", "nullable": true, "maxLength": 40 },
+    { "name": "Notes", "sqlType": "nvarchar", "nullable": true, "maxLength": -1 },
+    { "name": "IsActive", "sqlType": "bit", "nullable": false },
+    { "name": "JoinedOn", "sqlType": "date", "nullable": true },
+    { "name": "CreditLimit", "sqlType": "decimal", "nullable": true },
+    { "name": "Deleted", "sqlType": "bit", "nullable": false },
+    { "name": "CreatedOn", "sqlType": "datetime2", "nullable": false },
+    { "name": "TenantID", "sqlType": "int", "nullable": false }
+  ]
+}

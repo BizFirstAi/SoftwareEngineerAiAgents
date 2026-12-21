@@ -10,7 +10,7 @@ Agent: [`FormAgent`](../../Agents/Builders/FormAgent/AGENT.md) (MCP `BizFirst.Ai
 Knowledge: [`atlas-forms-rag/v2/00-overview.md`](../../Knowledge/Form/atlas-forms-rag/v2/00-overview.md),
 [`common properties`](../../Knowledge/Form/atlas-forms-rag/v2/01-common-properties.md),
 [`conditional logic`](../../Knowledge/Form/atlas-forms-rag/v2/conditional-logic.md),
-controls in `Knowledge/Form/atlas-forms-rag/v2/controls/`. Tester: [`FormTester`](../../Agents/Testers/FormTester/AGENT.md).
+controls in `Knowledge/Form/atlas-forms-rag/v2/controls/`. Forms from an Entity Manager entity (CRUD + search, widget): [`EntityManagerAgent`](../../Agents/Builders/EntityManagerAgent/AGENT.md). Tester: [`FormTester`](../../Agents/Testers/FormTester/AGENT.md).
 
 ## When to recommend
 

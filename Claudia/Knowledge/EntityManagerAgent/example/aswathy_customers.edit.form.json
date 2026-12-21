@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "formID": "form-aswathy-customers-edit",
+    "title": "Aswathy Customers - Edit",
+    "code": "aswathy_customers_edit_v1",
+    "formContentStyle": "input"
+  },
+  "controls": [
+    {
+      "id": "AswathyCustomerID",
+      "type": "number",
+      "label": "ID",
+      "order": 0,
+      "required": false,
+      "readonly": true,
+      "disabled": false,
+      "hidden": true
+    },
+    {
+      "id": "CustomerName",
+      "type": "text",
+      "label": "Customer Name",
+      "order": 1,
+      "required": true,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "validation": {
+        "maxLength": 200
+      }
+    },
+    {
+      "id": "Email",
+      "type": "email",
+      "label": "Email",
+      "order": 2,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "validation": {
+        "maxLength": 254
+      }
+    },
+    {
+      "id": "Phone",
+      "type": "tel",
+      "label": "Phone",
+      "order": 3,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "validation": {
+        "maxLength": 40
+      }
+    },
+    {
+      "id": "Notes",
+      "type": "textarea",
+      "label": "Notes",
+      "order": 4,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false
+    },
+    {
+      "id": "IsActive",
+      "type": "checkbox",
+      "label": "Is Active",
+      "order": 5,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false
+    },
+    {
+      "id": "JoinedOn",
+      "type": "date",
+      "label": "Joined On",
+      "order": 6,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false
+    },
+    {
+      "id": "CreditLimit",
+      "type": "number",
+      "label": "Credit Limit",
+      "order": 7,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false
+    }
+  ],
+  "styles": {}
+}

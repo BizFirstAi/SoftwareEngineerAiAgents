@@ -1,0 +1,283 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "formID": "form-aswathy-customers-search",
+    "title": "Aswathy Customers - Search",
+    "code": "aswathy_customers_search_results_v1",
+    "hideSubmitButton": true,
+    "formContentStyle": "data",
+    "searchOnLoad": true
+  },
+  "sections": [
+    {
+      "id": "section-filters",
+      "title": "Filters",
+      "order": 0,
+      "columns": 3
+    },
+    {
+      "id": "section-results",
+      "title": "Aswathy Customers",
+      "order": 1
+    }
+  ],
+  "controls": [
+    {
+      "id": "filter-search",
+      "type": "text",
+      "label": "Search",
+      "sectionId": "section-filters",
+      "order": 0,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false
+    },
+    {
+      "id": "add-new",
+      "type": "button",
+      "label": "Add New Aswathy Customers",
+      "sectionId": "section-filters",
+      "order": 1,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "gridPosition": {
+        "column": 1
+      },
+      "config": {
+        "requiredRoles": [
+          "Admin",
+          "TenantSuperAdmin",
+          "PlatformSuperAdmin"
+        ],
+        "createForm": {
+          "formId": 31001,
+          "endpoint": "/api/v1/entities/aswathy-customers",
+          "method": "POST",
+          "dataKey": "data",
+          "auth": "passport"
+        }
+      }
+    },
+    {
+      "id": "search-submit",
+      "type": "button",
+      "label": "Search",
+      "sectionId": "section-filters",
+      "order": 2,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "gridPosition": {
+        "column": 3
+      }
+    },
+    {
+      "id": "page-size",
+      "type": "select",
+      "label": "Page size",
+      "sectionId": "section-results",
+      "order": 1,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": true,
+      "defaultValue": "20"
+    },
+    {
+      "id": "page-number",
+      "type": "server-pagination",
+      "label": "",
+      "sectionId": "section-results",
+      "order": 2,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "defaultValue": 1,
+      "config": {
+        "resultsControlID": "results-grid",
+        "totalControlID": "total-count",
+        "pageSizeControlID": "page-size",
+        "pageSizeOptions": [
+          10,
+          20,
+          50,
+          100
+        ],
+        "defaultPageSize": 20
+      }
+    },
+    {
+      "id": "total-count",
+      "type": "text",
+      "label": "Total",
+      "sectionId": "section-results",
+      "order": 3,
+      "required": false,
+      "readonly": true,
+      "disabled": false,
+      "hidden": true
+    },
+    {
+      "id": "results-grid",
+      "type": "grid",
+      "label": "Aswathy Customers",
+      "sectionId": "section-results",
+      "order": 0,
+      "required": false,
+      "readonly": false,
+      "disabled": false,
+      "hidden": false,
+      "config": {
+        "columns": [
+          {
+            "id": "customerName",
+            "label": "Customer Name",
+            "type": "text",
+            "dataBinding": {
+              "fieldPath": "fields.CustomerName"
+            }
+          },
+          {
+            "id": "email",
+            "label": "Email",
+            "type": "text",
+            "dataBinding": {
+              "fieldPath": "fields.Email"
+            }
+          },
+          {
+            "id": "phone",
+            "label": "Phone",
+            "type": "text",
+            "dataBinding": {
+              "fieldPath": "fields.Phone"
+            }
+          },
+          {
+            "id": "notes",
+            "label": "Notes",
+            "type": "text",
+            "dataBinding": {
+              "fieldPath": "fields.Notes"
+            }
+          },
+          {
+            "id": "isActive",
+            "label": "Is Active",
+            "type": "toggle",
+            "dataBinding": {
+              "fieldPath": "fields.IsActive"
+            }
+          },
+          {
+            "id": "joinedOn",
+            "label": "Joined On",
+            "type": "text",
+            "dataBinding": {
+              "fieldPath": "fields.JoinedOn"
+            }
+          },
+          {
+            "id": "creditLimit",
+            "label": "Credit Limit",
+            "type": "text",
+            "dataBinding": {
+              "fieldPath": "fields.CreditLimit"
+            }
+          },
+          {
+            "id": "_actionView",
+            "label": "",
+            "type": "link",
+            "link": {
+              "label": "View",
+              "showAs": "button",
+              "variant": "secondary",
+              "action": {
+                "kind": "form",
+                "formId": 31001,
+                "mode": "view",
+                "dataRootPath": "fields"
+              }
+            }
+          },
+          {
+            "id": "_actionEdit",
+            "label": "",
+            "type": "link",
+            "link": {
+              "label": "Edit",
+              "showAs": "button",
+              "variant": "primary",
+              "requiredRoles": [
+                "Admin",
+                "TenantSuperAdmin",
+                "PlatformSuperAdmin"
+              ],
+              "action": {
+                "kind": "form",
+                "formId": 31001,
+                "mode": "edit",
+                "dataRootPath": "fields",
+                "saveEndpointTemplate": "/api/v1/entities/aswathy-customers/{{row.fields.AswathyCustomerID}}",
+                "saveMethod": "PUT"
+              }
+            }
+          },
+          {
+            "id": "_actionDelete",
+            "label": "",
+            "type": "link",
+            "link": {
+              "label": "Delete",
+              "showAs": "button",
+              "variant": "danger",
+              "requiredRoles": [
+                "Admin",
+                "TenantSuperAdmin",
+                "PlatformSuperAdmin"
+              ],
+              "action": {
+                "kind": "delete",
+                "endpointTemplate": "/api/v1/entities/aswathy-customers/{{row.fields.AswathyCustomerID}}",
+                "method": "DELETE",
+                "confirmMessage": "Delete \"{{row.fields.CustomerName}}\"? This cannot be undone."
+              }
+            }
+          }
+        ],
+        "editFormID": 31001
+      }
+    }
+  ],
+  "apiActions": [
+    {
+      "id": "action-search-aswathy_customers",
+      "name": "Search Aswathy Customers",
+      "trigger": "search",
+      "endpoint": "/api/v1/entities/aswathy-customers/search",
+      "method": "POST",
+      "payloadMapping": {
+        "filter-search": "filters.SearchText",
+        "page-number": "pageInfo.pageNumber",
+        "page-size": "pageInfo.pageSize"
+      },
+      "responseMapping": {
+        "results-grid": "data",
+        "total-count": "pageInfo.totalRecords",
+        "page-number": "pageInfo.pageNumber",
+        "page-size": "pageInfo.pageSize"
+      },
+      "auth": "passport",
+      "headers": {},
+      "onSuccess": "none",
+      "onError": "none"
+    }
+  ],
+  "styles": {}
+}
