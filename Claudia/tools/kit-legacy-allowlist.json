@@ -1,0 +1,2435 @@
+{
+  "description": "Known legacy violations of the kit contract. Counts are ceilings: new violations in the same file still fail. The five new kits must never appear here.",
+  "entries": [
+    {
+      "file": "Agents/Builders/APIKeyAgent/AGENT.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Agents/Builders/APIKeyAgent/AGENT.md",
+      "rule": "frontmatter",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/APIKeyAgent/AGENT.md",
+      "rule": "sections",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/AppAgent/AGENT.md",
+      "rule": "link",
+      "count": 6,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Builders/AppAgent/AGENT.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Agents/Builders/AppAgent/AGENT.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Agents/Builders/AppAgent/AGENT.md",
+      "rule": "frontmatter",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/AppAgent/AGENT.md",
+      "rule": "sections",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/EntityManagerAgent/AGENT.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Builders/EntityManagerAgent/AGENT.md",
+      "rule": "frontmatter",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/EntityManagerAgent/AGENT.md",
+      "rule": "sections",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/FormAgent/AGENT.md",
+      "rule": "link",
+      "count": 7,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Builders/FormAgent/AGENT.md",
+      "rule": "frontmatter",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/FormAgent/AGENT.md",
+      "rule": "sections",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/ServerAgent/README.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Builders/WorkflowAgent/AGENT.md",
+      "rule": "link",
+      "count": 6,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Builders/WorkflowAgent/AGENT.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Agents/Builders/WorkflowAgent/AGENT.md",
+      "rule": "frontmatter",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Agents/Builders/WorkflowAgent/AGENT.md",
+      "rule": "sections",
+      "count": 1,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/AppTester/AGENT.md",
+      "rule": "link",
+      "count": 2,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Testers/AppTester/test-results/app-studio-widget-test-plan.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Agents/Testers/AppTester/testing/widgets/common/resource.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/FormTester/AGENT.md",
+      "rule": "link",
+      "count": 4,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Testers/FormTester/test-results/test2-control-reference/00-test-plan.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/AGENT.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/nodetype-test/input.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/nodetype-test/nodetypetestagent.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/nodetype-test/resource.md",
+      "rule": "internal",
+      "count": 5,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/02-guidelines.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/02-guidelines.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/README.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/lessons/README.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/resource.md",
+      "rule": "pii",
+      "count": 6,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/resource.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/resources/backend-projects.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/resources/backend-projects.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/resources/config-schema.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/resources/credentials.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/test-plan.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/testround/r1/results.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/workflow-build/README.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/elasticsearch/workflow-build/README.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/globals.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/globals.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/nodes-testing-README.md",
+      "rule": "link",
+      "count": 2,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/odoo/README.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/odoo/resource.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/odoo/resources/backend-projects.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/odoo/test-plan.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/testing-flow-studio-ai-agent.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Agents/Testers/WorkflowTester/testing/testing-flow-studio-ai-agent.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "INDEX/Procedures-Form-Entity.md",
+      "rule": "link",
+      "count": 3,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/APIKeys/00-overview.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/APIKeys/00-overview.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/APIKeys/01-apikey-types.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/APIKeys/02-passport-admin-dashboard.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/APIKeys/03-api-key-lifecycle.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/APIKeys/03-api-key-lifecycle.md",
+      "rule": "secret",
+      "count": 2,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/APIKeys/04-integration-guide.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/APIKeys/04-integration-guide.md",
+      "rule": "secret",
+      "count": 2,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/APIKeys/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/APIKeys/passport-dashboard-walkthrough.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/00-overview.md",
+      "rule": "link",
+      "count": 2,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/AppAgent/00-overview.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/01-app-model.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/02-widget-types.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/04-design-patterns.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/05-integration-guide.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/05-integration-guide.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/06-mcp-server-reference.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/README.md",
+      "rule": "link",
+      "count": 5,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/AppAgent/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/STATUS.md",
+      "rule": "pii",
+      "count": 5,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/architecture.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/architecture.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/architecture.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/design-and-plan.md",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-page-first-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-page-first-design.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-page-first-design.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-pages-navigation.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-pages-navigation.md",
+      "rule": "pii",
+      "count": 6,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-pages-navigation.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-project-app-unification.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-project-app-unification.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-project-app-unification.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-project-app-unification.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-section-layout-model.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-section-layout-model.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-widget-plugin-system.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-widget-plugin-system.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-workflow-widgets.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-workflow-widgets.md",
+      "rule": "internal",
+      "count": 6,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/targets/app-studio-workflow-widgets.md",
+      "rule": "pii",
+      "count": 15,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/00-implementation-status.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/00-implementation-status.md",
+      "rule": "pii",
+      "count": 24,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/00-implementation-status.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/01-digital-assets-library-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/01-digital-assets-library-design.md",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/01-digital-assets-library-design.md",
+      "rule": "internal",
+      "count": 6,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/01-digital-assets-library-design.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/02-click-to-edit-inline-designer.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/02-click-to-edit-inline-designer.md",
+      "rule": "pii",
+      "count": 13,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/02-click-to-edit-inline-designer.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/03-freeform-drag-drop-positioning-analysis.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/03-freeform-drag-drop-positioning-analysis.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/03-freeform-drag-drop-positioning-analysis.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/04-seo-analytics-panel-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/04-seo-analytics-panel-design.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/04-seo-analytics-panel-design.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/05-undo-redo-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/05-undo-redo-design.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/06-responsive-breakpoint-editing-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/06-responsive-breakpoint-editing-design.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/06-responsive-breakpoint-editing-design.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/07-widget-toolbox-and-cross-section-dnd.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/07-widget-toolbox-and-cross-section-dnd.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/07-widget-toolbox-and-cross-section-dnd.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/08-flex-container-item-properties-and-unified-dnd.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/08-flex-container-item-properties-and-unified-dnd.md",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/08-flex-container-item-properties-and-unified-dnd.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/09-editor-usability-review-and-redesign.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/09-editor-usability-review-and-redesign.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/10-editor-mockup-v2-mapping.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/11-critical-review-and-revised-plan.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/11-critical-review-and-revised-plan.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/12-capability-retention-matrix.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/13-final-design-and-architecture.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/14-mockup-parity-and-usability-gaps.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/14-mockup-parity-and-usability-gaps.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/14-mockup-parity-and-usability-gaps.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/14-mockup-parity-and-usability-gaps.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/15-final-visual-verification.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/15-final-visual-verification.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/15-final-visual-verification.md",
+      "rule": "pii",
+      "count": 9,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/16-independent-code-review.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/design/visual-editor-design/16-independent-code-review.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/AppAgent/engineering-lessons.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/guided-creation-flow.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/guided-creation-flow.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/AppAgent/site-building-lessons.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/AppAgent/widgets/content-widget-templates.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Credentials/01-credential-types.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Credentials/01-credential-types.md",
+      "rule": "secret",
+      "count": 7,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/Credentials/02-security-architecture.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/Credentials/02-security-architecture.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Credentials/03-api-reference.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Credentials/03-api-reference.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/Credentials/04-integration-guide.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Credentials/04-integration-guide.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/Credentials/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Credentials/README.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/README.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/README.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/api-routes.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/entity-definition-shape.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/entity-definition-shape.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/example/README.md",
+      "rule": "pii",
+      "count": 5,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/example/aswathy-customers.entity.json",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/example/aswathy_customers.edit.form.json",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/example/aswathy_customers.search.form.json",
+      "rule": "pii",
+      "count": 10,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/form-definition-shape.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/naming-and-standards.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/widget-exposure.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/EntityManagerAgent/widget-exposure.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/agent/octopus-agent-guidelines.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/agent/ragUploadDesign.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/agent/ragUploadDesign.md",
+      "rule": "pii",
+      "count": 11,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/agent/ragUploadDesign.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/v2/00-overview.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/v2/controls/actor-list.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/v2/controls/code-editor.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/v2/controls/image.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/v2/controls/signature-pad.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Form/atlas-forms-rag/v2/worked-examples/01-simple-contact-form.json",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/Form/design/STATUS.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/design/STATUS.md",
+      "rule": "pii",
+      "count": 10,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/design/STATUS.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/design/architecture.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/design/architecture.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/design/architecture.md",
+      "rule": "internal",
+      "count": 6,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-architecture-overview.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-architecture-overview.md",
+      "rule": "internal",
+      "count": 6,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-form-actions-player-bug-fix-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-form-actions-player-bug-fix-design.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-formuri-fetch-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-formuri-fetch-design.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/design/atlas-forms-formuri-fetch-design.md",
+      "rule": "legal",
+      "count": 3,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Form/design/design-and-plan.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/design/design-and-plan.md",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/lessons/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/lessons/README.md",
+      "rule": "pii",
+      "count": 7,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/lessons/README.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/mcp-servers/atlas-forms-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/mcp-servers/atlas-forms-design.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/mcp-servers/atlas-forms-design.md",
+      "rule": "pii",
+      "count": 7,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/mcp-servers/forms-studio/overview.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/mcp-servers/forms-studio/overview.md",
+      "rule": "pii",
+      "count": 6,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/reference/ATLAS_FORMS_RAG_AUTOMATION.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/HowToBuildASearchGuide.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/SESSION_HANDOFF_2026-09-02.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/SESSION_HANDOFF_2026-09-02.md",
+      "rule": "internal",
+      "count": 6,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/SESSION_HANDOFF_2026-09-02.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/SESSION_HANDOFF_2026-09-02.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/atlas-forms-search-results-edit-form-schema.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/atlas-forms-search-results-edit-form-schema.md",
+      "rule": "internal",
+      "count": 16,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/atlas-forms-search-results-edit-form-schema.md",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/Form/reference/atlas-forms-search/atlas-forms-search-results-edit-form-schema.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Notes/00-overview.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Notes/02-api-reference.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Notes/03-agent-integration.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Notes/04-implementation.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Notes/04-implementation.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Notes/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Notes/README.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/Servers/01-server-types.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Servers/02-infrastructure-architecture.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Servers/03-configuration-schema.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Servers/04-deployment-model.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Servers/04-deployment-model.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/Servers/05-api-reference.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Servers/06-integration-guide.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/Servers/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/00-overview.md",
+      "rule": "link",
+      "count": 2,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/01-workflow-architecture.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/02-node-types.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/02-node-types.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/03-execution-flow.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/03-execution-flow.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/04-integration-patterns.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/05-testing-guide.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/06-mcp-server-reference.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/README.md",
+      "rule": "link",
+      "count": 10,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/known-servers.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/agent-teams-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/agent-teams-design.md",
+      "rule": "pii",
+      "count": 13,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/agent-teams-design.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/bizfirst-mcp-servers-architecture.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/flow-workflow-mcp-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/flow-workflow-mcp-design.md",
+      "rule": "pii",
+      "count": 15,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/flow-workflow-mcp-design.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/mcp-cross-tenant-authentication-design.md",
+      "rule": "link",
+      "count": 2,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/mcp-cross-tenant-authentication-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/mcp-cross-tenant-authentication-design.md",
+      "rule": "pii",
+      "count": 5,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/mcp-cross-tenant-authentication-design.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/mcp-write-tool-authorization-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/mcp-write-tool-authorization-design.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-design.md",
+      "rule": "pii",
+      "count": 10,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-design.md",
+      "rule": "internal",
+      "count": 6,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-integration-scan.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-integration-scan.md",
+      "rule": "pii",
+      "count": 8,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-integration-scan.md",
+      "rule": "internal",
+      "count": 23,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-agent-mcp-integration-scan.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-mcp-servers-overview.md",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/octopus-mcp-servers-overview.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/servers-mcp-design.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/mcp-design/servers-mcp-design.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/DevelopmentHistoryLog.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit-all-datatemplates.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/cleanup-2026-09-20.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/cleanup-2026-09-20.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/cleanup-2026-09-20.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/form-secrets-audit-2026-09-20.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/form-secrets-audit-2026-09-20.md",
+      "rule": "pii",
+      "count": 8,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/form-secrets-audit-2026-09-20.md",
+      "rule": "internal",
+      "count": 5,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/form-secrets-audit-2026-09-20.md",
+      "rule": "secret",
+      "count": 18,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/node-insertion-audit-2026-09-20.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/node-insertion-audit-2026-09-20.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/scan-form-secrets.js",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/scan-form-secrets.js",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/audit/scan-form-secrets.js",
+      "rule": "pii",
+      "count": 4,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/debug-runbook.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/fix-playbook.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/fix-playbook.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/lessons/README.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/database-topology.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/db-project-folder-standard.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/display-order-and-menu.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/display-order-and-menu.md",
+      "rule": "internal",
+      "count": 3,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/observability-in-nodes.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/observability-in-nodes.md",
+      "rule": "internal",
+      "count": 10,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/observability-in-nodes.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/rag/per-node-audit-checklist.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/node-forms/resource.md",
+      "rule": "internal",
+      "count": 11,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/nodes/DevelopmentHistoryLog.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/nodes/DevelopmentHistoryLog.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/nodes/odoo.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/nodes/odoo.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/nodes/odoo.md",
+      "rule": "secret",
+      "count": 2,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/workflow-creation-rag-design.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/workflow-creation-rag-design.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/workflow-nodes-ingestion.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Knowledge/WorkflowAgent/workflow-nodes-ingestion.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Knowledge/shared/engineers-overview.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/01-create-api-key.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/02-validate-api-key.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/check-existing-apikey.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/create-apikey-guided.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/retrieve-apikey.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/retrieve-apikey.md",
+      "rule": "secret",
+      "count": 7,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/revoke-apikey.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/revoke-apikey.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/troubleshoot.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/troubleshoot.md",
+      "rule": "secret",
+      "count": 3,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/use-apikey-in-session.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/APIKeyAgent/use-apikey-in-session.md",
+      "rule": "secret",
+      "count": 3,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/AppAgent/01-create-empty-app.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/AppAgent/01-create-empty-app.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/AppAgent/06-validate-app.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/AppAgent/AppQuestionnaire.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/AppAgent/add-new-widget-type.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Credentials/CredentialQuestionnaire.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/Credentials/CredentialQuestionnaire.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Credentials/CredentialQuestionnaire.md",
+      "rule": "secret",
+      "count": 2,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/Credentials/create-credential.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Credentials/create-credential.md",
+      "rule": "secret",
+      "count": 2,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/Credentials/rotate-credential.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Credentials/troubleshoot.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Credentials/troubleshoot.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/Credentials/validate-credential.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Credentials/validate-credential.md",
+      "rule": "secret",
+      "count": 2,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/Form/create-entity-search-form@agent.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Form/create-entity-search-form@agent.md",
+      "rule": "pii",
+      "count": 3,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Procedure/Form/create-entity-search-form@agent.md",
+      "rule": "internal",
+      "count": 4,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Form/refreshFromCodeToDoc@agent.md",
+      "rule": "internal",
+      "count": 11,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Form/refreshFromCodeToDoc@agent.md",
+      "rule": "pii",
+      "count": 1,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Procedure/Form/testControlViaMcp@agent.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Form/testControlViaMcp@agent.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Procedure/General/APIKeyGuidedExamples.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/APIKeyGuidedExamples.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/General/DiscoveryFlow.md",
+      "rule": "link",
+      "count": 27,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/General/DiscoveryFlow.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/GuidedExperienceExamples.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/GuidedExperienceExamples.md",
+      "rule": "secret",
+      "count": 4,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/General/InitialGuidelines.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/MultiAgentOrchestration.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/PlatformCapabilities.md",
+      "rule": "link",
+      "count": 25,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/General/PlatformCapabilities.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/PlatformFeaturesMenu.md",
+      "rule": "link",
+      "count": 28,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/General/PlatformFeaturesMenu.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/QuestionnaireExamples.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/QuestionnaireExamples.md",
+      "rule": "secret",
+      "count": 5,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/General/ThemeSelection.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/ThemeSelection.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Procedure/General/ThemeSelectionAgent.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/theme-walkthrough.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/General/theme-walkthrough.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Procedure/Servers/ServerQuestionnaire.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/Servers/ServerQuestionnaire.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Servers/configure-server.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Servers/deploy-application.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Servers/monitor-server.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Servers/provision-server.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Servers/troubleshoot.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Workflow/add-new-node-type.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Workflow/add-new-node-type.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Workflow/add-new-node-type.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Procedure/Workflow/build-and-verify-workflow-via-mcp.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Workflow/build-and-verify-workflow-via-mcp.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Procedure/Workflow/node-forms/audit-all-datatemplates.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/Workflow/node-forms/debug-runbook.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/Workflow/node-forms/fix-playbook.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/01-create-basic-workflow.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/01-create-basic-workflow.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/02-add-execution-nodes.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/02-add-execution-nodes.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/03-configure-transitions.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/04-integrate-external-system.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/04-integrate-external-system.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/04-integrate-external-system.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/05-test-workflow.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/05-test-workflow.md",
+      "rule": "secret",
+      "count": 1,
+      "reason": "Legacy documentation example matched the secret scan; reviewed as a placeholder, to be rewritten."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/06-deploy-workflow.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/README.md",
+      "rule": "link",
+      "count": 3,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/README.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/WorkflowQuestionnaire.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/add-new-node-type.md",
+      "rule": "cap",
+      "count": 1,
+      "reason": "Legacy file above the size cap (critique F6/F10); split in a separate task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/add-new-node-type.md",
+      "rule": "internal",
+      "count": 1,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/add-new-node-type.md",
+      "rule": "pii",
+      "count": 2,
+      "reason": "Legacy file names a personal name as an example (critique F17); replace with a fictional name."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/build-and-verify-workflow-via-mcp.md",
+      "rule": "internal",
+      "count": 2,
+      "reason": "Legacy file cites an internal path (critique F17); move to the internal docs repo in the retrofit task."
+    },
+    {
+      "file": "Procedure/WorkflowAgent/build-and-verify-workflow-via-mcp.md",
+      "rule": "legal",
+      "count": 2,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Skills/agent-studio-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/agent-studio-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/app-studio-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/app-studio-expert/SKILL.md",
+      "rule": "sections",
+      "count": 7,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/digital-assets-media-expert/SKILL.md",
+      "rule": "legal",
+      "count": 1,
+      "reason": "Legacy file matched the legal-clean scan (critique F18/F12); owner review pending."
+    },
+    {
+      "file": "Skills/digital-assets-media-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/digital-assets-media-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/entity-manager-expert/SKILL.md",
+      "rule": "link",
+      "count": 1,
+      "reason": "Legacy broken or non-raw-safe link (critique F7); fix in the legacy retrofit task, not in new kits."
+    },
+    {
+      "file": "Skills/entity-manager-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/entity-manager-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/forms-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/forms-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/guided-site-builder/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/guided-site-builder/SKILL.md",
+      "rule": "sections",
+      "count": 7,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/rag-knowledge-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/rag-knowledge-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/tenant-admin-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/tenant-admin-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/whats-next-guide/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/whats-next-guide/SKILL.md",
+      "rule": "sections",
+      "count": 7,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    },
+    {
+      "file": "Skills/workflow-studio-expert/SKILL.md",
+      "rule": "frontmatter",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; front matter is added in the retrofit task."
+    },
+    {
+      "file": "Skills/workflow-studio-expert/SKILL.md",
+      "rule": "sections",
+      "count": 5,
+      "reason": "Legacy file written before the kit contract; required sections are added in the retrofit task."
+    }
+  ]
+}

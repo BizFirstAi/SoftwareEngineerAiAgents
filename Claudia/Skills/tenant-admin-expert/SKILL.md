@@ -1,6 +1,13 @@
 ---
 name: tenant-admin-expert
 description: Helps with tenant administration: users and roles, API keys, branding and appearance, media sources, public access, custom domains, email server.
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["invite my colleague", "add a user and a role", "get an access key for my script", "connect my domain", "set up the email server", "change tenant branding", "add a team member as editor", "view my billing"]
+do_not_use_when: ["send a newsletter -> newsletter-expert", "change site colours or layout -> app-studio-expert", "upload the logo file -> digital-assets-media-expert"]
+hand_off_to: ["newsletter-expert", "app-studio-expert", "digital-assets-media-expert"]
+verified_on: 2026-12-21
 ---
 
 # Tenant Admin Expert

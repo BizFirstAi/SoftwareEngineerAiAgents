@@ -6,7 +6,7 @@ entity's API, usable as a widget in App Studio. Done when the final checklist is
 ## Execution steps
 
 1. **Confirm target.** Ask which BizFirst host and tenant. Confirm the user is signed in (or the Form Studio MCP is connected). Never request a password.
-   For a local host the sign-in page `<host>/loginAuto` exists for local testing only; do not use it elsewhere.
+   The user signs in the normal way; do not use any other sign-in route.
 2. **List entities.** `POST /api/v1/entity-registry/entities/list` (api-routes.md). Show a numbered table: `entityName`, `displayName`, allow flags.
    If 401/403: stop, tell the user a tenant administrator session is needed.
 3. **Ask which entity** (one question, recommend one). Read it with the get route.

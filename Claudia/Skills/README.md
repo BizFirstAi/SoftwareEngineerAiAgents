@@ -1,10 +1,12 @@
 # Claudia Skills Catalog
 
 A skill is one short Markdown file (`Skills/<name>/SKILL.md`) that gives an AI model expert, task-oriented
-steps for one area. Skills link to knowledge docs instead of copying them. Each starts with a small
-front-matter block (`name`, `description`).
+steps for one area. Skills link to knowledge docs instead of copying them. Each starts with a
+front-matter block (`name`, `description`, `kind`, `version`, `status`, `use_when`, `do_not_use_when`, `hand_off_to`, `verified_on`).
 
 ## Catalog
+
+The routing source of truth is each skill's front matter (`use_when`, `do_not_use_when`, `hand_off_to`, `status`); the table in [`AGENTS.md`](../AGENTS.md) is generated from it (`node tools/check-kit.mjs --write-menu`). Noun ownership: [`OWNERSHIP.md`](../OWNERSHIP.md).
 
 | Skill | Purpose | Use when | Invoke by saying |
 |---|---|---|---|
@@ -18,10 +20,22 @@ front-matter block (`name`, `description`).
 | [`rag-knowledge-expert`](rag-knowledge-expert/SKILL.md) | knowledge collections from documents | agent must answer from user documents | "knowledge expert" |
 | [`digital-assets-media-expert`](digital-assets-media-expert/SKILL.md) | upload logos/images, stock images | files and images | "assets expert" |
 | [`tenant-admin-expert`](tenant-admin-expert/SKILL.md) | users, roles, branding, domain, email setup, API keys | workspace settings | "tenant admin expert" |
+| [`blog-expert`](blog-expert/SKILL.md) | write, schedule and publish blog posts, series, tags | a blog or dated articles | "blog expert" |
+| [`newsletter-expert`](newsletter-expert/SKILL.md) | mailing lists, consented imports, issue drafts, submit for human approval (never sends) | emailing subscribers | "newsletter expert" |
+| [`discussions-expert`](discussions-expert/SKILL.md) | comments on content or records, moderation rules, held-comment queue | comment threads | "discussions expert" |
+| [`documentation-expert`](documentation-expert/SKILL.md) | plan, write, review and publish documentation pages | product or API docs | "documentation expert" |
+| [`forum-expert`](forum-expert/SKILL.md) | community forum: boards, welcome topic, moderation, publishing | a community board | "forum expert" |
+
+## How routing works
+
+1. The agent picks ONE skill by the user's intent from `use_when`; `whats-next-guide` is a router and is not matched by intent.
+2. If two skills match, the agent asks ONE question naming both with a one-line difference.
+3. If none match, or the skill is `status: planned`, the agent says it is not available yet and offers the nearest skill and the `whats-next-guide` menu.
+4. `status: beta` means not yet verified on a live host; the skill must say so.
 
 ## How a skill is loaded
 
-1. The user names a skill (or picks a number from the list the agent shows).
+1. The user names a skill, or the agent routes as above.
 2. The agent opens that `SKILL.md` (raw GitHub link under the base URL in [`AGENTS.md`](../AGENTS.md), or the local file) and follows it.
 3. The skill's linked knowledge docs are opened only when a step needs them.
 4. Preflight rules of the matching agent (MCP connected, no standalone fallbacks) still apply.
@@ -40,7 +54,7 @@ The files are plain Markdown with no model-specific syntax, so any capable model
 
 ## Conventions for new skills
 
-- Folder `Skills/<kebab-name>/SKILL.md`, front matter `name` + `description`, under about 150 lines.
+- Folder `Skills/<kebab-name>/SKILL.md`, front matter per the kit contract (see an existing skill), under about 150 lines.
 - Sections: when to recommend, questions, steps, done looks like, pitfalls. Link to knowledge docs; do not copy.
 - Mark unverified facts `TODO verify`. Never invent tools, endpoints or screens. Never name competitors.
-- Add the skill to the table above and to the skills list in [`AGENTS.md`](../AGENTS.md).
+- Add the skill to the table above, add its nouns to [`OWNERSHIP.md`](../OWNERSHIP.md), add routing cases under `evals/`, then run `node tools/check-kit.mjs --write-menu` to refresh the menu in [`AGENTS.md`](../AGENTS.md).

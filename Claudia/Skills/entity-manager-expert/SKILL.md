@@ -1,6 +1,13 @@
 ---
 name: entity-manager-expert
 description: Helps define data models (entities, fields, relations) in Entity Manager for customers, products, bookings and more.
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["store my customers somewhere", "define a data model", "build a screen to search and edit my customers", "list and edit records", "create an entity with fields", "track bookings or products"]
+do_not_use_when: ["build a contact or quote form -> forms-expert", "comments on a record -> discussions-expert"]
+hand_off_to: ["forms-expert", "discussions-expert"]
+verified_on: 2026-12-21
 ---
 
 # Entity Manager Expert

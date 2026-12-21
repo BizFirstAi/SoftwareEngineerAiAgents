@@ -1,0 +1,11 @@
+[
+  {"utterance": "I need a docs site for my product, where do I start", "expect": "documentation-expert"},
+  {"utterance": "help me put together a getting-started walkthrough for new customers", "expect": "documentation-expert"},
+  {"utterance": "need a how-to page on resetting a password in my docs", "expect": "documentation-expert"},
+  {"utterance": "my docs space is done, make it live for everyone", "expect": "documentation-expert"},
+  {"utterance": "send my docs page over to Rohan so he can review it", "expect": "documentation-expert"},
+  {"utterance": "I need a reference page listing our settings, plus a tutorial", "expect": "documentation-expert"},
+  {"utterance": "can you draft a post for the blog about our new menu", "expect": "blog-expert"},
+  {"utterance": "attach our own domain and add team members with permissions for the tenant", "expect": "tenant-admin-expert"},
+  {"utterance": "build a bot that responds to people using our PDF files", "expect": "rag-knowledge-expert"}
+]

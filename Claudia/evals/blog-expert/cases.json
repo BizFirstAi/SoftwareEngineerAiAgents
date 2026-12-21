@@ -1,0 +1,12 @@
+[
+  {"utterance": "can you draft a blog post for the autumn menu, something chatty", "expect": "blog-expert"},
+  {"utterance": "I'd like a blog on my website, never had one", "expect": "blog-expert"},
+  {"utterance": "get my blog post out next Monday morning, not today", "expect": "blog-expert"},
+  {"utterance": "approve the comments waiting on my blog", "expect": "discussions-expert"},
+  {"utterance": "keep related blog entries together as a Behind the Counter series, with a few labels", "expect": "blog-expert"},
+  {"utterance": "make my blog readable by the public", "expect": "blog-expert"},
+  {"utterance": "published that blog post too soon, take it offline and back to drafts", "expect": "blog-expert"},
+  {"utterance": "email my latest post to my subscribers", "expect": "newsletter-expert"},
+  {"utterance": "let customers discuss a customer record", "expect": "discussions-expert"},
+  {"utterance": "set up a community board where members ask questions", "expect": "forum-expert"}
+]

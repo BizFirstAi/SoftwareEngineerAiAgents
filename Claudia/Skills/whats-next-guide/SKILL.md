@@ -1,6 +1,13 @@
 ---
 name: whats-next-guide
 description: After a website exists, guides the user to add an AI agent, knowledge (RAG), form, workflow, data model, email, assets or tenant settings.
+kind: router
+version: 1.0.0
+status: beta
+use_when: ["what can I add next", "what else can I do", "what should I do after my site is built"]
+do_not_use_when: ["build a new website -> guided-site-builder"]
+hand_off_to: ["guided-site-builder", "app-studio-expert", "agent-studio-expert", "rag-knowledge-expert", "forms-expert", "workflow-studio-expert", "entity-manager-expert", "tenant-admin-expert", "blog-expert", "newsletter-expert", "forum-expert", "documentation-expert", "discussions-expert"]
+verified_on: 2026-12-21
 ---
 
 # What Next Guide

@@ -1,6 +1,13 @@
 ---
 name: forms-expert
 description: Helps build Atlas Forms (Form Studio): contact, quote, signup, search and edit forms, and place them in a site.
+kind: skill
+version: 1.0.0
+status: stable
+use_when: ["add a contact form", "build a quote form", "build a signup form", "collect feedback from visitors", "add a signup box", "create a survey"]
+do_not_use_when: ["store and edit customer records -> entity-manager-expert", "email me when it is submitted -> workflow-studio-expert", "send a newsletter to subscribers -> newsletter-expert"]
+hand_off_to: ["entity-manager-expert", "workflow-studio-expert", "newsletter-expert", "app-studio-expert"]
+verified_on: 2026-12-21
 ---
 
 # Forms Expert (Atlas Forms)

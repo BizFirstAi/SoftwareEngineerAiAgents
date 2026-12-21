@@ -1,6 +1,13 @@
 ---
 name: rag-knowledge-expert
-description: Helps create knowledge collections from documents (RAG) so agents answer from the user's own content.
+description: Helps create knowledge collections from your files and PDFs (RAG) so agents answer from the user's own content.
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["answer questions from my PDFs", "create a knowledge base from my files", "make the agent answer from my files", "upload PDFs for retrieval", "set up RAG", "chat bot that knows our PDFs"]
+do_not_use_when: ["create the chatbot itself -> agent-studio-expert", "publish documentation pages -> documentation-expert"]
+hand_off_to: ["agent-studio-expert", "documentation-expert"]
+verified_on: 2026-12-21
 ---
 
 # RAG / Knowledge Expert

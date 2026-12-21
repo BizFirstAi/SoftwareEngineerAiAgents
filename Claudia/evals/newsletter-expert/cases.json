@@ -1,0 +1,13 @@
+[
+  {"utterance": "I want to get a newsletter out to everyone who follows us", "expect": "newsletter-expert"},
+  {"utterance": "I need a list to mail my cafe regulars", "expect": "newsletter-expert"},
+  {"utterance": "got a pile of customer emails from the counter signup sheet, can I load them into a list", "expect": "newsletter-expert"},
+  {"utterance": "help me put together this month's update email for my list", "expect": "newsletter-expert"},
+  {"utterance": "the January issue is ready, send it in for approval", "expect": "newsletter-expert"},
+  {"utterance": "how did my last newsletter do, any bounces or unsubscribes?", "expect": "newsletter-expert"},
+  {"utterance": "add a new team member, give them admin access and an API key", "expect": "tenant-admin-expert"},
+  {"utterance": "build an automation with a trigger and nodes that sends an approval notification", "expect": "workflow-studio-expert"},
+  {"utterance": "can you draft a post for the blog about our new menu", "expect": "blog-expert"},
+  {"utterance": "configure the mail server and DNS records for my domain", "expect": "tenant-admin-expert"},
+  {"utterance": "automatically email me each time someone submits our contact form", "expect": "workflow-studio-expert"}
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "utterance": "put a new bakery item on the menu",
+    "expect": "demo-expert"
+  },
+  {
+    "utterance": "show me all bakery items",
+    "expect": "demo-expert"
+  },
+  {
+    "utterance": "change the price of a bakery item",
+    "expect": "demo-expert"
+  },
+  {
+    "utterance": "edit bakery item details",
+    "expect": "demo-expert"
+  },
+  {
+    "utterance": "I need the bakery items shown as a list",
+    "expect": "demo-expert"
+  },
+  {
+    "utterance": "add a new bakery item",
+    "expect": "demo-expert"
+  },
+  {
+    "utterance": "reserve a delivery van",
+    "expect": "other-expert"
+  },
+  {
+    "utterance": "where is my van right now",
+    "expect": "other-expert"
+  },
+  {
+    "utterance": "what is the weather",
+    "expect": "none"
+  }
+]

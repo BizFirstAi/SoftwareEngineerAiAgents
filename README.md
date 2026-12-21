@@ -6,7 +6,7 @@
 
 These are software engineer AI Agents that build real BizFirst AI objects (App Studio apps, Atlas Forms forms and Flow Studio workflows) for users through the BizFirst MCP servers.
 
-**To use an agent, start at [`Claudia/AGENTS.md`](Claudia/AGENTS.md).** It lists every agent and says which one fits which studio.
+**To use an agent, start at [`Claudia/AGENTS.md`](Claudia/AGENTS.md).** It is a short router: rules for picking one skill, a menu of skills with when to use each, and links to `Claudia/INDEX/` (the file indexes, opened only when a step needs them) and `Claudia/OWNERSHIP.md` (which skill owns which noun).
 
 ## Quick Start
 
@@ -60,8 +60,7 @@ See [`Claudia/`](Claudia/) for:
    files loaded only when a request needs them.
 4. **Never commit a secret.** No passwords, API keys, tokens or connection strings in any file.
    Ask the user for them at run time.
-5. **New agent:** add a folder under `Agents/`, write its `AGENT.md`, and add a row to
-   [`AGENTS.md`](AGENTS.md).
+5. **New agent:** add a folder under `Agents/`, write its `AGENT.md`, and add the skill's `SKILL.md`, a row in [`Claudia/OWNERSHIP.md`](Claudia/OWNERSHIP.md), and list the new files in the matching `Claudia/INDEX/` file. Run `node Claudia/tools/check-kit.mjs --write-menu` to refresh the skill menu in `Claudia/AGENTS.md`.
 
 ## History
 

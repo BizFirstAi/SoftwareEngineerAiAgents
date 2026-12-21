@@ -1,6 +1,13 @@
 ---
 name: digital-assets-media-expert
 description: Helps upload logos, images and files to the Digital Assets Library, use stock images from the Media Library, and place them in a site.
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["upload my logo", "upload images", "find stock photos", "manage my media library", "upload files for my site", "put a PDF online"]
+do_not_use_when: ["place the logo on a page -> app-studio-expert", "write documentation -> documentation-expert"]
+hand_off_to: ["app-studio-expert", "documentation-expert"]
+verified_on: 2026-12-21
 ---
 
 # Digital Assets and Media Expert

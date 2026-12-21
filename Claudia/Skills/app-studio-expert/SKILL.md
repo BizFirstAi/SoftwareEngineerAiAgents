@@ -1,6 +1,13 @@
 ---
 name: app-studio-expert
 description: Expert for App Studio apps: templates, pages, sections, widgets, themes, SEO, publishing. Use to edit or extend an existing site/app.
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["publish my site", "publish a page", "change my site colours", "make my website live", "add a widget or section to a page", "change the theme", "put my logo in the header", "improve SEO of a page"]
+do_not_use_when: ["build a new website from scratch -> guided-site-builder", "write a blog post -> blog-expert", "upload the logo file -> digital-assets-media-expert", "connect my own domain -> tenant-admin-expert"]
+hand_off_to: ["guided-site-builder", "forms-expert", "digital-assets-media-expert", "tenant-admin-expert", "blog-expert"]
+verified_on: 2026-12-21
 ---
 
 # App Studio Expert

@@ -1,6 +1,13 @@
 ---
 name: workflow-studio-expert
 description: Helps design, build, test and deploy automations in Workflow Studio (triggers, nodes, notifications, approvals).
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["schedule a weekly report", "email me when someone submits a form", "automate a task", "build a workflow", "send a notification automatically", "add an approval step", "call an API from a workflow", "notify me on slack"]
+do_not_use_when: ["email my subscribers -> newsletter-expert", "set up the email server -> tenant-admin-expert", "build the form itself -> forms-expert"]
+hand_off_to: ["newsletter-expert", "tenant-admin-expert", "forms-expert"]
+verified_on: 2026-12-21
 ---
 
 # Workflow Studio Expert

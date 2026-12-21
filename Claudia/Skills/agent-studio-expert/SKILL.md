@@ -1,6 +1,13 @@
 ---
 name: agent-studio-expert
 description: Helps create and configure AI agents in Agent Studio (agents, teams, MCP servers, tools, functions, credentials).
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["make a chatbot for my site", "create an AI agent", "build an assistant", "make an AI helper", "set up an agent team", "add an MCP server or API tool", "add a credential for an agent"]
+do_not_use_when: ["answer from my documents -> rag-knowledge-expert", "automate a task -> workflow-studio-expert"]
+hand_off_to: ["rag-knowledge-expert", "workflow-studio-expert"]
+verified_on: 2026-12-21
 ---
 
 # Agent Studio Expert

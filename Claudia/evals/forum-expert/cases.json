@@ -1,0 +1,11 @@
+[
+  {"utterance": "I'd like to open a community for my customers", "expect": "forum-expert"},
+  {"utterance": "add a Help board and an Announcements board to my forum", "expect": "forum-expert"},
+  {"utterance": "the held posts in my forum moderation queue need clearing", "expect": "forum-expert"},
+  {"utterance": "kick a spam account off the community board for good", "expect": "forum-expert"},
+  {"utterance": "pin a welcome and house rules topic in the forum", "expect": "forum-expert"},
+  {"utterance": "I need a board where members help each other out", "expect": "forum-expert"},
+  {"utterance": "I want readers leaving comments under my blog posts", "expect": "discussions-expert"},
+  {"utterance": "draft a blog post on our new menu and time it for Friday", "expect": "blog-expert"},
+  {"utterance": "attach my own domain name to the site", "expect": "tenant-admin-expert"}
+]

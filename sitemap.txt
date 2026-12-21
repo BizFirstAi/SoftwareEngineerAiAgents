@@ -6,7 +6,20 @@
 ## Key Files
 /README.md - Repository overview
 /llms.txt - AI tool access guide
-/Claudia/AGENTS.md - Agent specifications
+/Claudia/AGENTS.md - Router: rules and skill menu
+/Claudia/OWNERSHIP.md - One owner skill per noun
+/Claudia/INDEX/Agents.md - File index
+/Claudia/INDEX/Procedures-General.md - File index
+/Claudia/INDEX/Procedures-APIKey-Credentials.md - File index
+/Claudia/INDEX/Procedures-AppAgent.md - File index
+/Claudia/INDEX/Procedures-Form-Entity.md - File index
+/Claudia/INDEX/Procedures-Servers-Workflow.md - File index
+/Claudia/INDEX/Procedures-NewKits.md - File index
+/Claudia/INDEX/Knowledge-AppAgent.md - File index
+/Claudia/INDEX/Knowledge-Form.md - File index
+/Claudia/INDEX/Knowledge-WorkflowAgent.md - File index
+/Claudia/INDEX/Knowledge-Other.md - File index
+/Claudia/INDEX/Knowledge-NewKits.md - File index
 /Claudia/COMPREHENSIVE_REVIEW_REPORT.md - Analysis
 /Claudia/Recommendations_ForPublicUX.md - UX recommendations
 /Claudia/Implementation_Plan.md - Execution roadmap

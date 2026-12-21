@@ -177,7 +177,9 @@ Complete walkthroughs for building and managing.
 
 Plans, analysis, and recommendations.
 
-- [Claudia/AGENTS.md](Claudia/AGENTS.md) - Agent index and quick specs
+- [Claudia/AGENTS.md](Claudia/AGENTS.md) - Router: rules, skill menu and links to the file indexes
+- [Claudia/OWNERSHIP.md](Claudia/OWNERSHIP.md) - One owner skill per noun
+- Claudia/INDEX/ - File indexes opened on demand: [Agents](Claudia/INDEX/Agents.md), [Procedures-General](Claudia/INDEX/Procedures-General.md), [Procedures-APIKey-Credentials](Claudia/INDEX/Procedures-APIKey-Credentials.md), [Procedures-AppAgent](Claudia/INDEX/Procedures-AppAgent.md), [Procedures-Form-Entity](Claudia/INDEX/Procedures-Form-Entity.md), [Procedures-Servers-Workflow](Claudia/INDEX/Procedures-Servers-Workflow.md), [Procedures-NewKits](Claudia/INDEX/Procedures-NewKits.md), [Knowledge-AppAgent](Claudia/INDEX/Knowledge-AppAgent.md), [Knowledge-Form](Claudia/INDEX/Knowledge-Form.md), [Knowledge-WorkflowAgent](Claudia/INDEX/Knowledge-WorkflowAgent.md), [Knowledge-Other](Claudia/INDEX/Knowledge-Other.md), [Knowledge-NewKits](Claudia/INDEX/Knowledge-NewKits.md)
 - [Claudia/COMPREHENSIVE_REVIEW_REPORT.md](Claudia/COMPREHENSIVE_REVIEW_REPORT.md) - Full repo analysis and assessment
 - [Claudia/Recommendations_ForPublicUX.md](Claudia/Recommendations_ForPublicUX.md) - Public UX optimization guide
 - [Claudia/Implementation_Plan.md](Claudia/Implementation_Plan.md) - 4-phase execution roadmap

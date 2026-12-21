@@ -1,6 +1,13 @@
 ---
 name: guided-site-builder
 description: Guided, menu-driven creation of a website from an App Studio template. Use when the user wants a new website or app.
+kind: skill
+version: 1.0.0
+status: beta
+use_when: ["build me a website", "create a website from a template", "make a site from a template", "start a new site for my business", "build a site for my shop", "a site for my biz"]
+do_not_use_when: ["change an existing page -> app-studio-expert", "see what to add after the site -> whats-next-guide"]
+hand_off_to: ["app-studio-expert", "whats-next-guide"]
+verified_on: 2026-12-21
 ---
 
 # Guided Site Builder
