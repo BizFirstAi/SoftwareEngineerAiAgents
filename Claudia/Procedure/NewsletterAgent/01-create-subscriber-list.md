@@ -24,3 +24,7 @@ The list shows in Audience Manager with the agreed name and consent text, count 
 | Quota refusal | more than 10 creates this hour | wait; do not loop |
 | Tool not listed | agent credential lacks the write grant | use the browser, or ask a tenant admin for the grant |
 | 401 or 403 | account is not an admin | stop and tell the user |
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22: `audience_create_list` needs scope `mcp:audience:write` and a verified agent; `audience_read_list` returns counts per state, not addresses. From Claude in Chrome the MCP tools are not reachable today; use Audience Manager (`/audience-administration/lists`) with the user watching. Exact parameters: [`mcp-tools.md`](../../Knowledge/NewsletterAgent/mcp-tools.md).

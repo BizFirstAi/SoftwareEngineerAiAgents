@@ -1,5 +1,16 @@
 # Creating an API Key — Step-by-Step
 
+> **Correction 2026-12-21 (checked against the code).** Where the screen is: Tenant Administration > People and security > API keys.
+> It opens the Passport admin dashboard, **Access > API keys** (path `/passportadmindashboard/api-keys` on the tenant host). Button **+ Generate API Key**;
+> fields Name (required), Scopes (tick boxes), Expires On (optional). The key is shown once. All API key actions need a TenantAdmin (or Admin) sign-in.
+> - Send a key **only** in the `X-Api-Key` header. Any example here that sends it as `Authorization: Bearer` is wrong.
+> - Keys are 32 random bytes in Base64; only a hash is stored; the list shows an 8-character hex prefix. There is no `sk_dev_` / `sk_prod_` format and no environment inside a key. Example values here are placeholders.
+> - Real scopes are listed in [`API_KEY_SCOPES.md`](../../API_KEY_SCOPES.md) (for example `mcp:servers:read`), not `read` / `write` / `admin` / `execute:workflows`.
+> - Real REST base: `api/v1/iam/api-keys` (`POST list`, `generate`, `revoke`, `rotate`, `validate`, `GET scopes`, ...). Paths such as `/api/apikeys` or `/api/v1/auth/validate` do not exist.
+>   `rotate` does not return the new key, so to replace a key: generate a new one, then revoke the old one.
+> - The agent never creates, types, reads back, shows, stores or puts in a URL a key value. The person does every key step on the screen.
+> - MCP auth (API key, JWT, agent ID + secret), human-only tools and the per-tenant switch: [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md).
+
 Guide to creating a new API key via Passport Admin Dashboard.
 
 ## Prerequisites
@@ -130,7 +141,7 @@ Screen shows:
 ✅ API Key Created Successfully
 
 Key ID: key_abc123def456
-API Key: sk_prod_xyz789uvw012...
+API Key: {YOUR_API_KEY}
 
 ⚠️ This is your only chance to see the full key.
 Copy it now and store securely.
@@ -173,7 +184,7 @@ Test that the key works:
 
 ```bash
 # Test with curl
-curl -H "X-API-Key: sk_prod_xyz789..." \
+curl -H "X-API-Key: {YOUR_API_KEY}" \
   https://api.example.com/test
 
 # Expected response: 200 OK

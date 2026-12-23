@@ -35,20 +35,22 @@ notifications, hil-inbox, workflow-template and category).
 | SEO | site title, description, keywords, per-page titles, image alt text; the designer publish checklist flags missing ones |
 | Logo, favicon | designer App settings: Logo ("Logo or icon URL"), Browser tab icon; images from [`digital-assets-media-expert`](../digital-assets-media-expert/SKILL.md) |
 | Forms, workflows, chat | place `form`, `workflow-template`, `chat-panel` widgets; build the thing with the matching expert skill first |
-| Check and publish | [`06-validate-app.md`](../../Procedure/AppAgent/06-validate-app.md) (mandatory), then explicit yes before `publish_app` |
+| Check and publish | [`06-validate-app.md`](../../Procedure/AppAgent/06-validate-app.md) (mandatory); publishing is the user's step in the designer (no MCP tool publishes, by design) |
 
 ## Steps for any edit
 
-1. Read the app back (`get_app`, `list_app_widgets`) before changing anything.
-2. State relevant limits (no grid widget, no widget edit after create in some builds, new apps private).
-3. Make one change, preview with `get_player_url`, show the result.
+1. Read the app back (`get_app`, `list_pages`, `list_widgets_in_app`) before changing anything.
+2. State relevant limits (no grid widget, no widget edit after create, no delete through the browser bridge, new apps private).
+3. Make one change, then show it: open the designer or App Player in a second tab and hard-reload (no MCP tool returns a player link).
 4. Ask what next. Summarise changes at the end.
 
 ## Tool-specific (App Studio MCP)
 
-`create_page`, `create_section`, `create_widget` (configuration is a JSON string), `update_widget_placement`,
-`update_app`, `publish_app`, `get_player_url`. Reference: [`06-mcp-server-reference.md`](../../Knowledge/AppAgent/06-mcp-server-reference.md).
-Designer app: `src/app-studio/apps/app-studio-designer`; player: `app-studio-player` (TODO verify folder name: repo has `app-player`, `static-app-player`).
+`create_page`, `update_page`, `create_section`, `create_widget` (configuration is a JSON string; no
+`allowScripts`, no `<style>`), `update_widget_placement`, `update_app`, `set_app_theme`,
+`set_page_theme`, `list_pages`, `list_widgets_in_app` (21 tools in all, verified 2026-12-21; no
+publish, player-link or template-list tool). Reference: [`06-mcp-server-reference.md`](../../Knowledge/AppAgent/06-mcp-server-reference.md).
+Designer app: `src/app-studio/apps/app-studio-designer`; player: `src/app-studio/apps/app-player` (registry `app-player`). Designer base path `/appstudio/` since 2026-12-19.
 
 ## Rules
 

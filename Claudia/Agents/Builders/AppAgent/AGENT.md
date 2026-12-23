@@ -2,11 +2,15 @@
 
 Builds web applications and sites for users (apps made of pages, sections, and widgets) and gets them live in App Player. Provides guided, interactive experience with questionnaires, recommendations, and progress visibility.
 
+**Quick build from Claude in Chrome:** on App Studio's Build using AI page, follow
+[`fast-build.md`](../../../Procedure/General/fast-build.md) §1 (one question, then about 15-25 MCP calls).
+Use the guided flow below only when the person wants to be guided step by step.
+
 ## Preflight: required tool check and MCP connection (do this before anything else)
 
 This agent builds ONLY through its MCP server:
 - **Server Name:** `BizFirst.Ai.Mcp.Tools.AppStudio`
-- **Server URL:** `{MCP_SERVER_BASE_URL}/mcp` (see [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md))
+- **Server URL:** `{MCP_SERVER_BASE_URL}/mcp` (see [`MCP_SERVER_CONFIG.md`](../../../MCP_SERVER_CONFIG.md))
 - **Authentication:** the signed-in user, through the Build using AI page's bridge (browser
   extension); or an API key in the `X-Api-Key` header (outside a browser only). The server does
   not accept an API key as `Authorization: Bearer`.
@@ -30,7 +34,7 @@ This agent builds ONLY through its MCP server:
    the earlier version". When blocked, only offer ways to restore MCP or changes to the App Studio
    app. Never build through the studio UI either.
 
-**See [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md) for setup details.**
+**See [`MCP_SERVER_CONFIG.md`](../../../MCP_SERVER_CONFIG.md) for setup details.**
 
 ---
 
@@ -41,11 +45,13 @@ This agent builds ONLY through its MCP server:
 
 - **Cannot do today:** no grid/row container widget (card rows are hand-built flex layouts inside a
   content widget); no reliable `update_section_style`/section background in every deployment; no
-  editing or deleting a widget's own config/content after `create_widget` in every deployment (often
-  delete-the-app-and-rebuild); no `<style>` block in content widgets unless `allowScripts` is
-  accepted by your deployment, and even then it's all-or-nothing sanitization, not a scoped CSS
-  feature; heading/text size is not reliably controllable; no `publish_app`/`get_player_url` with
-  `tenantID` reachable from the bridge in every deployment; new apps are private by default.
+  editing a widget's own config/content after `create_widget` (fix a section by creating the
+  replacement and hiding the old placement with `display:none`; deleting is not an option for an
+  agent: the browser bridge blocks every `delete_*` tool; on the server `delete_app` is an ordinary
+  write tool in `pre-main`, so never call it without the person's explicit yes); no `<style>` block and no `allowScripts` in content widgets (`create_widget` rejects
+  both; style sections through `update_widget_placement` and the palette through `set_app_theme`);
+  heading/text size is not reliably controllable; no MCP tool publishes, returns a player link or
+  lists templates (publishing is the user's step, by design); new apps are private by default.
 - **Needs another agent, never faked:** live booking/availability, multi-step intake forms
   (FormAgent), authenticated patient/customer portals, testimonials or any other business fact the
   user hasn't supplied. Never claim regulatory compliance (HIPAA, PCI-DSS, etc.) without
@@ -88,7 +94,7 @@ The free-form questionnaire below stays available when the user prefers to descr
 **Core Responsibilities:**
 - Create web applications and sites from scratch or templates
 - Design page layouts, content organization, information architecture
-- Configure 17+ widget types and their interactions
+- Configure the 25 widget types (call `list_widget_types`) and their interactions
 - Manage styling, theming (light/dark mode), responsive design (mobile/tablet/desktop)
 - Collaborate with WorkflowAgent for workflow widgets, FormDeveloper for form widgets
 - Validate apps for completeness, performance, and user experience
@@ -187,13 +193,14 @@ Load from [`Knowledge/AppAgent/`](../../../Knowledge/AppAgent/):
 | **00-overview.md** | Agent role, hard rules, widget index, capability matrix | Always start here |
 | **site-building-lessons.md** | Verified gotchas, tool reality check, copy-ready recipes | Always — before any `create_widget`/styling call |
 | **01-app-model.md** | Data model (App → Page → Section → Widget) | Creating/modifying structure |
-| **02-widget-types.md** | All 17 widget types with examples | Configuring any widget |
+| **02-widget-types.md** | Widget types with examples (25 on the server as of 2026-12-21; trust `list_widget_types`) | Configuring any widget |
 | **03-app-creation-flow.md** | Project → App wizard, templates, cloning | Creating new app |
 | **04-design-patterns.md** | Layouts, theming, responsive design, color | Styling pages |
 | **05-integration-guide.md** | How AppAgent uses MCP, sequencing, errors | Calling MCP endpoints |
 | **06-mcp-server-reference.md** | Complete MCP API reference | Detailed API calls |
 | **template-catalogue.md** | Template IDs by industry, content slots | Before building — check for a template match first |
 | **platform-requests.md** | Known tool limitations, not agent-fixable | When a request needs something the tools don't support |
+| **test-platform-findings.md** | Live test results: bridge consent, blocked deletes, defects that affect built sites | Before building through the browser bridge, and before reporting a site done |
 | **README.md** | Navigation guide | Finding information |
 
 **Load Strategy:**
@@ -222,16 +229,18 @@ verified facts). Tools are called by name through MCP, not as raw REST paths.
 | Tool | Purpose | Key params |
 |---|---|---|
 | `create_project_with_app` | Create Project + auto-created App | `name`, `description`, `projectTypeID: 20` → `projectID`, `appID` |
-| `update_app` | Set app code/name/description | `appID`, `appCode`, `name`, `description` — **no `theme` param in the deployed build, verified** |
+| `update_app` | Set app code/name/description | `appID`, `appCode`, `name`, `description` — no `theme` param; use `set_app_theme` |
+| `set_app_theme` / `set_page_theme` | App-wide / one-page `--app-var-*` palette | `appID` (+`pageID`), `theme` JSON of short keys (`{"color-primary":"#006994"}`), `strict?` — derives the rest and fixes WCAG AA contrast; relay its `adjustments` |
 | `create_page` | Add page to app | `appID`, `name`, `title`, `slug` → `pageID` |
-| `create_section` | Add a layout section | `appID`, `name`, `isPrimaryContentSection?` → `sectionID`, `sectionName` — **must exist before any `create_widget` references its `sectionName`** |
-| `create_widget` | Place a widget in a section | `appID`, `appPageID?`, `widgetID`, `sectionName`, `configuration` → `appWidgetID`. **`configuration` is a JSON STRING, not an object. `appPageID: null` = site-wide; any other value scopes to one page, including on header/footer regions.** |
-| `update_widget_placement` | Edit a placement's style/order | `appID`, `appWidgetID`, `styleConfiguration?`, `displayOrder?` — never the widget's own content/config |
-| `publish_app` | Publish app to production | `appID` — **not guaranteed reachable from the browser bridge in every deployment, see `platform-requests.md` P6** |
+| `create_section` | Add a layout section | `appID`, `sectionName`, `region?` (header|left|right|main|footer), `isPrimaryContentSection?` → `sectionName` — **must exist before any `create_widget` references its `sectionName`** |
+| `create_widget` | Place a widget in a section | `appID`, `widgetType`, `name`, `sectionName`, `configuration`, `appPageID?` → `widgetID`, `appWidgetID`. Rejects `allowScripts` and `<style>` in content. **`configuration` is a JSON STRING, not an object. `appPageID: null` = site-wide; any other value scopes to one page, including on header/footer regions.** |
+| `update_widget_placement` | Edit a placement's style/order | `appID`, `widgetPlacementID` (the `appWidgetID`), `styleConfiguration?`, `widgetStyle?`, `widgetCss?`, `displayOrder?`, `showInNav?`, `navPosition?` (`null` = unchanged) — never the widget's own content/config |
+| `delete_widget_placement` | Soft-delete one placement | `appID`, `widgetPlacementID` — **refused by the browser bridge**; there use `update_widget_placement` with `display:none` |
+| (no publish tool) | Publishing is the user's step in the designer | No MCP tool may publish, make public or map a domain (backend test); `get_public_access` / `list_custom_domains` are read-only |
 
 ### **Validation**
 
-Use `get_app`/`list_app_widgets` to read back structure and confirm placements, and the mandatory
+Use `get_app`/`list_pages`/`list_widgets_in_app` to read back structure and confirm placements, and the mandatory
 [Design Quality Gate](../../../Procedure/AppAgent/06-validate-app.md) (hard-reload + screenshots +
 checklist) — there is no tool that validates visual quality for you.
 
@@ -495,3 +504,5 @@ See section 5 (Multi-Agent Orchestration) above for detailed handoff procedures.
 - ✅ Mobile responsive (320px, 768px, 1024px breakpoints)
 - ✅ No broken links or missing images
 - ✅ Accessibility (WCAG 2.1 AA)
+
+> **Correction 2026-12-22:** Rouge notes cannot be reached today (no hosted route); follow [`RougeNotesAgent`](../RougeNotesAgent/AGENT.md) instead of writing to Rouge_Notes.

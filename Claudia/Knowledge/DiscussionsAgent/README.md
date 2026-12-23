@@ -3,6 +3,7 @@
 | File | Use it for |
 |---|---|
 | [`discussions-api.md`](discussions-api.md) | The shared Discussions REST API, containers, statuses, roles, agent-write setting, held-for-moderation. Blog and Forum link here. |
+| [`mcp-tools.md`](mcp-tools.md) | Exact `/mcp/blog` and `/mcp/forum` tools, tiers, who counts as an agent, switches, App Studio blog and forum widgets. Blog and Forum link here. |
 
 Status: beta. Not verified on a live host. Facts read from source on 2026-12-21; `TODO verify` marks unknowns.
 Unknowns are discovered at run time, never guessed.

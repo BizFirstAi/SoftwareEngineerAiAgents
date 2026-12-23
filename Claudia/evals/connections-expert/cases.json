@@ -1,0 +1,13 @@
+[
+  {"utterance": "where do I keep the password our nightly sync uses to reach the supplier's database", "expect": "connections-expert"},
+  {"utterance": "show me what credentials are already saved", "expect": "connections-expert"},
+  {"utterance": "we have a postgres box on a fixed host, record it so our automations can reach it", "expect": "connections-expert"},
+  {"utterance": "hook the stored credential up to our S3 storage server", "expect": "connections-expert"},
+  {"utterance": "deactivate the old SMTP credential, we rotated it at the provider", "expect": "connections-expert"},
+  {"utterance": "which servers have we registered, and which are disabled", "expect": "connections-expert"},
+  {"utterance": "save the sign-in for our CRM so a node can use it, I will type the secret myself", "expect": "connections-expert"},
+  {"utterance": "I need an API key so my script can call the platform", "expect": "tenant-admin-expert"},
+  {"utterance": "build a workflow that copies new orders into the database every night", "expect": "workflow-studio-expert"},
+  {"utterance": "email my subscribers about the new storage server", "expect": "newsletter-expert"},
+  {"utterance": "set up the email server for the tenant", "expect": "tenant-admin-expert"}
+]

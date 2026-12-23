@@ -34,6 +34,15 @@ Consider creating one after the 2nd or 3rd real run, once there's enough to inde
 
 ---
 
+> **Correction 2026-12-21:** all control types this procedure uses (`text`, `textarea`, `number`,
+> `checkbox`, `toggle`, `date`, `datetime`, `select`, `grid`, `button`) still exist. New and useful
+> here: `server-pagination` (Prev/Next pager for a search form that fetches one server page at a
+> time; set `config.resultsControlID` to the results grid) — see the 2026-12-21 note in
+> [`00-overview.md`](../../Knowledge/Form/atlas-forms-rag/v2/00-overview.md). This procedure seeds
+> forms with SQL files; through MCP the same form is one `create_form` call
+> ([`atlas-forms-tools-reference.md`](../../Knowledge/Form/mcp-servers/atlas-forms-tools-reference.md)).
+> The App Studio `form` widget references the form by numeric FormID.
+
 ## How to Use This Agent
 
 Your programmer gives you a table. Everything else is either derived by inspecting the

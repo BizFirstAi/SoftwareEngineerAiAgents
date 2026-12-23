@@ -2,6 +2,8 @@
 
 Blog MCP endpoint: `/mcp/blog`. Trust the live tool list over this file.
 
+Correction 2026-12-22: exact parameters, tiers and switches are in [`../DiscussionsAgent/mcp-tools.md`](../DiscussionsAgent/mcp-tools.md). Claude in Chrome cannot reach `/mcp/blog` today (the page bridge only calls `/mcp`). "Agent" means a platform agent sending `X-Mcp-Agent-Id` and `X-Mcp-Agent-Secret`; a sign-in token or API key caller gets the public tools only, so the agent-read row below needs that agent too.
+
 ## Tools that exist
 
 | Tier | Tools |
@@ -14,7 +16,7 @@ Limits: search text 3 to 100 characters, slug up to 150, default page size 10.
 
 ## What does not exist
 
-No MCP tool creates, edits, schedules, publishes or deletes a post, moderates comments, or changes settings. For these use the admin app in the signed-in browser. A design for admin MCP tools exists but is not built (UNKNOWN whether served). Do not call or invent such a tool; if the tool list shows one, read its description and confirm with the user first.
+No MCP tool creates, edits, schedules, publishes or deletes a post, moderates comments, or changes settings. For these use the admin app in the signed-in browser. A design for admin MCP tools exists but is not built (UNKNOWN whether served). Correction 2026-12-22: no admin blog tool is in the platform tool access catalogue read on this date, so treat them as not served. Do not call or invent such a tool; if the tool list shows one, read its description and confirm with the user first.
 
 ## Agent comments
 

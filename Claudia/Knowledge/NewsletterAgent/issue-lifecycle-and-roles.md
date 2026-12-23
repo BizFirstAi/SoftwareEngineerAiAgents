@@ -29,3 +29,9 @@ An issue needs a person to mark it Approved (review gate), then a person to appr
 ## Idempotency
 
 `newsletters_submit_issue_for_send` derives its idempotency key server side, so a repeated call for the same issue should not create a second send. Still, before submitting, list sends for the issue and do not submit twice. TODO verify on a live host.
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22 (idempotency): from source, a submit is refused while the issue's earlier send is not Cancelled or Failed, and a successful submit moves the issue to Scheduled at once (with or without scheduledOn), so a repeat call is refused because the issue is no longer Approved.
+- Correction 2026-12-22 (roles): the front-end role table matches the rows above: Preview, test send and submit are Editor and Admin; review status is Approver and Admin; delete and publish to archive are Admin only. No publish-to-archive or delete control was found in the Newsletters admin front end (TODO verify).
+- Correction 2026-12-22 (approval setting): the Email Delivery approval rule is "Approver must differ from requester", set by a tenant admin on the Identities page; when on, the person who requested a send cannot approve it.

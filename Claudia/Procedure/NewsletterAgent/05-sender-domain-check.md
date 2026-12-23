@@ -25,3 +25,7 @@ The user has seen the identity status and either has a verified identity or know
 | No identities | email server not set up | tenant-admin-expert |
 | Identity unverified | DNS not published or not yet propagated | tenant admin re-runs the verification test later |
 | Submitted mail bounces | domain not authenticated | stop, re-check here |
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22 (step 1): the page is `/email-delivery/identities` (Verification column, Verified on date, postal address). "Verified" there means a test message sent through the connection was accepted by the mail server; the app says it does not prove SPF, DKIM or DMARC. Report it that way and do not call the domain authenticated.

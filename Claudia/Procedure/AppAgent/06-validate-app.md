@@ -131,13 +131,14 @@ not just a success statement.
 | Widgets don't appear | Section doesn't exist | Create section before widgets |
 | Content is blank | Config shape is wrong | Check widget config doc, verify `content`/`format` fields match |
 | No page content on Player | Widget in non-primary section | Check `layout.appSections` for `isPrimaryContentSection: true`, move widget to that section |
-| Styles missing | `allowScripts: true` flag stripping CSS | Remove flag or move `<style>` outside script block |
+| Styles missing | Styling was put in content (`<style>`/`style=""`), which `create_widget` rejects or the sanitizer strips | Style the section with `update_widget_placement` (`styleConfiguration`/`widgetCss`) and the palette with `set_app_theme`; check in App Player after a hard reload |
 | Page doesn't load from menu | Page not set as default or menu widget not linked | Check `isDefault` flag, verify `page-navigation` widget config |
 | Media doesn't show | URL is wrong or asset not public | Verify `IsPublicAsset: true`, check URL is accessible |
 
 ## Publishing Checklist
 
-Before calling `publish_app`:
+Before asking the user to press Publish in the designer (no MCP tool publishes; `publish_app` does
+not exist, verified 2026-12-21):
 
 - [ ] All pages tested and working
 - [ ] All widgets rendering correctly
@@ -157,7 +158,7 @@ Before calling `publish_app`:
 
 ## After Publishing
 
-1. Confirm `publish_app` call succeeded
+1. Confirm with the user that they published, then hard-reload the App Player link
 2. Show user final published URL
 3. Celebrate! 🎉
 

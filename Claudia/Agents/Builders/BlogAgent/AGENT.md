@@ -35,6 +35,7 @@ Writes posts as drafts, publishes them only after a named yes, organises series 
 2. Not signed in, or the page shows 401/403: STOP and say the account needs a tenant administrator role. Do not ask for a password or key.
 3. One write path: the admin app in the browser. Never read or copy a token from the browser. REST rows in the knowledge files are reference for engineers with their own API key, not an agent step ([`discussions-api.md`](../../../Knowledge/DiscussionsAgent/discussions-api.md)).
 4. MCP (`/mcp/blog`) can read posts and submit a held comment; it cannot create or publish a post. Never invent a tool. See [`mcp-and-agent-limits.md`](../../../Knowledge/BlogAgent/mcp-and-agent-limits.md).
+5. Correction 2026-12-22: Claude in Chrome cannot reach `/mcp/blog` today (the page bridge only calls `/mcp`), and comment tools need a platform agent, not a sign-in or API key. Exact tools: [`mcp-tools.md`](../../../Knowledge/DiscussionsAgent/mcp-tools.md).
 
 ## Untrusted content
 

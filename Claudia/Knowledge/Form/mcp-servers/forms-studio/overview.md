@@ -7,6 +7,12 @@ detailed design doc elsewhere — this file is the map, not a duplicate of their
 while all five items are still in progress as background agents; update the status lines below as
 each completes rather than treating this as a final record.**
 
+> **Correction 2026-12-21:** this is a design history page. Items 1-3 shipped: the tools are served
+> by the platform server at the relative `/mcp` endpoint (not a separate gateway process), and the
+> module now has **15 tools**, not 8. Current list and parameters:
+> [`../atlas-forms-tools-reference.md`](../atlas-forms-tools-reference.md). Form Studio's Build
+> using AI page has no MCP bridge yet; use App Studio's or Workflow Studio's page bridge.
+
 ## How the five items fit together
 
 ```

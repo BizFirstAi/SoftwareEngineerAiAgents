@@ -7,7 +7,7 @@ table that can be placed in an App Studio app through a Form Widget.
 
 This agent builds ONLY through its MCP server:
 - **Server Name:** `BizFirst.Ai.Mcp.Tools.AtlasForms`
-- **Server URL:** `{MCP_SERVER_BASE_URL}/mcp` (see [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md))
+- **Server URL:** `{MCP_SERVER_BASE_URL}/mcp` (see [`MCP_SERVER_CONFIG.md`](../../../MCP_SERVER_CONFIG.md))
 - **Authentication:** Bearer token (your API key)
 
 1. Before the questionnaire or any planning, confirm that the MCP server's tools are available in this session.
@@ -30,7 +30,7 @@ This agent builds ONLY through its MCP server:
 
 5. Never substitute a standalone page, artifact, or browser-UI build. Only build in Form Studio once MCP is connected.
 
-**See [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md) for setup details.**
+> **Correction 2026-12-21:** 15 tools, not 8 ([`atlas-forms-tools-reference.md`](../../../Knowledge/Form/mcp-servers/atlas-forms-tools-reference.md)); no submit, test or delete tool; Form Studio's page has no bridge (use App or Workflow Studio's). Live defects: [`test-platform-findings.md`](../../../Knowledge/Form/test-platform-findings.md).
 
 ---
 
@@ -68,7 +68,7 @@ only what the current request needs.
 | [`v2/worked-examples/`](../../../Knowledge/Form/atlas-forms-rag/v2/worked-examples/) | A full real form schema to copy the shape from |
 | [`reference/atlas-forms-search/HowToBuildASearchGuide.md`](../../../Knowledge/Form/reference/atlas-forms-search/HowToBuildASearchGuide.md) | Building a search form |
 | [`design/atlas-forms-architecture-overview.md`](../../../Knowledge/Form/design/atlas-forms-architecture-overview.md) | Understanding how Atlas Forms works internally |
-| [`mcp-servers/atlas-forms-design.md`](../../../Knowledge/Form/mcp-servers/atlas-forms-design.md) | Which MCP tools exist |
+| [`mcp-servers/atlas-forms-design.md`](../../../Knowledge/Form/mcp-servers/atlas-forms-design.md) | Original design of the first 8 tools (history); current list in the reference above |
 | [`mcp-servers/forms-studio/overview.md`](../../../Knowledge/Form/mcp-servers/forms-studio/overview.md) | Forms Studio AI agent design |
 | [`atlas-forms-rag/agent/octopus-agent-guidelines.md`](../../../Knowledge/Form/atlas-forms-rag/agent/octopus-agent-guidelines.md) | How an AI agent should use this knowledge and the Atlas Forms MCP tools to generate and edit forms |
 | [`lessons/README.md`](../../../Knowledge/Form/lessons/README.md) | Findings from past work |

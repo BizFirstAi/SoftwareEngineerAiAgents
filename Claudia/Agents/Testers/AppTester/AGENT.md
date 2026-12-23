@@ -13,6 +13,11 @@ This file is an index only. It uses the same knowledge as
 [AppAgent](../../Builders/AppAgent/AGENT.md) (renamed from "AppDeveloper" — this link was stale).
 Start with [`Knowledge/AppAgent/00-overview.md`](../../../Knowledge/AppAgent/00-overview.md).
 
+**Main test suite:** the BizFirstAI Test Platform repo (internal)
+holds the maintained App Studio suite (`050-suites/010-products/app-studio/`: about 50 use cases,
+round-2 matrix runs, global review agents). What it found so far, and how to reuse it:
+[`Knowledge/AppAgent/test-platform-findings.md`](../../../Knowledge/AppAgent/test-platform-findings.md).
+
 ## Test material in this folder
 
 | File | What it is |

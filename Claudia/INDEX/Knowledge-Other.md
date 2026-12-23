@@ -6,6 +6,10 @@ Knowledge for API keys, credentials, notes, servers and shared topics. Part of t
 
 | File | Title |
 |---|---|
+| [`Knowledge/General/mcp-servers-catalogue.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/General/mcp-servers-catalogue.md) | MCP servers catalogue (all routes, tools, tiers, switches) |
+| [`Knowledge/Rouge/00-overview.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Rouge/00-overview.md) | Rouge notes: overview and reachability |
+| [`Knowledge/Rouge/mcp-tools.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Rouge/mcp-tools.md) | Rouge MCP tools |
+| [`Knowledge/Connections/README.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Connections/README.md) | Connections knowledge index (credentials and Server Registry) |
 | [`Knowledge/APIKeys/00-overview.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/APIKeys/00-overview.md) | API Keys — Overview |
 | [`Knowledge/APIKeys/01-apikey-types.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/APIKeys/01-apikey-types.md) | API Key Types |
 | [`Knowledge/APIKeys/02-passport-admin-dashboard.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/APIKeys/02-passport-admin-dashboard.md) | Passport Admin Dashboard — API Keys Interface |

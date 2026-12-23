@@ -15,3 +15,7 @@ Tools: `newsletters_list_issues`, `newsletters_read_issue`, `email_delivery_read
 ## Done looks like
 
 The user has the numbers, the send status, and one suggested next step.
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22 (step 2): the report is at `/newsletters-administration/issues/{issueID}/report` (the Report link on a Sent issue in the issues list). `email_delivery_read_send` gives queued, sent, bounced, complained, failed and suppressed counts; it has no opens or clicks.

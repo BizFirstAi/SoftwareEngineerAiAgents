@@ -201,7 +201,8 @@ Never make up field values — ask user for content.
 
 After each page or section is built:
 
-1. Call `publish_app` (as draft, if supported)
+1. Open the app in App Player or the designer in a second tab (no MCP tool publishes or returns a
+   player link; `publish_app` does not exist, verified 2026-12-21)
 2. **Run the Design Quality Gate** ([06-validate-app.md](06-validate-app.md)) — hard reload the real
    App Player, screenshot desktop and mobile, check every item. Do this before showing the user
    anything or calling the result done.
@@ -218,8 +219,10 @@ After each page or section is built:
 2. Ask user to review the complete app
 3. Test all pages, all widgets, all navigation
 4. Check styling/theme on different page widths (responsive test)
-5. When user says yes: **call `publish_app` via MCP with explicit user confirmation, if the tool is
-   available** — it is not guaranteed to be in every deployment's tool list (see
+5. When user says yes: **ask the user to press Publish in the designer.** No MCP tool may publish,
+   make public or map a domain (backend test, verified 2026-12-21), so this is always the user's
+   step; wait for them to confirm, then check the App Player link. (Older note: `publish_app` "is
+   not guaranteed to be in every deployment's tool list (see
    [`platform-requests.md`](../../Knowledge/AppAgent/platform-requests.md) P6); if it's missing, tell
    the user plainly and hand off the manual publish step rather than silently failing or claiming success.
 

@@ -19,6 +19,12 @@ Complete reference for building, testing, and maintaining Flow Studio workflows.
 
 ### I want to...
 
+> **Correction 2026-12-21:** the tool names in these paths are out of date. `create_workflow` →
+> `create_workflow_project`; `configure_node` → `update_node_configuration`. `execute_workflow`,
+> `deploy_workflow` and `validate_workflow` do not exist: running and deploying are the person's
+> steps in the Flow Studio designer. See [06-mcp-server-reference.md](06-mcp-server-reference.md).
+
+
 **Create a new workflow**
 1. Read [00-overview.md](00-overview.md) for lifecycle
 2. Use [06-mcp-server-reference.md](06-mcp-server-reference.md) `create_workflow` tool
@@ -145,6 +151,9 @@ Trigger → AI Analysis → Slack (request decision) → Wait → Process Approv
 ## Troubleshooting
 
 **Workflow won't deploy?**
+
+(Correction 2026-12-21: there is no `validate_workflow` tool; read the workflow with `get_workflow` and check each node's config against `get_node_type_schema`.)
+
 → Use [06-mcp-server-reference.md](06-mcp-server-reference.md) `validate_workflow` to identify errors
 
 **Node not executing?**

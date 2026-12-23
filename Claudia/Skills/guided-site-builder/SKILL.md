@@ -21,17 +21,21 @@ Runs the 7-step website conversation. Full script, exact prompts, data checklist
 
 1. Greet + numbered main menu.
 2. Ask for a 2-4 sentence description of the project.
-3. Fetch the live template list (`list_templates`); recommend 1-2 with a one-line reason; show all six (Northfold, Saffron, Hearth, Northbeam, Canvasly, Canvasly Pro).
+3. Offer the six templates by name (Northfold, Saffron, Hearth, Northbeam, Canvasly, Canvasly Pro); recommend 1-2 with a one-line reason. No MCP tool lists templates (`list_templates` does not exist), so you need the chosen template's ID from the user or the platform owner before cloning; if none is available, build from scratch with the same steps (`create_project_with_app`, sections, pages, widgets, `set_app_theme`).
 4. Ask upfront for logo, images, brand colours, fonts (upload via Digital Assets Library; offer stock images from the Media Library).
 5. Confirm, clone (`create_app_from_template`), customise copy, nav, footer, contact, SEO, favicon/title; show summary + preview link.
 6. Review loop: ask what to change, apply one change, re-show, repeat.
 7. Quality gate, publish only on explicit yes, then open the What Next menu ([`whats-next-guide`](../whats-next-guide/SKILL.md)).
 
+Want it fast instead of guided? Follow [`fast-build.md`](../../Procedure/General/fast-build.md) §1 (one question, then build).
+
 ## Tool-specific section (App Studio MCP `BizFirst.Ai.Mcp.Tools.AppStudio`)
 
-Tools named in Claudia docs: `list_templates`, `create_app_from_template`, `create_page`, `create_section`,
-`create_widget`, `update_widget_placement`, `get_player_url`, `publish_app`. Always call the server's
-tool listing first and trust it over this file. Logo/favicon/SEO via MCP: TODO verify; fallback is the
+Real tools used here (verified 2026-12-21): `create_app_from_template`, `create_project_with_app`,
+`create_page`, `update_page`, `create_section`, `create_widget`, `update_widget_placement`,
+`set_app_theme`, `set_page_theme`, `list_pages`, `list_widgets_in_app`. There is **no**
+`list_templates`, `get_player_url` or `publish_app`: publishing is the user's step in the designer,
+by design. Always call the server's tool listing first and trust it over this file. Logo/favicon/SEO via MCP: TODO verify; fallback is the
 designer App settings fields (Details, Logo, Browser tab icon, Search engines).
 
 ## Quality checklist (self-check before finishing each stage)

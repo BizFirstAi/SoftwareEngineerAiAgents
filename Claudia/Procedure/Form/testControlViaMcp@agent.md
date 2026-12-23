@@ -28,6 +28,22 @@ forms — one screenshot then shows every variant at once.
 
 ## 2. The real MCP call sequence (proven working, use exactly this shape)
 
+> **Correction 2026-12-21:**
+> - Use the relative `/mcp` endpoint of the platform server for your environment; `localhost:5001`
+>   was the pilot's local host. Auth: Bearer JWT, `X-Api-Key`, or `X-Mcp-Agent-Id` +
+>   `X-Mcp-Agent-Secret`. From Chrome, use the `window.bizfirstAgent` bridge on App Studio's or
+>   Workflow Studio's Build using AI page (Form Studio's page has no bridge); see
+>   [`use-page-mcp-bridge.md`](../General/use-page-mcp-bridge.md).
+> - The server now fills omitted *nullable* parameters with `null`, but still send every
+>   `inputSchema` key; non-nullable ones (`page`, `pageSize`, `displayOrder`) must be numbers.
+>   Failures return `{success:false, errors}`.
+> - There are 15 tools now, and **none submits or tests a form**. Check rendering in Form Studio.
+>   Tool list: [`atlas-forms-tools-reference.md`](../../Knowledge/Form/mcp-servers/atlas-forms-tools-reference.md).
+> - Form Studio routes changed: open `/forms/{FormID}/preview` or `/forms/{FormID}/edit` (under the
+>   app base path) instead of searching from `/formstudio/design` (§4 below).
+> - Before testing, read the Test Platform's Form Studio known issues (see the
+>   [FormTester](../../Agents/Testers/FormTester/AGENT.md)).
+
 Raw JSON-RPC 2.0 over HTTP via curl against `http://localhost:5001/mcp` (Streamable HTTP, plain
 HTTP — no TLS complications), header `X-Api-Key: <a real scoped key>`:
 

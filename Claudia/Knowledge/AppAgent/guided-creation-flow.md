@@ -57,7 +57,7 @@ Vague answer ("a website")? Ask a single narrowing question with 4 options (serv
 
 ### Step 3 of 7: Choose a template
 
-1. Fetch live list with `list_templates` (never hard-code IDs; see [`template-catalogue.md`](template-catalogue.md)).
+1. There is no MCP tool that lists templates (`list_templates` does not exist; platform gap P11 in [`platform-requests.md`](platform-requests.md)). Show the six template names from [`template-catalogue.md`](template-catalogue.md); never invent an ID. To clone, you need the chosen template's `templateID` from the user or the platform owner. Without one, build from scratch with the same look (`create_project_with_app`, sections, pages, widgets, `set_app_theme`) and say so.
 2. Recommend 1-2, one line why each, based on description. Then show all templates, one short line each (use the template's own description field; if empty say "no description yet").
 
 ```
@@ -92,7 +92,7 @@ Also welcome: brand colours (e.g. #1A5276) and fonts. Reply with a number, or pa
 2. Call `create_app_from_template` (`templateID`, `name`, `description`) -> `appID`. Never invent IDs.
 3. Draft copy from the description + checklist: business name, tagline, hero, page copy, nav labels, footer, contact info. Apply with the verified tools ([`06-mcp-server-reference.md`](06-mcp-server-reference.md)); media URLs from Step 4.
 4. SEO title/description, logo, browser-tab icon (favicon): the designer **App settings** has Details, Logo ("Logo or icon URL"), Browser tab icon, and Search engines (Site title, Description, Keywords). MCP coverage for these fields: TODO verify; if no tool, give the user these exact fields and values to paste.
-5. Show the summary and the live preview link (`get_player_url`; if unavailable say so, never fake a URL):
+5. Show the summary and a preview (no MCP tool returns a player link; open the designer at `/{appCode}/page/{slug}` in a second tab, or tell the user to use the designer's Preview; never fake a URL):
 
 ```
 Done. Here is what I changed:
@@ -121,7 +121,7 @@ Ready to publish? New apps are private until you say yes.
 1. Publish now  2. Keep private and keep editing  3. Share preview link only
 ```
 
-`publish_app` is not reachable in every deployment; if not, tell the user the exact designer step (Publish in the designer toolbar). After publishing show the link and go to the What Next menu ([`whats-next-menu.md`](whats-next-menu.md)).
+No MCP tool publishes, by design (a backend test forbids publish/public/domain tools). Tell the user the exact designer step (Publish in the designer toolbar; it may be hidden in some deployments), and wait for them to confirm. After publishing show the link and go to the What Next menu ([`whats-next-menu.md`](whats-next-menu.md)).
 
 ## Edge cases
 

@@ -4,6 +4,13 @@
 
 This file is the index. For any specific widget type being configured, load its dedicated doc from the `widgets/` folder.
 
+> **Update 2026-12-21:** the server now has 25+ widget types; always call `list_widget_types`.
+> Added since this list was written, with no `widgets/*.md` doc yet: `blog-post-list`,
+> `blog-featured-post`, `blog-post`, `forum-recent-topics`, `forum-board-list`, `doc-page`, `doc-toc`
+> (2026-12-15), and `newsletter-subscribe`, `newsletter-unsubscribe`. `workflow-template-category` is
+> labelled "Agent gallery" in the designer. The designer's Add panel offers basic/compact/rich
+> templates per type (UI only; not reachable through MCP).
+
 ## All 18 Widget Types
 
 ### Interactive & Form

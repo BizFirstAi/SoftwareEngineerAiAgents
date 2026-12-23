@@ -350,6 +350,14 @@ Decision #2 below). Registered via a new `AddAtlasFormsExtendedApi()`-style exte
 
 ## MCP tool module: `BizFirst.Ai.Mcp.Tools.AtlasForms`
 
+> **Correction 2026-12-21:** the module now has **15 tools**, not 8. Added since this design:
+> `list_form_categories`, `list_form_types`, `list_form_groups`, `list_form_group_memberships`,
+> `create_form_group`, `add_form_to_group`, `remove_form_from_group`. The signatures in the table
+> below are short forms: the real tools also take `expectedLastModifiedOn` (all control edits),
+> `sectionKey` (`add_form_control`, `reorder_form_controls`), and `formCode`/`title`/
+> `formCategoryID`/`formTypeID` (`create_form`). Exact current parameters, scopes and limits:
+> [`atlas-forms-tools-reference.md`](atlas-forms-tools-reference.md).
+
 References `BizFirst.Atlas.Forms.Extended.Services` (new) directly, in-process — **not** the new
 `.Extended.Api.Base` project, and **not** `IFormService`/`Manager.Api.Base` except where a tool
 legitimately needs an unchanged existing read/write (`create_form`, `find_forms`). Curated to 8

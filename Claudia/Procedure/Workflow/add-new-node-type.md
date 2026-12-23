@@ -1,5 +1,14 @@
 # Add a New Node Type to `workflow-nodes-rag`
 
+> **Correction 2026-12-21 (paths).** The folder `workflow-nodes-rag` no longer exists. Read the
+> paths below as: node docs → `Knowledge/WorkflowAgent/nodes/` (folder not created yet)
+> (`{code}.md` or `{code}/00-index.md`); the "Not yet covered" list and node index →
+> [`02-node-types.md`](../../Knowledge/WorkflowAgent/02-node-types.md) ("Not Yet Documented");
+> ingestion → [`workflow-nodes-ingestion.md`](../../Knowledge/WorkflowAgent/workflow-nodes-ingestion.md).
+> This runbook writes documentation only; it does not run nodes. To check a new node live, use
+> [`build-and-verify-workflow-via-mcp.md`](build-and-verify-workflow-via-mcp.md) (the person runs it in the designer).
+
+
 Use this runbook whenever a node type needs a Tier 1 doc — either a new `ExecutionNode` was added to
 the codebase, or one of the 89 node types listed in `..\..\Knowledge\Workflow\workflow-nodes-rag\00-overview.md`'s "Not yet covered" list is
 next up. This file is written to be handed directly to a fresh agent as its task prompt — it assumes

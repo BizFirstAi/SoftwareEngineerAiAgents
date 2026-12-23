@@ -1,5 +1,17 @@
 # Test Workflow
 
+> **Correction 2026-12-21 (checked against the backend source).** The Workflow MCP server has **no**
+> `validate_workflow`, `execute_workflow` or `get_execution_status` tool, so every "run" in this file
+> is the **person's step** in Flow Studio, not an agent call. What the agent can do through MCP:
+> read the build back with `get_workflow(processThreadId)` and fix nodes (`update_node_configuration`,
+> `update_workflow_node`) or edges (`add_connection`). What the person does: open
+> `/designer?workflowId=<processThreadID>`, attach credentials, run one node (node Run) or the whole
+> workflow (**Execute Workflow**), and read results in the execution panel or **Flow Insights**.
+> Use the test plans below as a checklist you give the person, and record their results. Never
+> claim a test passed without their confirmation. Known run defects to expect:
+> [`Agents/Testers/WorkflowTester/AGENT.md`](../../Agents/Testers/WorkflowTester/AGENT.md).
+
+
 ## Pre-Deployment Checklist
 
 - [ ] All nodes configured
@@ -12,6 +24,9 @@
 ## Validation
 
 ### Step 1: Validate Workflow
+
+> **Correction 2026-12-21:** use `get_workflow(processThreadId)` instead; config errors already came back from `update_node_configuration`.
+
 ```
 validate_workflow(
   workflow_id: "wf_abc123"
@@ -33,6 +48,9 @@ If errors found:
 3. Re-validate
 
 ## Unit Testing (Per Node)
+
+> **Correction 2026-12-21:** each `execute_workflow` call below is a run the person starts in the designer (node Run for one node).
+
 
 ### Test HTTP Request Node
 
@@ -216,6 +234,9 @@ Call slow API:
 - Retry logic works
 
 ## Performance Testing
+
+> **Correction 2026-12-21:** no MCP tool can start runs, so load tests are not an agent task. Leave them to the test team.
+
 
 ### Load Testing (10 Concurrent)
 

@@ -36,6 +36,7 @@ Not verified on a live host. Status is `beta`; it becomes `stable` only after th
 
 1. Confirm the host and tenant with the user. The user signs in themselves in the normal way; never ask for or type a password.
 2. The docs write tools over MCP are NOT served yet (only public reads and knowledge reads exist). The one write path is the signed-in browser in the admin app. Do not invent a tool, and do not call REST or read a sign-in token from the browser.
+   Correction 2026-12-22: `/mcp/docs` is not reachable from Claude in Chrome today (bridge calls `/mcp` only). Exact tools and the `doc-page` / `doc-toc` widgets: [`mcp-tools.md`](../../../Knowledge/DocumentationAgent/mcp-tools.md).
 3. If the app shows no access or a sign-in wall, STOP and tell the user which role is missing.
 
 ## Untrusted content

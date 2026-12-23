@@ -1,5 +1,17 @@
 # Retrieve API Key
 
+> **Correction 2026-12-21 (checked against the code).** Where the screen is: Tenant Administration > People and security > API keys.
+> It opens the Passport admin dashboard, **Access > API keys** (path `/passportadmindashboard/api-keys` on the tenant host). Button **+ Generate API Key**;
+> fields Name (required), Scopes (tick boxes), Expires On (optional). The key is shown once. All API key actions need a TenantAdmin (or Admin) sign-in.
+> - Send a key **only** in the `X-Api-Key` header. Any example here that sends it as `Authorization: Bearer` is wrong.
+> - Keys are 32 random bytes in Base64; only a hash is stored; the list shows an 8-character hex prefix. There is no `sk_dev_` / `sk_prod_` format and no environment inside a key. Example values here are placeholders.
+> - Real scopes are listed in [`API_KEY_SCOPES.md`](../../API_KEY_SCOPES.md) (for example `mcp:servers:read`), not `read` / `write` / `admin` / `execute:workflows`.
+> - Real REST base: `api/v1/iam/api-keys` (`POST list`, `generate`, `revoke`, `rotate`, `validate`, `GET scopes`, ...). Paths such as `/api/apikeys` or `/api/v1/auth/validate` do not exist.
+>   `rotate` does not return the new key, so to replace a key: generate a new one, then revoke the old one.
+> - The agent never creates, types, reads back, shows, stores or puts in a URL a key value. The person does every key step on the screen.
+> - MCP auth (API key, JWT, agent ID + secret), human-only tools and the per-tenant switch: [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md).
+> - A key cannot be read again after the one-time dialog: only its hash is stored. The agent never retrieves a key. If lost: generate a new one and revoke the old one.
+
 **Purpose:** Procedure to retrieve stored API keys from system storage or retrieve via API calls.
 
 ---
@@ -50,7 +62,7 @@ public class ApiKeyRecord
 **Decryption:**
 ```csharp
 var decryptedKey = DecryptAES(record.KeyValue, encryptionKey);
-// Result: sk_dev_1a2b3c4d5e6f7g8h9i0j...
+// Result: {YOUR_API_KEY}
 ```
 
 ---
@@ -117,13 +129,13 @@ foreach (var key in keys.Data)
 ### Common locations:
 ```bash
 # .env file (local development)
-API_KEY=sk_dev_1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p
+API_KEY={YOUR_API_KEY}
 
 # Environment variable (Windows)
-$env:API_KEY = "sk_dev_1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p"
+$env:API_KEY = "{YOUR_API_KEY}"
 
 # Environment variable (Linux/Mac)
-export API_KEY="sk_dev_1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p"
+export API_KEY="{YOUR_API_KEY}"
 
 # Azure Key Vault
 az keyvault secret show --name "api-key" --vault-name "MyVault"
@@ -164,7 +176,7 @@ api_key = os.getenv("API_KEY")
 ### Example (1Password CLI):
 ```bash
 op item get "ChatBot-Development-2026-09" --field=token
-# Output: sk_dev_1a2b3c4d5e6f7g8h9i0j...
+# Output: {YOUR_API_KEY}
 ```
 
 ---
@@ -205,7 +217,7 @@ Make test API call:
 public async Task<KeyStatus> CheckKeyStatusAsync(string apiKey)
 {
     var client = new HttpClient();
-    client.DefaultRequestHeaders.Add("Authorization", $"Bearer {apiKey}");
+    client.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
 
     try
     {

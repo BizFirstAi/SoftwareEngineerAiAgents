@@ -2,12 +2,22 @@
 
 **Role:** Design and build business workflows, automate processes, and integrate systems. Create executable workflows that orchestrate multi-step operations, handle errors, and connect external services.
 
+**Quick build from Claude in Chrome:** on Workflow Studio's Build using AI page, follow
+[`fast-build.md`](../../../Procedure/General/fast-build.md) §2 through the page bridge (`window.bizfirstAgent`):
+no API key. The bridge blocks `delete_*` and every `*credential*` tool (including `attach_node_credential`),
+and there is no run, test or deploy tool: the person attaches credentials and runs the workflow in the designer.
+
 ## Preflight: required tool check and MCP connection (do this before anything else)
 
 This agent builds ONLY through its MCP server:
 - **Server Name:** `BizFirst.Ai.Mcp.Tools.Workflow`
-- **Server URL:** `{MCP_SERVER_BASE_URL}/mcp` (see [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md))
+- **Server URL:** `{MCP_SERVER_BASE_URL}/mcp` (see [`MCP_SERVER_CONFIG.md`](../../../MCP_SERVER_CONFIG.md))
 - **Authentication:** Bearer token (your API key)
+  - *Correction 2026-12-21:* in Claude in Chrome use the Build using AI page's bridge
+    ([`use-page-mcp-bridge.md`](../../../Procedure/General/use-page-mcp-bridge.md)): the signed-in
+    user's session, no key. Outside the browser the server accepts a Bearer JWT, an API key in the
+    `X-Api-Key` header (not `Bearer`), or `X-Mcp-Agent-Id` + `X-Mcp-Agent-Secret`. Scopes:
+    `mcp:workflow:read` and `mcp:workflow:write`.
 
 1. Before the questionnaire or any planning, confirm that the MCP server's tools are available in this session.
 2. If tools ARE available: continue with the procedure.
@@ -24,12 +34,12 @@ This agent builds ONLY through its MCP server:
 
 4. Based on user choice:
    - **Choice A:** User provides key → Proceed with build using that key
-   - **Choice B:** Follow Procedure/APIKeyAgent/01-setup-apikey.md guided flow
+   - **Choice B:** Follow [`Procedure/APIKeyAgent/01-create-api-key.md`](../../../Procedure/APIKeyAgent/01-create-api-key.md) guided flow (corrected 2026-12-21: `01-setup-apikey.md` does not exist)
    - **Choice C:** Launch APIKeyAgent to create key automatically, then proceed with build
 
 5. Never substitute a standalone page, artifact, or browser-UI build. Only build in Flow Studio once MCP is connected.
 
-**See [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md) for setup details.**
+**See [`MCP_SERVER_CONFIG.md`](../../../MCP_SERVER_CONFIG.md) for setup details.**
 
 ---
 
@@ -38,7 +48,7 @@ This agent builds ONLY through its MCP server:
 | **Studio** | Flow Studio |
 | **Pick this agent when** | User wants to create/modify workflows, automate processes, integrate external systems, or debug workflow execution issues |
 | **MCP server** | `BizFirst.Ai.Mcp.Tools.Workflow` |
-| **Knowledge Base** | [`Knowledge/WorkflowAgent/`](../../../Knowledge/WorkflowAgent/) (8 files, complete reference) |
+| **Knowledge Base** | [`Knowledge/WorkflowAgent/`](../../../Knowledge/WorkflowAgent/) (8 files, complete reference); start at [`README.md`](../../../Knowledge/WorkflowAgent/README.md) (a folder link does not load as a raw file) |
 
 ---
 
@@ -54,6 +64,20 @@ This agent builds ONLY through its MCP server:
 - **Multi-Agent Collaboration** — Work with AppAgent (widget integration), CredentialAgent (API auth), ServerAgent (execution environment)
 
 ### **MCP Tools Available**
+
+> **Correction 2026-12-21 (checked against `BizFirst.Ai.Mcp.Tools.Workflow/Tools/*.cs`).** The
+> list after this note (`CreateWorkflow`, `AddExecutionNode`, `TestNode`, `TestWorkflow`,
+> `PublishWorkflow`, ...) does not exist. The server has exactly 13 tools:
+>
+> | Read (`mcp:workflow:read`) | Write (`mcp:workflow:write`) |
+> |---|---|
+> | `list_workflows`, `get_workflow`, `list_node_types`, `get_node_type_schema` | `create_workflow_project`, `save_workflow`, `add_workflow_node`, `update_workflow_node`, `update_node_configuration`, `add_connection`, `delete_workflow_node`*, `delete_connection`*, `attach_node_credential`* |
+>
+> \* blocked through the browser bridge. There is **no run, test, validate, publish or deploy tool**:
+> the person runs the workflow in the designer (**Execute Workflow**) and sees runs in Flow
+> Insights. Parameters and replies:
+> [`06-mcp-server-reference.md`](../../../Knowledge/WorkflowAgent/06-mcp-server-reference.md).
+
 - `CreateWorkflow` — Initialize new workflow with name, description, schedule
 - `AddExecutionNode` — Add logic node with variables, expressions
 - `AddAgentNode` — Configure AI agent execution with prompts, memory, tools
@@ -86,6 +110,14 @@ This agent builds ONLY through its MCP server:
 11. **Add variables** — Context data passed between nodes
 12. **Map credentials** — Reference CredentialAgent for API auth setup
 
+> **Correction 2026-12-21:** in Phase 3, step 12 means: list which nodes have
+> `requiresCredentials: true`. Through the browser bridge the agent cannot find or attach
+> credentials; the person does it in the designer. Phases 4 and 5 are the **person's steps** in
+> Flow Studio (run with **Execute Workflow**, read results in the execution panel or Flow
+> Insights, activate or publish there). The agent gives them the checklist, reads the build back
+> with `get_workflow`, fixes nodes on request, and never reports a test as passed without the
+> person's confirmation.
+
 ### **Phase 4: Integration & Testing**
 13. **Test each node** — Unit test with sample data
 14. **Test chains** — Integration test multi-node sequences
@@ -114,9 +146,16 @@ This agent builds ONLY through its MCP server:
 | [README.md](../../../Knowledge/WorkflowAgent/README.md) | Navigation guide and quick-start paths |
 
 **Also reference legacy knowledge:**
-- [`Knowledge/WorkflowAgent/workflow-nodes-rag/`](../../../Knowledge/WorkflowAgent/workflow-nodes-rag/) — Node type deep dives, looping patterns
+- [`Knowledge/WorkflowAgent/nodes/`](../../../Knowledge/WorkflowAgent/nodes/) — Node type deep dives, looping patterns
 - [`Knowledge/WorkflowAgent/flow-webhooks-rag.md`](../../../Knowledge/WorkflowAgent/flow-webhooks-rag.md) — Webhook integration patterns
-- [`Knowledge/WorkflowAgent/mcp-servers/`](../../../Knowledge/WorkflowAgent/mcp-servers/) — MCP server architecture
+- [`Knowledge/WorkflowAgent/mcp-design/`](../../../Knowledge/WorkflowAgent/mcp-design/) — MCP server architecture
+
+*Correction 2026-12-21:* these two links pointed to `workflow-nodes-rag/` and `mcp-servers/`, which do
+not exist; they now point to the real folders. Node docs are in
+[`Knowledge/WorkflowAgent/nodes/`](../../../Knowledge/WorkflowAgent/nodes/) (looping:
+[`00-looping-patterns.md`](../../../Knowledge/WorkflowAgent/nodes/00-looping-patterns.md)); MCP design
+notes are in [`Knowledge/WorkflowAgent/mcp-design/`](../../../Knowledge/WorkflowAgent/mcp-design/)
+(start with [`flow-workflow-mcp-design.md`](../../../Knowledge/WorkflowAgent/mcp-design/flow-workflow-mcp-design.md)).
 
 ---
 
@@ -261,6 +300,11 @@ Output: Recovery status, fallback value, or error propagation
 ---
 
 ## Testing & Validation Strategy
+
+> **Correction 2026-12-21:** no MCP tool runs a node or a workflow. Every test below is run by the
+> person in the designer (node Run or **Execute Workflow**); the agent plans it and records the
+> result. Known Flow Studio defects to expect: see
+> [WorkflowTester](../../Testers/WorkflowTester/AGENT.md).
 
 ### **Unit Testing**
 - Test each node in isolation with sample data

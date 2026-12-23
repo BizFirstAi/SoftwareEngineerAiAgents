@@ -30,3 +30,13 @@ A send in PendingApproval for the right issue, count shown and confirmed, test m
 | Submit says no subscriber list or sender identity | publication audience or sender not set | tenant admin sets it in Publication edit; stop |
 | Send stays PendingApproval | nobody approved | tell the user who can; do not nudge by approving |
 | Edited after Approved | content change reset to Draft | repeat steps 3 to 4 |
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22 (step 2): the button is "Send test to me" in the "Save and test" card of the issue editor (`/newsletters-administration/issues/{issueID}`), Editor or Admin only.
+- Correction 2026-12-22 (step 4): the person uses "Send for review", then "Approve issue", in the "Review and approval" card of the same page (Approver or Admin).
+- Correction 2026-12-22 (step 5): `newsletters_list_publications` never shows the subscriber list; read it in Publication edit. `newsletters_submit_issue_for_send` mails the publication's list only (Marketing, no extra sources), even if a person ticked more sources on Choose audience; compare the "at least N" count with that list alone. Extra sources apply only to the browser submit.
+- Correction 2026-12-22 (step 6): a second submit is refused while the issue's earlier send is not Cancelled or Failed, and after submit the issue shows Scheduled (not Approved), so the tool refuses it anyway. Still check first.
+- Correction 2026-12-22 (step 7): the plain-text read-back drops attributes, so a token only inside `href` will not show; see procedure 03 corrections.
+- Correction 2026-12-22 (step 9): a person approves or rejects at `/email-delivery/approvals` or on `/email-delivery/sends/{sendID}`. If "Approver must differ from requester" is on, the requester cannot approve their own send.
+- Correction 2026-12-22 (step 8): from Claude in Chrome the MCP tools are not reachable today, so the browser path (Choose audience at `/newsletters-administration/issues/{issueID}/audience`) is the one used there. Exact tools: [`mcp-tools.md`](../../Knowledge/NewsletterAgent/mcp-tools.md).

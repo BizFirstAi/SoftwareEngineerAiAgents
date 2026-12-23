@@ -30,7 +30,14 @@ in these docs (see §1).
   error" with no field-level hint. **Verified** 2026-10-xx, AppID 1122. Not confirmed one way or the
   other on the AppID 1121 build; check your own tool's error behavior if `create_widget` fails
   immediately with no useful message.
-- **Update 2026-11-12: `delete_widget` and `delete_section` are now real tools, including through the
+- **Correction 2026-12-21 (supersedes the 2026-11-12 note below):** the current MCP tool is
+  `delete_widget_placement(appID, widgetPlacementID)`, a soft delete of the placement only. There is
+  no `delete_section` MCP tool; section delete is a REST endpoint only. The rewritten Build-with-AI
+  bridge (`agentMcpBridge.ts`, Dec 2026) blocks **every** `delete_*`/`destroy_*`/`purge_*` tool with
+  no carve-out, so **through the bridge, hide with `display:none`** (`update_widget_placement`) and
+  build the replacement. `delete_app` is an ordinary write tool in `pre-main` (see the correction
+  below); never call it without the person's explicit yes.
+- **Update 2026-11-12 (outdated, see correction above): `delete_widget` and `delete_section` are now real tools, including through the
   Build-with-AI bridge** (both soft-delete; `delete_section` cascades to every widget in the section).
   The browser bridge's own blocklist used to match `delete_widget`/`delete_section` by the same
   `^delete_` regex that blocks `delete_app`/`delete_page`/`delete_server` — that was a bug (the
@@ -45,7 +52,11 @@ in these docs (see §1).
   hide-workaround is still the right move for a content EDIT, just not for a delete anymore. Plan
   content before creating widgets. (A separate, earlier `tools/list` check, 2026-09-18, also found no
   `update_widget_definition` and no `theme` param on `update_app` — consistent with the above.)
-- **`delete_app` and `delete_server` are now HumanOnly (2026-11-12)** — reclassified from the ordinary
+  **2026-12-21 check of the backend source:** still no `publish_app` (no MCP tool may publish, by
+  design), `update_section_style` or `update_widget_definition`; the app theme now exists as the
+  separate tools `set_app_theme` / `set_page_theme`.
+- **Correction 2026-12-21:** the HumanOnly change for `delete_app`/`delete_server` (commit `0173333e8`, 2026-11-13) is only on branch `mcpbridge1211` and is **not in `pre-main`**. In `pre-main`, `delete_app`, `delete_server` and `delete_credential` are ordinary write-tier tools; only `create_credential` is HumanOnly. Agents must still never delete: the browser bridge refuses every `delete_*` tool, and outside the browser deleting an app needs the person's explicit yes.
+- **(Outdated, see correction above) `delete_app` and `delete_server` are now HumanOnly (2026-11-12)** — reclassified from the ordinary
   Write tier to a tier that is structurally unreachable from an agent or API key, same tier
   `create_credential` already used. Calling either from an agent will be denied; this is intentional,
   not a bug to work around.

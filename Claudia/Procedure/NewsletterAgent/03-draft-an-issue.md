@@ -24,3 +24,10 @@ Tools: `newsletters_list_publications`, `newsletters_manage_publication` (name, 
 ## Done looks like
 
 Issue exists with status Draft, subject, preheader and body as the user approved, footer elements present.
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22 (step 5): `newsletters_read_issue` returns the body as plain text with tags and attributes removed, so a `{{UnsubscribeUrl}}` placed only inside `href` does not show in the read-back. Put the token in visible text too (for example "Unsubscribe: {{UnsubscribeUrl}}"), or check it in the issue editor. The issue renderer also adds an unsubscribe link when the body has none.
+- Correction 2026-12-22 (step 5): on the newsletter send path the postal address handed to Email Delivery is the publication's Footer text; a Marketing send with an empty one is refused. The Publication edit page says the postal address comes from the sender identity (TODO verify which one the send uses). Ask the tenant admin to fill both.
+- Correction 2026-12-22 (step 1): `newsletters_manage_publication` also lists `archiveIsPublic`, `ragIndexingEnabled` and `ragCollectionID`; an agent cannot change them, leave them out. `slug` is for a new publication only. Exact parameters: [`mcp-tools.md`](../../Knowledge/NewsletterAgent/mcp-tools.md).
+- Correction 2026-12-22 (step 8): Preview is the "Preview" card at `/newsletters-administration/issues/{issueID}`. From Claude in Chrome the MCP tools are not reachable; draft in the same editor with the user watching ("Save draft").

@@ -1,5 +1,7 @@
 # App Studio RAG — Development History Log
 
+**Correction 2026-12-21:** the HumanOnly change for `delete_app`/`delete_server` (commit `0173333e8`, 2026-11-13) is only on branch `mcpbridge1211` and is **not in `pre-main`**. In `pre-main`, `delete_app`, `delete_server` and `delete_credential` are ordinary write-tier tools; only `create_credential` is HumanOnly. Agents must still never delete: the browser bridge refuses every `delete_*` tool, and outside the browser deleting an app needs the person's explicit yes.
+
 ## 2026-11-13 — `delete_widget`/`delete_section` shipped; `delete_app`/`delete_server` now HumanOnly; per-agent scope check added
 
 Backend sync (`BizFirstPayrollV3`, MCP authorization hardening, 2026-11-12): `delete_widget` and

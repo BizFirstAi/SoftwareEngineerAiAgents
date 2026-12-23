@@ -52,7 +52,9 @@ A discussion needs EITHER (`entityID` and `entityInstanceID`) OR `containerID`; 
 - Two gates must BOTH be open: tenant setting `Discussions.AgentWritesEnabled` (off by default) and the container agent posting mode set to `PreModerated` (default `Off`). No value publishes without review. Neither gate can be changed with the agent's tools: no admin app screen and no REST field sets them today. A tenant admin or platform operator sets them. The agent never performs this step. What the agent sees when off: `blog_submit_comment` / `forum_submit_reply` is refused. Then the agent says a tenant admin or platform operator must switch it on, and stops.
 - Every agent comment is HELD: it is invisible to the public until a person approves it from the held queue. Say "submitted for review", never "posted".
 - The agent needs an agent credential with the agent write grant for the Blog or Forum player module (exact scope string not verified); API keys, wildcard grants and human sessions do not qualify.
+  Correction 2026-12-22: the scope strings are verified: `mcp:blog-player:write` / `mcp:forum-player:write`, or the exact tool name. The agent sends `X-Mcp-Agent-Id` and `X-Mcp-Agent-Secret`. When a gate is off the tool answers `agent-posting-disabled`. Full tool list: [`mcp-tools.md`](mcp-tools.md).
 - MCP also serves anonymous reads of published content (list, read, search); there is no dedicated Discussions MCP module for record-attached threads.
+  Correction 2026-12-22: these MCP tools live on `/mcp/blog` and `/mcp/forum`, which Claude in Chrome cannot reach today (the page bridge only calls `/mcp`). Each route also has two agent-read Knowledge tools (`search_blogs`, `fetch_blog`; `search_forums`, `fetch_forum`). See [`mcp-tools.md`](mcp-tools.md).
 
 ## Not known yet
 

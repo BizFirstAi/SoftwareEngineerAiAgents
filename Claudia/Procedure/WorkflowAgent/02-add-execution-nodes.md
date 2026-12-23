@@ -1,5 +1,18 @@
 # Add and Configure Execution Nodes
 
+> **Correction 2026-12-21 (checked against the backend source).** The calls in this file use tool
+> names that do not exist. Use: `add_node` → `add_workflow_node(processThreadVersionId,
+> processElementTypeId, processElementKey, displayName, positionX, positionY, configuration,
+> isTrigger)`; `configure_node` → `update_node_configuration(processElementId, configurationJson)`
+> (whole config as a JSON string, checked against the node type's schema). Look up the type first
+> with `list_node_types` and `get_node_type_schema(nodeTypeCode)`. The config keys shown below are
+> examples only; the real keys are in `configurationSchema` and in
+> `Knowledge/WorkflowAgent/nodes/` (folder not created yet). A credential is not a
+> config field: `attach_node_credential` (blocked through the browser bridge, so the person attaches
+> it in the designer). There is no `validate_workflow`, `execute_workflow` or
+> `get_execution_status` tool: running a node or a workflow is the person's step in the designer.
+> Reference: [`06-mcp-server-reference.md`](../../Knowledge/WorkflowAgent/06-mcp-server-reference.md).
+
 ## Overview
 
 Guide for adding and configuring different node types to workflows.
@@ -184,6 +197,9 @@ After configuring a node, reference its output:
 
 ## Validation
 
+> **Correction 2026-12-21:** no `validate_workflow` tool exists. `update_node_configuration` validates each config when you write it (it fails with `errors` and writes nothing). Then read back with `get_workflow(processThreadId)`.
+
+
 After configuring each node:
 
 ```
@@ -198,6 +214,9 @@ validate_workflow(
 - Type mismatches
 
 ## Testing Single Node
+
+> **Correction 2026-12-21:** no MCP tool runs a node or a workflow. Ask the person to open the workflow in Flow Studio and run the selected node (node Run) or press **Execute Workflow**, then tell you the result. Never report a node as tested without that.
+
 
 Test a node in isolation:
 
@@ -216,6 +235,9 @@ Inspect node output in execution logs.
 ## Common Mistakes
 
 ### Missing Credentials ID
+
+> **Correction 2026-12-21:** there is no `credentials_id` config field. Check `requiresCredentials` from `get_node_type_schema`; the credential is attached with `attach_node_credential` (outside the browser) or by the person in the designer.
+
 **Error:** "Credential not found"
 **Fix:** Ensure credentials exist and `credentials_id` is correct
 

@@ -8,6 +8,7 @@ Status: beta. Not verified on a live host. Facts come from reading source on 202
 | [`post-lifecycle.md`](post-lifecycle.md) | you save, edit, schedule, publish or unpublish a post |
 | [`roles-and-safeguards.md`](roles-and-safeguards.md) | someone cannot publish, or you must explain who may do what |
 | [`mcp-and-agent-limits.md`](mcp-and-agent-limits.md) | you consider an MCP tool or an agent-written comment |
+| [`../DiscussionsAgent/mcp-tools.md`](../DiscussionsAgent/mcp-tools.md) | exact `/mcp/blog` tool names, parameters, tiers, switches and the App Studio blog widgets; owned by DiscussionsAgent |
 | [`unknowns.md`](unknowns.md) | a step says UNKNOWN or TODO verify |
 | [`../DiscussionsAgent/discussions-api.md`](../DiscussionsAgent/discussions-api.md) | you need the shared REST contract (headers, paging, errors); owned by DiscussionsAgent, not copied here |
 

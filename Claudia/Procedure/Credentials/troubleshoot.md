@@ -1,5 +1,17 @@
 # Procedure: Troubleshoot Credentials
 
+> **Correction 2026-12-21 (checked against the code).** Credentials MCP tools (server key `credentials`):
+> read: `find_credentials`, `get_credential`, `credential_name_exists`; write: `activate_credential`, `deactivate_credential`,
+> `test_credential` (today it only checks the credential exists), `delete_credential` (soft delete); **human only**: `create_credential`
+> (TenantAdmin or Admin sign-in; no API key scope or agent grant can call it). No tool returns a secret value. There is no MCP tool to
+> update, rotate or read access logs of a credential.
+> - Real REST base: `api/v1/ai-extension/credentials` (`POST list`, `get-by-id`, `by-type`, `by-type-code`, `active`, `activate`, `deactivate`, `test`, `name-exists`, ...; `POST` create, `PUT {id}`, `DELETE {id}`), not `/api/credentials`.
+>   Key rotation and access logs: `api/v1/credentials/key-rotations`, `api/v1/credentials/access-logs`. Most writes need TenantAdmin.
+> - The browser bridge (`window.bizfirstAgent`) blocks every tool whose name contains `credential`.
+> - The agent never asks for, types, shows, stores or puts in a URL a password, key, token or secret. The person creates the credential in
+>   **Agent Studio > Security > Credentials** and gives the agent only the CredentialID number. Example secrets here are placeholders.
+> - Full tool list and parameters: [CredentialAgent README](../../Agents/Builders/CredentialAgent/README.md). Auth: [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md).
+
 Common credential issues and solutions.
 
 ## Quick Diagnosis

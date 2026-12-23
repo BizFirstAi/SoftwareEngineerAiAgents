@@ -40,6 +40,7 @@ Use: start a forum, add boards, seed a topic, set moderation rules, publish. Not
 1. Confirm host and tenant. The user signs in themselves; you act in their signed-in browser. Write paths: the admin app, and the Forum Player for topics.
 2. The user needs a tenant admin role. On 401/403 STOP and say so.
 3. List the MCP tools you have. REST is reference for engineers with their own key; never lift a token from the browser. The forum MCP tools cannot create topics, moderate or ban; never claim they can.
+   Correction 2026-12-22: Claude in Chrome cannot reach `/mcp/forum` today (bridge calls `/mcp` only); reply tools need a platform agent. Exact tools: [`mcp-tools.md`](../../../Knowledge/DiscussionsAgent/mcp-tools.md).
 4. Never ask for, print or store a password, token or key. If the user pastes one, do not repeat it; tell them to rotate it.
 
 ## Untrusted content
