@@ -157,6 +157,8 @@ Widgets in a section stack vertically and there is no grid or wrapper widget. Fa
 `--color-bg-secondary`, `--color-text-secondary`, `--color-bg-tertiary`, `--color-text-primary`,
 `--color-border`. Set them through `widgetContainer.css`.
 
+**Link text colour (checked 2026-12-23 against `ThemeDerivation.cs` / `AppThemeTokenCatalog.cs` and a real build, AppID 1528):** the menu's link text also follows the app theme's `text-muted` token. `set_app_theme` never derives or contrast-corrects `text-muted` (only `text`/`bg`, `text`/`bg-panel`, `button-text`/`button-bg` and `text-inverse`/`color-primary` are checked), so it stays at the dark-theme default `#9a9ab0`. On a light page that is 2.5:1 and the nav is hard to read. Always pass `text-muted` in `set_app_theme` when the background is light.
+
 **CORRECTED and FULLY LIVE-VERIFIED 2026-11-26: `create_page` has NO `showInMenu` parameter at all —
 confirmed both in source (`CreatePageTool.cs`) and by a live `listTools()` call** (its real schema has
 exactly `appID`/`name`/`title`/`slug`/`parentPageID`, no menu field). **Confirmed by an actual live
@@ -253,8 +255,7 @@ ends up with two menus).
 
 ## 8. Palette library (per industry)
 
-No MCP tool lets AppAgent set an app-level theme (§1), so these are hand-applied per widget placement
-via the `style` keys in §2 — not a shortcut around that limit, just a starting point so the agent
+Use these as the colours you pass to `set_app_theme` (§1; send `color-primary`, `bg`, `text` and `text-muted`), and where a placement needs its own colour, apply them through the `style` keys in §2. They are a starting point so the agent
 isn't guessing colors from scratch. Pick one by default based on the user's stated industry/audience;
 use the user's own colors instead if they volunteer them (don't override a stated preference).
 

@@ -31,7 +31,7 @@ Apply styling, colors, responsive design, and theming to an app.
    `BizFirst.Ai.Mcp.Tools.AppStudio` source 2026-12-21).** Pass `theme` as a JSON object of the
    short token keys (e.g. `{"color-primary":"#006994","bg":"#f7faf8","text":"#15261d"}`, never the
    `--app-var-` form), only the colours the user chose. With `strict` null/false the tool derives
-   the other tokens and corrects every text/background pair to WCAG AA contrast; **tell the user
+   the other tokens and corrects the text/bg, text/bg-panel, button and primary-foreground pairs to WCAG AA contrast (it does **not** derive or correct `text-muted`, which stays `#9a9ab0`, 2.5:1 on a light background, so always include `text-muted` in `theme` when the background is light; nav link text uses it); **tell the user
    about each adjustment it reports**. `set_page_theme` does the same for one page. Every widget
    that uses `--app-var-*` re-themes automatically. Known gap: the `page-navigation` widget has its
    own colour variables and is not re-themed (style it through its placement, see the known issues

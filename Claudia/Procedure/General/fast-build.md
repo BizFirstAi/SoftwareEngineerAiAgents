@@ -29,18 +29,31 @@ contact?" Use only facts the person gives; never invent testimonials, prices or 
 |---|---|---|
 | 1 | `create_project_with_app(name, description, projectTypeID: null)` | → `appID` |
 | 2 | `update_app(appID, name: null, description: null, appCode: "<short-slug>")` | slug used in the Player URL |
-| 3 | `set_app_theme(appID, theme: "{\"color-primary\":\"#..\",\"bg\":\"#..\",\"text\":\"#..\"}", strict: null)` | short keys only; tell the person each item in `adjustments` |
+| 3 | `set_app_theme(appID, theme: "{\"color-primary\":\"#..\",\"bg\":\"#..\",\"text\":\"#..\",\"text-muted\":\"#..\"}", strict: null)` | short keys only; tell the person each item in `adjustments`. **Always send `text-muted`.** The server never derives or contrast-checks it: it stays at the dark-theme default `#9a9ab0`, which is only 2.5:1 on a light background (AA needs 4.5:1). Pick one that is at least 4.5:1 on both `bg` and the derived `bg-panel` (for example `#6b5444` on cream `#fbf5ec`: 6.5:1) |
 | 4 | `create_section(appID, "header", "header", false)`, `create_section(appID, "main", "main", true)`, `create_section(appID, "footer", "footer", false)` | sections must exist before widgets |
 | 5 | `create_page(appID, name, title, slug, parentPageID: null, …)` per page | → `pageID`; first page = Home |
 | 6 | `update_page(appID, pageID, null, null, null, showInMenu: true, menuLabel, displayOrder: n, isDefault: <Home?>)` per page | `create_page` leaves pages out of the menu |
-| 7 | `create_widget(appID, "page-navigation", "Menu", "{\"orientation\":\"horizontal\"}", "header", appPageID: null)` | site-wide (`null` page); replaces the fixed menu bars; theme it via its placement (it ignores `set_app_theme`) |
+| 7 | `create_widget(appID, "page-navigation", "Menu", "{\"orientation\":\"horizontal\"}", "header", appPageID: null)` | site-wide (`null` page); replaces the fixed menu bars; its own five `--color-*` variables are **not** set by `set_app_theme` (the tool says so), but its link text **does** follow the theme's `text-muted`; so seed `text-muted` in step 3, then check the link colour in the Player (see "Check before you report") |
 | 8 | `create_widget(appID, "content", "<Page> hero", "{\"content\":\"<html>\",\"format\":\"html\"}", "main", appPageID: <pageID>)` per page section | plain HTML only: **no `<style>`, no `allowScripts`** (rejected) |
 | 9 | `update_widget_placement(appID, widgetPlacementID: <appWidgetID>, styleConfiguration: "{…camelCase…}", widgetStyle: null, widgetCss: null, displayOrder: n, showInNav: null, navPosition: null)` | padding/background per section; values may not contain `{ } @` |
 | 10 | Footer: one `content` widget in `"footer"`, `appPageID: null` | contact deep links `tel:` / `mailto:` |
 | 11 | `list_pages(appID)`, `list_widgets_in_app(appID)` | read back; fix anything missing |
 
 Then open `/{appCode}/page/{slug}?tenantID=<tenant>` in the second tab with a hard reload and check
-each page. Images: the person copies a Public asset URL from the Digital Assets Library
+each page.
+
+**Check before you report (a professional, responsive result):**
+
+- Every page at desktop width **and** at about 390 px. Chrome will not narrow a window much below
+  1500 px, so view the Player URL inside a 390 px-wide iframe from a blank tab. At 390 px the header
+  should stack, the menu should collapse to a hamburger, and nothing should scroll sideways.
+- Text contrast on every background: read the computed colour of the nav links, a body paragraph and a
+  caption on each page, and compare with the background (4.5:1 for normal text). Do not judge by eye.
+- A hero on every page, sections that alternate `bg` and `bg-panel`, and every `displayOrder` set.
+- Any fact the person did not give (address, phone, email, hours, prices) is shown as a visible
+  placeholder such as "[add phone]", and you list those placeholders in your report.
+
+Images: the person copies a Public asset URL from the Digital Assets Library
 ([`digital-assets-media-expert`](../../Skills/digital-assets-media-expert/SKILL.md)); no MCP tool uploads.
 Publishing is the person's step (designer Publish); no MCP tool publishes. Deeper styling rules:
 [`05-style-and-theme.md`](../AppAgent/05-style-and-theme.md).
