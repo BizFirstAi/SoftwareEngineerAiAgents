@@ -1,5 +1,17 @@
 # Integrate External Systems
 
+> **Correction 2026-12-21 (checked against the backend source).** Map the calls in this file to
+> the real tools: `add_node` → `add_workflow_node`, `configure_node` → `update_node_configuration`
+> (config keys from `get_node_type_schema` and [`Knowledge/WorkflowAgent/nodes/`](../../Knowledge/WorkflowAgent/nodes/),
+> not from these examples), `add_transition` → `add_connection`. **Credentials:** the agent never
+> creates one. `create_credential` is a human-only tool; `find_credentials` lists existing ones;
+> `attach_node_credential` links one to a node, but the browser bridge blocks every tool with
+> `credential` in its name, so from the browser the person creates and attaches credentials in the
+> designer. There is no `execute_workflow` / `get_execution_status`: the person runs the workflow
+> in the designer and reads results there or in Flow Insights. Reference:
+> [`06-mcp-server-reference.md`](../../Knowledge/WorkflowAgent/06-mcp-server-reference.md).
+
+
 ## Overview
 
 Connect workflows to external APIs, services, and databases.
@@ -268,6 +280,9 @@ If status = active?
 4. Test error scenarios
 
 ### Execution Test
+
+> **Correction 2026-12-21:** person's step. Ask them to press **Execute Workflow** in the designer (use a test record, not live data) and report the result; you then compare it with the checks below.
+
 ```
 execute_workflow(
   workflow_id: "wf_abc123",
@@ -285,5 +300,5 @@ Verify:
 ## See Also
 
 - [04-integration-patterns.md](../../Knowledge/WorkflowAgent/04-integration-patterns.md) — Real-world patterns
-- [Knowledge/Credentials](../../Knowledge/Credentials/) — Credential management
+- [Knowledge/Credentials](../../Knowledge/Credentials/README.md) — Credential management
 - [02-add-execution-nodes.md](02-add-execution-nodes.md) — Node configuration

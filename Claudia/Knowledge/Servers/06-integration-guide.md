@@ -1,5 +1,15 @@
 # Integration Guide
 
+> **Correction 2026-12-21 (checked against the code).** In BizFirst the Server Registry stores named connection targets (SQL Server,
+> Postgres, S3-compatible storage, email and so on): name, type, host, port, region, settings JSON and a `CredentialID` reference.
+> The platform does **not** provision machines, install software, deploy apps or monitor hosts through these tools. Provisioning,
+> SSH, deployment and monitoring content in this file is general background, not a BizFirst API.
+> - MCP tools (server key `servers`): read `find_servers`, `get_server`; write `create_server`, `update_server`, `bind_server_credential`,
+>   `set_server_enabled`, `delete_server`. None is human-only. The browser bridge blocks `delete_server` and `bind_server_credential`.
+> - Real REST base: `api/v1/platform/servers` (also `server-categories`, `server-types`, `server-providers`), not `https://api.bizfirst.com/servers/v1`.
+> - Never ask for or type a password or key: a server takes only a `CredentialID` (the person creates the credential in the UI).
+> - Parameters and rules: [ServerAgent README](../../Agents/Builders/ServerAgent/README.md). Auth: [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md).
+
 How agents provision and manage servers within BizFirst workflows.
 
 ## Agent Roles & Responsibilities

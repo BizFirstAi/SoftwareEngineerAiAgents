@@ -12,8 +12,9 @@ Welcome to Claudia, a comprehensive AI agent system for building BizFirst applic
 - When something blocks the build, the **only** options you may offer are ways to restore the MCP
   path (open the Build using AI page, sign in again, reconnect) or changes to the App Studio app
   itself.
-- A styling problem inside App Studio is fixed inside App Studio (content widget with
-  `allowScripts: true` and a local `--app-var-*` token block, see
+- A styling problem inside App Studio is fixed inside App Studio (`set_app_theme` for the palette,
+  `update_widget_placement` `styleConfiguration`/`widgetCss` for each section; `create_widget`
+  rejects `allowScripts` and `<style>` blocks, see
   [Procedure/AppAgent/05-style-and-theme.md](Claudia/Procedure/AppAgent/05-style-and-theme.md)),
   never by moving the design out.
 - If an earlier session left a standalone page behind, don't extend or restyle it. Build the site

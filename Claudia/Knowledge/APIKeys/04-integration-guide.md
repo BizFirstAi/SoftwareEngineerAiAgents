@@ -1,5 +1,17 @@
 # Integration Guide — Using API Keys in Sessions
 
+> **Correction 2026-12-21 (checked against the code).** Where the screen is: Tenant Administration > People and security > API keys.
+> It opens the Passport admin dashboard, **Access > API keys** (path `/passportadmindashboard/api-keys` on the tenant host). Button **+ Generate API Key**;
+> fields Name (required), Scopes (tick boxes), Expires On (optional). The key is shown once. All API key actions need a TenantAdmin (or Admin) sign-in.
+> - Send a key **only** in the `X-Api-Key` header. Any example here that sends it as `Authorization: Bearer` is wrong.
+> - Keys are 32 random bytes in Base64; only a hash is stored; the list shows an 8-character hex prefix. There is no `sk_dev_` / `sk_prod_` format and no environment inside a key. Example values here are placeholders.
+> - Real scopes are listed in [`API_KEY_SCOPES.md`](../../API_KEY_SCOPES.md) (for example `mcp:servers:read`), not `read` / `write` / `admin` / `execute:workflows`.
+> - Real REST base: `api/v1/iam/api-keys` (`POST list`, `generate`, `revoke`, `rotate`, `validate`, `GET scopes`, ...). Paths such as `/api/apikeys` or `/api/v1/auth/validate` do not exist.
+>   `rotate` does not return the new key, so to replace a key: generate a new one, then revoke the old one.
+> - The agent never creates, types, reads back, shows, stores or puts in a URL a key value. The person does every key step on the screen.
+> - MCP auth (API key, JWT, agent ID + secret), human-only tools and the per-tenant switch: [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md).
+> - For MCP, the person puts the key in their client as the `X-Api-Key` header for `{MCP_SERVER_BASE_URL}/mcp`. The agent does not receive the key.
+
 ## How APIKeyAgent Uses API Keys
 
 The **APIKeyAgent** manages API key generation and usage within a user session. Here's how:
@@ -139,7 +151,7 @@ If you're building a persistent integration:
 Every API request needs the key in the Authorization header:
 
 ```
-Authorization: Bearer 
+X-Api-Key: {YOUR_API_KEY}
 ```
 
 ### Example Requests
@@ -147,7 +159,7 @@ Authorization: Bearer
 **Execute a Workflow:**
 ```bash
 curl -X POST https://api.bizfirst.com/v1/workflows/execute \
-  -H "Authorization: Bearer " \
+  -H "X-Api-Key: {YOUR_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "workflowId": "workflow_123",
@@ -161,13 +173,13 @@ curl -X POST https://api.bizfirst.com/v1/workflows/execute \
 **Read an App:**
 ```bash
 curl https://api.bizfirst.com/v1/apps/app_456 \
-  -H "Authorization: Bearer "
+  -H "X-Api-Key: {YOUR_API_KEY}"
 ```
 
 **Create Form Data:**
 ```bash
 curl -X POST https://api.bizfirst.com/v1/forms/form_789/data \
-  -H "Authorization: Bearer " \
+  -H "X-Api-Key: {YOUR_API_KEY}" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Jane",
@@ -189,7 +201,7 @@ if not api_key:
 
 # Set headers
 headers = {
-    "Authorization": f"Bearer {api_key}",
+    "X-Api-Key": api_key,
     "Content-Type": "application/json"
 }
 
@@ -223,7 +235,7 @@ const executeWorkflow = async (workflowId, inputs) => {
             {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${apiKey}`,
+                    'X-Api-Key': apiKey,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({

@@ -13,6 +13,14 @@ by a separate pass. This document is authoritative against that *intended* struc
 landing order; file-naming references below should be treated as the target layout, not a confirmed
 listing.
 
+> **Correction 2026-12-21:** there are now **15** Atlas Forms MCP tools (form groups, categories
+> and types were added), and the sibling `v2/` files have landed. Every control edit needs
+> `expectedLastModifiedOn` from the latest `get_form_schema`. No tool submits, tests or deletes a
+> form. Current list: [`atlas-forms-tools-reference.md`](../../mcp-servers/atlas-forms-tools-reference.md).
+> Form Studio's routes are now `/forms/{FormID}/edit` (designer) and `/forms/{FormID}/preview`
+> (under the app's base path, e.g. `/formstudio`), not `/design/{FormID}`. Give the user the
+> FormID and the preview link.
+
 ## 1. Retrieval tiers — when to pull what
 
 | Tier | Files | When loaded | Purpose |

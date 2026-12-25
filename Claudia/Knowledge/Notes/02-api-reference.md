@@ -1,5 +1,7 @@
 # Rouge API Reference
 
+> **Correction 2026-12-22:** the real routes are POST/PUT/PATCH/DELETE under `api/v1/ai/rouge-notes`, served only by the standalone Rouge API host; the GET examples below are not verified. See [`Knowledge/Rouge/00-overview.md`](../Rouge/00-overview.md).
+
 REST endpoints for storing and retrieving RougeNotes. All endpoints require JWT bearer token with TenantID claim.
 
 ## Base URL

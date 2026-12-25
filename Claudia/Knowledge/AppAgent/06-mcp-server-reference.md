@@ -105,7 +105,7 @@ Request:
 ```
 
 #### `DELETE /apps/{id}`
-**Delete app** (soft delete). **HumanOnly as of 2026-11-12** — `delete_app` can no longer be called
+**Delete app** (soft delete). **Correction 2026-12-21:** the HumanOnly change for `delete_app`/`delete_server` (commit `0173333e8`, 2026-11-13) is only on branch `mcpbridge1211` and is **not in `pre-main`**. In `pre-main`, `delete_app`, `delete_server` and `delete_credential` are ordinary write-tier tools; only `create_credential` is HumanOnly. Agents must still never delete: the browser bridge refuses every `delete_*` tool, and outside the browser deleting an app needs the person's explicit yes. Older note: **HumanOnly as of 2026-11-12** — `delete_app` can no longer be called
 by an agent or API key, only a real signed-in TenantAdmin/Admin session.
 
 #### `POST /apps/{id}/publish`
@@ -327,7 +327,7 @@ Request:
 ```
 
 #### `DELETE /apps/{appID}/widgets/{id}`
-**Delete placement (`delete_widget`)** — **available as of 2026-11-12** (soft delete). Params:
+**Delete placement (`delete_widget_placement`; earlier notes call it `delete_widget`)** — **available as of 2026-11-12** (soft delete). **Refused by the Build-with-AI browser bridge**, which blocks every `delete_*` tool (verified 2026-12-21). Params:
 `appID`, `widgetPlacementID` (the `appWidgetID` from `list_widgets_in_app`). Idempotent: re-deleting
 an already-removed or unknown placement reports not-found, not an error. Before this date this tool
 did not exist at all — if you see an older note elsewhere saying it's missing, this supersedes it.

@@ -1,5 +1,18 @@
 # Configure Transitions (Routing & Branching)
 
+> **Correction 2026-12-21 (checked against the backend source).** A transition is a **connection**.
+> The real tool is `add_connection(processThreadVersionId, sourceProcessElementId, sourcePortKey,
+> targetProcessElementId, targetPortKey, connectionTypeId, condition)`; send every key (`null` if
+> unused). `from_node_id`/`to_node_id` → `sourceProcessElementId`/`targetProcessElementId`
+> (int IDs from `add_workflow_node`); `output_port` → `sourcePortKey` (take the names from the node's
+> `outputPortsSchema`, e.g. `loop` has `loop` and `done`); `connectionTypeId`: 1 Standard,
+> 2 Conditional, 3 Loop, 4 Error, 5 Success. `add_node` → `add_workflow_node`, `configure_node` →
+> `update_node_configuration`. There is no `update_transition` (delete and add again) and no
+> `validate_workflow` (read back with `get_workflow`). `delete_transition` → `delete_connection(connectionId)`,
+> which the browser bridge blocks. Reference:
+> [`06-mcp-server-reference.md`](../../Knowledge/WorkflowAgent/06-mcp-server-reference.md).
+
+
 ## Overview
 
 Transitions connect nodes and define the execution path through a workflow.
@@ -178,6 +191,9 @@ add_transition(from_node_id: "join", to_node_id: "finalize")
 
 ## Updating Transitions
 
+> **Correction 2026-12-21:** no `update_transition` tool exists. Outside the browser: `delete_connection` then `add_connection`. Through the browser bridge `delete_connection` is blocked: ask the person to change the edge in the designer, or rebuild the version with `save_workflow`.
+
+
 Change a transition condition:
 
 ```
@@ -189,6 +205,9 @@ update_transition(
 ```
 
 ## Deleting Transitions
+
+> **Correction 2026-12-21:** real tool `delete_connection(connectionId)` (soft delete). Blocked through the browser bridge; there the person deletes the edge in the designer.
+
 
 Remove a transition:
 
@@ -202,6 +221,9 @@ delete_transition(
 This disconnects nodes but doesn't delete the nodes themselves.
 
 ## Validation
+
+> **Correction 2026-12-21:** no `validate_workflow` tool. Call `get_workflow(processThreadId)` and check the edges yourself (every node reached, no dead ends). `save_workflow` runs the server's workflow validator when you save a whole version.
+
 
 After configuring transitions:
 

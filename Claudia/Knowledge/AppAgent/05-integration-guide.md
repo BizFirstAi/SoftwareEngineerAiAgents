@@ -79,7 +79,7 @@ Content-Type: application/json
 | `list_apps` | List all apps | (paging) → returns app array |
 | `get_app` | Get one app details | `appID` → returns full app object |
 | `publish_app` | Publish app (live) | `appID` → returns publish status |
-| `delete_app` | Soft-delete app | `appID` — **HumanOnly as of 2026-11-12: this tool cannot be invoked by an agent (McpAgentWriter) or an API key at all anymore, only a real signed-in TenantAdmin/Admin session. Calling it from an agent returns a denial, not a result — don't retry, tell the human.** |
+| `delete_app` | Soft-delete app | `appID` — **Correction 2026-12-21: not HumanOnly in `pre-main` (that change is only on branch `mcpbridge1211`); the browser bridge still blocks it.** Older note: **HumanOnly as of 2026-11-12: this tool cannot be invoked by an agent (McpAgentWriter) or an API key at all anymore, only a real signed-in TenantAdmin/Admin session. Calling it from an agent returns a denial, not a result — don't retry, tell the human.** |
 
 ### Pages
 

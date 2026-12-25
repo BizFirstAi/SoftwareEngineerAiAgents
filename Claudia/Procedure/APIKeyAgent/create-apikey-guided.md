@@ -1,5 +1,16 @@
 # Create API Key - Guided Walkthrough
 
+> **Correction 2026-12-21 (checked against the code).** Where the screen is: Tenant Administration > People and security > API keys.
+> It opens the Passport admin dashboard, **Access > API keys** (path `/passportadmindashboard/api-keys` on the tenant host). Button **+ Generate API Key**;
+> fields Name (required), Scopes (tick boxes), Expires On (optional). The key is shown once. All API key actions need a TenantAdmin (or Admin) sign-in.
+> - Send a key **only** in the `X-Api-Key` header. Any example here that sends it as `Authorization: Bearer` is wrong.
+> - Keys are 32 random bytes in Base64; only a hash is stored; the list shows an 8-character hex prefix. There is no `sk_dev_` / `sk_prod_` format and no environment inside a key. Example values here are placeholders.
+> - Real scopes are listed in [`API_KEY_SCOPES.md`](../../API_KEY_SCOPES.md) (for example `mcp:servers:read`), not `read` / `write` / `admin` / `execute:workflows`.
+> - Real REST base: `api/v1/iam/api-keys` (`POST list`, `generate`, `revoke`, `rotate`, `validate`, `GET scopes`, ...). Paths such as `/api/apikeys` or `/api/v1/auth/validate` do not exist.
+>   `rotate` does not return the new key, so to replace a key: generate a new one, then revoke the old one.
+> - The agent never creates, types, reads back, shows, stores or puts in a URL a key value. The person does every key step on the screen.
+> - MCP auth (API key, JWT, agent ID + secret), human-only tools and the per-tenant switch: [`MCP_SERVER_CONFIG.md`](../../MCP_SERVER_CONFIG.md).
+
 **Purpose:** Step-by-step user guide to create API key via Passport Admin Dashboard browser UI.
 
 ---
@@ -229,7 +240,7 @@ Display summary:
 │                                         │
 │ Your API Key:                           │
 │ ┌─────────────────────────────────────┐│
-│ │sk_dev_1a2b3c4d5e6f7g8h9i0j1k2l3m4n5││
+│ │{YOUR_API_KEY}││
 │ └─────────────────────────────────────┘│
 │            [Copy to Clipboard]          │
 │                                         │

@@ -1,5 +1,17 @@
 # Runbook — build and verify a real workflow via the Workflow MCP tools
 
+> **Update 2026-12-21 (checked against the backend source).** The server has 13 tools (full table:
+> [`06-mcp-server-reference.md`](../../Knowledge/WorkflowAgent/06-mcp-server-reference.md)); none runs,
+> tests or deploys a workflow, so a run is always the person's step in the designer
+> (**Execute Workflow**), with results in the execution panel or Flow Insights. For a quick build from
+> Claude in Chrome use [`fast-build.md`](../General/fast-build.md) §2. Through the browser bridge,
+> `delete_workflow_node`, `delete_connection`, `attach_node_credential` and `find_credentials` are
+> blocked (any name with `delete_` or `credential`): skip step 8's `find_credentials` there and tell the
+> person which nodes need a credential (`requiresCredentials`). Replies use `processThreadID` /
+> `processThreadVersionID` / `processElementID` / `connectionID` (upper-case ID). Test suites and
+> known Flow Studio defects: [`WorkflowTester`](../../Agents/Testers/WorkflowTester/AGENT.md).
+
+
 Written after the first real end-to-end write-path test of the Workflow MCP module (2026-09-10,
 `..\..\Agents\Testers\WorkflowTester\test-results\sample-workflow-mcp-test\`). That pass found and fixed three real bugs by
 actually building something, not by reading code — this runbook exists so the next agent doing this
@@ -90,6 +102,9 @@ Worked example: LeadFirst→Odoo recreation, project 1094 / thread 1079 / versio
 `Documentation\projects-worflow\leadFirst-to-Odoo\`).
 
 ## Lesson: nodes built through the MCP need their template and connector set (added 2026-09-20)
+
+> **Note 2026-12-21:** `add_workflow_node` now creates the node's paired Connector record in the same call (source: `AddWorkflowNodeTool.cs`), so the designer's Config button works at once. Whether the connector's configuration and the `designer.ui.dataTemplateID` are still empty after the call was not re-checked; keep doing step 1 below. Through the browser bridge, step 2's connector PUT is not an MCP call and is the person's step.
+
 
 Nodes added with add_workflow_node have no designer.ui.dataTemplateID and an empty connector configuration. The first time the workflow is saved in Flow Studio the designer stamps the connector from the LAST template registered for the node code (odoo -> odoo-custom-delete, apify -> apify-key-value-store-get-record), including a wrong resource/operation. To avoid it:
 1. After add_workflow_node, call update_node_configuration with the full configuration plus designer.ui.dataTemplateID (the per-operation template ID) and profileName; use real types (parameters as an array, Odoo fields as an object).

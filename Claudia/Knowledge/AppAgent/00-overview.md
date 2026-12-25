@@ -37,12 +37,23 @@ and [`platform-requests.md`](platform-requests.md) — this is the summary.
 - No scoped, safe `<style>` block for real CSS (hover, `@keyframes`, nested selectors) in every
   deployment. The flat `styleConfiguration.css` escape hatch accepts exactly one declarations block
   per element — no selectors or braces at all.
-- No editing or deleting a widget's own config/content after `create_widget` in every deployment —
-  often means delete-the-app-and-rebuild for a content fix, not an edit.
-- No custom app-level theme (`update_app` has no `theme` param in the deployed build) — apps render
-  on the platform's 19 built-in default color tokens.
-- `publish_app`/a published player link may not be reachable from the browser MCP bridge in every
-  deployment.
+- No editing a widget's own config/content after `create_widget`. A content fix means creating the
+  replacement section and hiding the old placement (`update_widget_placement`, `display:none`).
+  Deleting is not an agent option: the Build using AI bridge refuses every `delete_*` tool
+  (`delete_widget_placement` and `delete_page` exist as MCP tools but are unreachable from the
+  browser; section delete is REST-only), and `delete_app` is an ordinary write tool in `pre-main` (the HumanOnly change is only on branch
+  `mcpbridge1211`), so never call it without the person's explicit yes. Verified 2026-12-21.
+- **App-level theme: use `set_app_theme`** (and `set_page_theme` per page), MCP tools since
+  2026-11-26. `update_app` still has no `theme` param. See
+  [`05-style-and-theme.md`](../../Procedure/AppAgent/05-style-and-theme.md) step 1.
+- **No MCP tool publishes, makes public or maps a domain, by design** (pinned by the backend test
+  `No_tool_can_publish_or_expose_anything_publicly_or_touch_domain_mappings`). Publishing is the
+  user's step in the designer. `get_public_access` and `list_custom_domains` are read-only.
+- **No MCP tool lists templates** (`list_templates` does not exist), so a template ID for
+  `create_app_from_template` must come from the user or the platform owner; see
+  [`template-catalogue.md`](template-catalogue.md).
+- 21 App Studio MCP tools and 25 widget types as of 2026-12-21 (verified in
+  `BizFirst.Ai.Mcp.Tools.AppStudio` source); always trust `listTools()` over any list here.
 - A `form` widget in create/edit mode renders with **no submit button** — no config works around this;
   use `wa.me`/`tel:`/`mailto:` deep links in a content widget for capture instead.
 - New apps are private by default.
@@ -133,4 +144,4 @@ evidence — a professional-looking page is not compliance.
 - [MCP Server Reference](06-mcp-server-reference.md)
 - [Architecture](architecture.md) · [Status/Open Items](STATUS.md) · [Development History](DevelopmentHistoryLog.md)
 - [Design History (visual-editor-design series, design targets)](design/design-and-plan.md)
-- [Procedures](../../../Procedure/AppAgent/README.md)
+- [Procedures](../../Procedure/AppAgent/README.md)

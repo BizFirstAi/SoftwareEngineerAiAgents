@@ -20,6 +20,7 @@ The routing source of truth is each skill's front matter (`use_when`, `do_not_us
 | [`rag-knowledge-expert`](rag-knowledge-expert/SKILL.md) | knowledge collections from documents | agent must answer from user documents | "knowledge expert" |
 | [`digital-assets-media-expert`](digital-assets-media-expert/SKILL.md) | upload logos/images, stock images | files and images | "assets expert" |
 | [`tenant-admin-expert`](tenant-admin-expert/SKILL.md) | users, roles, branding, domain, email setup, API keys | workspace settings | "tenant admin expert" |
+| [`connections-expert`](connections-expert/SKILL.md) | save credentials for outside systems, register database/API/storage servers, see which connections exist (no secret passes through the agent) | a workflow or agent must reach an outside system | "connections expert" |
 | [`blog-expert`](blog-expert/SKILL.md) | write, schedule and publish blog posts, series, tags | a blog or dated articles | "blog expert" |
 | [`newsletter-expert`](newsletter-expert/SKILL.md) | mailing lists, consented imports, issue drafts, submit for human approval (never sends) | emailing subscribers | "newsletter expert" |
 | [`discussions-expert`](discussions-expert/SKILL.md) | comments on content or records, moderation rules, held-comment queue | comment threads | "discussions expert" |

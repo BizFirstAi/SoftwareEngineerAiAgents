@@ -42,7 +42,7 @@ Manages discussion threads attached to records or content, plus container and mo
 
 1. Confirm host and tenant with the user. The user signs in themselves; never ask for or type a password.
 2. Admin app needs a tenant admin role. On 401 or 403, stop and say which role is missing.
-3. One write path: the signed-in browser session in the app that has the screen (Blog or Forum Administration); never read or copy a token from the browser. REST is a reference for engineers with their own API key, not an agent step. No MCP tool creates or moderates; MCP is for held agent comments only.
+3. One write path: the signed-in browser session in the app that has the screen (Blog or Forum Administration); never read or copy a token from the browser. REST is a reference for engineers with their own API key, not an agent step. No MCP tool creates or moderates; MCP is for held agent comments only. Correction 2026-12-22: MCP also serves public reads and agent-read search; `/mcp/blog` and `/mcp/forum` are not reachable from Claude in Chrome today. Exact tools: [`mcp-tools.md`](../../../Knowledge/DiscussionsAgent/mcp-tools.md).
 
 ## Untrusted content
 

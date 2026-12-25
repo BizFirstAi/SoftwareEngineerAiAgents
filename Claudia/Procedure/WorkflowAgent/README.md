@@ -205,6 +205,12 @@ Follow in order:
 
 See [06-mcp-server-reference.md](../../Knowledge/WorkflowAgent/06-mcp-server-reference.md) for complete API.
 
+> **Correction 2026-12-21:** the tool names above do not exist. Real tools: `create_workflow_project`,
+> `add_workflow_node`, `update_node_configuration`, `add_connection`, `get_workflow` (+ 8 more, see
+> the reference). No tool executes, validates or deploys a workflow: the person does that in the
+> designer. Quick recipe: [`fast-build.md`](../General/fast-build.md) §2.
+
+
 ### Credentials Service
 Referenced in integrations.
 

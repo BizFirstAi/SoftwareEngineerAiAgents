@@ -14,7 +14,7 @@ verified_on: 2026-12-21
 
 Platform app: **Entity Manager** (registry `entity-manager`; sidebar: Welcome, Entities; has an in-app Guide page).
 Source: `src/entity-manager/apps/entity-manager-app`. Forms from an entity (CRUD + search, widget): [`EntityManagerAgent`](../../Agents/Builders/EntityManagerAgent/AGENT.md). Defining entities is
-guidance only; MCP/API coverage: TODO verify. Search+edit form over a table: [`create-entity-search-form@agent.md`](../../Procedure/Form/create-entity-search-form@agent.md).
+guidance only: **no MCP server for entities** (verified 2026-12-21), so the person works in the UI while you guide them. Search+edit form over a table: [`create-entity-search-form@agent.md`](../../Procedure/Form/create-entity-search-form@agent.md).
 
 ## When to recommend
 

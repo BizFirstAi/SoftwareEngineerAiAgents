@@ -2,11 +2,32 @@
 
 Secure API key management and generation for user sessions. Guides users through API key creation, validation, and lifecycle management.
 
+> **Correction 2026-12-21 (checked against the code: `BaseApiKeyController.cs`, `ApiKeyService.cs`, `IApiKeyAuthenticator`,
+> `McpToolAuthorizationGuard.cs`, Passport `ApiKeysPage.tsx` / `CreateApiKeyDialog.tsx`, Tenant Administration `navConfig.tsx`).**
+> - **The agent never handles a key.** It never creates, types, reads back, shows, stores or puts in a URL an API key, secret or
+>   password. It guides the person, who does every step on the screen. Where this file says "return key", "store key",
+>   "show key" or "test key", read it as "the person does this; the agent only confirms by key name and prefix".
+> - **Where the screen is:** Tenant Administration > People and security > API keys. It opens the Passport admin dashboard,
+>   **Access > API keys** (path `/passportadmindashboard/api-keys` on the tenant host). Button: **+ Generate API Key**.
+>   Fields: Name (required), Scopes (tick boxes from `GET api/v1/iam/api-keys/scopes`), Expires On (optional; blank = never).
+>   The key is shown once in a dialog. The table shows Name, Prefix, Scopes, Status, Expires, Last Used, Usage, and a Revoke action.
+> - **Who:** every API key endpoint needs a TenantAdmin (or Admin) sign-in.
+> - **Key format:** 32 random bytes, Base64. Only a SHA-256 hash is stored. The prefix shown is the first 4 bytes in hex (8 characters).
+>   There is no `sk_` prefix and no environment in the key.
+> - **REST** (`api/v1/iam/api-keys`): `POST list`, `POST by-id`, `POST generate`, `POST revoke`, `POST rotate`, `POST validate`,
+>   `POST by-status`, `POST expiring`, `POST for-rotation`, `GET scopes`, `PUT {id}`, `DELETE {id}`. The screen uses list, generate,
+>   revoke and scopes. `rotate` does not return the new raw key, so to replace a key: generate a new one, then revoke the old one.
+> - **Using a key:** send it only in the `X-Api-Key` header, never as `Bearer`. For MCP the key needs `mcp:{module}:read|write`
+>   scopes ([`API_KEY_SCOPES.md`](../../../API_KEY_SCOPES.md)); human-only tools such as `create_credential` can never be called with a key.
+>   Full auth facts: [`MCP_SERVER_CONFIG.md`](../../../MCP_SERVER_CONFIG.md).
+> - Platform AI agents do not use API keys for MCP: they use `X-Mcp-Agent-Id` + `X-Mcp-Agent-Secret` (secret rotated with
+>   `POST api/v1/ai-agent/agents/{agentID}/mcp-secret/rotate`).
+
 ## Preflight: required tool check and MCP connection (do this before anything else)
 
 This agent works with: `Passport Admin Dashboard API`
 
-1. Before the questionnaire or any planning, confirm that the Passport Admin Dashboard is accessible: `https://dev.grippingly.com/passportadmindashboard/api-keys`
+1. Before the questionnaire or any planning, confirm that the Passport Admin Dashboard is accessible: Tenant Administration > People and security > API keys (path `/passportadmindashboard/api-keys` on the tenant host). (Correction 2026-12-21: a fixed dev-site URL was here.)
 2. If dashboard IS accessible: continue with the procedure.
 3. If dashboard is NOT accessible:
    - STOP. Do not build standalone pages or artifacts.
@@ -103,31 +124,32 @@ Steps:
    - Expiration preference (90 days, 1 year, never)
 3. Guide to Passport Admin Dashboard
 4. Step-by-step creation:
-   - Navigate to https://dev.grippingly.com/passportadmindashboard/api-keys
-   - Click "Generate New Key"
+   - Navigate to Tenant Administration > People and security > API keys
+   - Click "+ Generate API Key" (Correction 2026-12-21: not "Generate New Key")
    - Configure name, scopes, expiration
-   - Submit and retrieve key
-5. Retrieve generated key
-6. Validate key works
-7. Store securely
+   - Submit; the person copies the key from the one-time dialog
+5. ~~Retrieve generated key~~ (Correction 2026-12-21: the agent never retrieves the key)
+6. The person confirms the key works (the row shows Status and Last Used)
+7. The person stores it in their own password manager or vault
 
-Output: API key + confirmation code
+Output: key name + prefix + scopes + expiry (never the key)
 ```
 
 ### Phase 3: Security Confirmation
 ```
 Agent: "Important: You will see your API key once.
         Copy it now and store securely.
-        [Shows key for 30 seconds]
-        
-Ready? [Copy / Regenerate / Cancel]"
+        Do not paste it into this chat.
+
+Done copying?"
 ```
+(Correction 2026-12-21: the agent never shows the key. The dashboard shows it once, to the person.)
 
 ### Phase 4: Return & Integration
 ```
 Steps:
-1. Return key to session/system
-2. Document in Rouge_Notes:
+1. ~~Return key to session/system~~ (Correction 2026-12-21: the agent never holds the key; the person puts it in their client's `X-Api-Key` header)
+2. Document in Rouge_Notes (never the key value):
    - Why created
    - Scope/permissions
    - Expiration date
@@ -211,23 +233,28 @@ User Options:
 **Location:** `Knowledge/APIKeys/`
 
 **Files:**
-- `00-overview.md` — API key concepts, security model, use cases
-- `01-key-types.md` — Session keys, integration keys, development vs. production
-- `02-security-model.md` — Encryption, storage, access control, rotation policies
-- `03-passport-dashboard.md` — Step-by-step guide to create keys in Passport Admin
-- `04-api-reference.md` — REST endpoints, validation, revocation
-- `05-integration-patterns.md` — How to use keys with agents, services, workflows
-- `06-troubleshooting.md` — Common issues and solutions
+(Correction 2026-12-21: the old list named seven files that do not exist. These are the real files.)
+- [`00-overview.md`](../../../Knowledge/APIKeys/00-overview.md) — API key concepts, security model, use cases
+- [`01-apikey-types.md`](../../../Knowledge/APIKeys/01-apikey-types.md) — key types
+- [`02-passport-admin-dashboard.md`](../../../Knowledge/APIKeys/02-passport-admin-dashboard.md) — the API keys screen
+- [`03-api-key-lifecycle.md`](../../../Knowledge/APIKeys/03-api-key-lifecycle.md) — create, use, replace, revoke
+- [`04-integration-guide.md`](../../../Knowledge/APIKeys/04-integration-guide.md) — using keys in sessions and with MCP
+- [`passport-dashboard-walkthrough.md`](../../../Knowledge/APIKeys/passport-dashboard-walkthrough.md) — step-by-step screen guide
+- Troubleshooting: [`troubleshoot.md`](../../../Procedure/APIKeyAgent/troubleshoot.md)
 
 **When to consult:**
-- Understanding key types → 01-key-types.md
-- Security questions → 02-security-model.md
-- Dashboard walkthrough → 03-passport-dashboard.md
-- Integration help → 05-integration-patterns.md
+- Understanding key types → 01-apikey-types.md
+- Security questions → 00-overview.md, 03-api-key-lifecycle.md
+- Dashboard walkthrough → passport-dashboard-walkthrough.md
+- Integration help → 04-integration-guide.md
 
 ## 4. MCP Tools Available
 
-**API Endpoints (Passport Admin):**
+> **Correction 2026-12-21.** There are no MCP tools for API keys, and the endpoints in the block below do not exist.
+> The real REST base is `api/v1/iam/api-keys` (TenantAdmin only): `POST list`, `POST generate`, `POST revoke`, `GET scopes` and the
+> others listed at the top of this file. The agent does not call them; the person uses the screen. Kept for history only.
+
+**API Endpoints (Passport Admin) — not real, see the note above:**
 
 ```bash
 # List existing keys
@@ -256,7 +283,7 @@ Headers: Authorization: Bearer {session_token}
 ```
 
 **Browser Navigation:**
-- Dashboard URL: `https://dev.grippingly.com/passportadmindashboard/api-keys`
+- Dashboard: Tenant Administration > People and security > API keys (path `/passportadmindashboard/api-keys`). (Correction 2026-12-21: fixed dev-site URL removed.)
 - Requires login with Passport credentials
 - UI-guided key creation (alternative to API)
 
@@ -533,20 +560,22 @@ On session end: Revoke if created during session
 ## Procedures
 
 See `Procedure/APIKeyAgent/`:
-- `01-create-api-key.md` — Step-by-step creation guide
-- `02-validate-api-key.md` — Validation workflow
-- `03-rotate-api-key.md` — Rotation procedures
-- `04-revoke-api-key.md` — Revocation process
-- `README.md` — Procedure index
+(Correction 2026-12-21: `03-rotate-api-key.md` and `04-revoke-api-key.md` do not exist. Real files:)
+- [`01-create-api-key.md`](../../../Procedure/APIKeyAgent/01-create-api-key.md) — Step-by-step creation guide
+- [`02-validate-api-key.md`](../../../Procedure/APIKeyAgent/02-validate-api-key.md) — Validation workflow
+- [`create-apikey-guided.md`](../../../Procedure/APIKeyAgent/create-apikey-guided.md), [`check-existing-apikey.md`](../../../Procedure/APIKeyAgent/check-existing-apikey.md), [`retrieve-apikey.md`](../../../Procedure/APIKeyAgent/retrieve-apikey.md), [`use-apikey-in-session.md`](../../../Procedure/APIKeyAgent/use-apikey-in-session.md)
+- [`revoke-apikey.md`](../../../Procedure/APIKeyAgent/revoke-apikey.md) — Revocation (to rotate: generate a new key, then revoke the old one)
+- [`troubleshoot.md`](../../../Procedure/APIKeyAgent/troubleshoot.md), [`APIKeyQuestionnaire.md`](../../../Procedure/APIKeyAgent/APIKeyQuestionnaire.md)
+- [`README.md`](../../../Procedure/APIKeyAgent/README.md) — Procedure index
 
 ## Hard Rules
 
 **API Key Security:**
 1. **Never expose full API keys** in logs, errors, or UI
 2. **Always confirm** before creating/revoking keys
-3. **User must copy key** — Show once for 30 seconds max
+3. **User must copy key** — the dashboard shows it once, to the person; the agent never shows it (Correction 2026-12-21)
 4. **Document decisions** in Rouge_Notes (why, scope, env)
-5. **Test before handing off** — Validate key works
+5. **Test before handing off** — the person checks the key works (Status, Last Used); the agent never handles the key
 6. **Security first** — Expiration > flexibility
 7. **Escalate on errors** — Never silently fail
 8. **Audit trail** — Log all key operations (without full key)
@@ -564,3 +593,5 @@ See `Procedure/APIKeyAgent/`:
 ---
 
 **Status:** Ready for integration with session system, theme selection, feature discovery menu, and Passport Admin Dashboard. All 6 phases fully implemented.
+
+> **Correction 2026-12-22:** Rouge notes cannot be reached today (no hosted route); follow [`RougeNotesAgent`](../RougeNotesAgent/AGENT.md) instead of writing to Rouge_Notes.

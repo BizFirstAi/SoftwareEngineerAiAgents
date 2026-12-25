@@ -51,6 +51,27 @@ form-scope plugins, `registerFormScopePlugins()`). Only `editable-grid`/`display
 unusable — implemented in `controls-form-actions-react` but **not wired into
 `registerAllControls()`** in the shipping app. Use `grid` instead.
 
+> **Correction 2026-12-21** (checked against `types-js/src/control.types.ts` and
+> `player-components-react/src/controls/ControlRegistry.ts`): `FormControlType` now has **124**
+> names, not 115. No listed type was removed. New since this page was written:
+> - `credential-lookup` (advanced input): dropdown of saved credentials, value is the numeric
+>   credential ID; `config.acceptedCredentialTypes` (e.g. `["DATABASE"]`), `config.allowCreate`.
+>   Registered in the player. Secrets are never read back. Use this, not a plain field, when a
+>   form must point at a credential.
+> - `server-pagination` (other): Prev/Next + "Page N" pager for search forms whose `apiActions`
+>   fetch one server page at a time; `config.resultsControlID` (the grid with the rows), optional
+>   `config.totalControlID`, `config.pageSizeControlID`, `config.defaultPageSize`. Rendered by
+>   `FormField.tsx`.
+> - 7 form-scope plugins from `controls-form-actions-react`: `action-library-plugin`,
+>   `api-actions-plugin`, `cross-field-rules-plugin`, `field-groups-plugin`, `form-context-plugin`,
+>   `form-schema-settings-plugin`, `host-environment-plugin`. No app calls their registration
+>   function (`registerFormActionsControls`) today, same as `editable-grid`/`display-grid`, so
+>   **do not emit them** in generated forms yet.
+> - `user-lookup` is registered in the player but is not in `FormControlType`; it is used as a
+>   `grid` column type. For a top-level field use `user-picker`.
+>
+> No `controls/{type}.md` files exist yet for these new types.
+
 Group = design-time palette category. Pick the narrowest type that fits; fall back to
 `text`/`label` only if nothing else matches.
 

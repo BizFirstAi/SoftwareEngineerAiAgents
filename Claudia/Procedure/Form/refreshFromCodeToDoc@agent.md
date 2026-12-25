@@ -40,7 +40,7 @@ are snapshots from the last build — restate them as "verify this is still true
    "Leave a trail" below).
 
 ## Step 1 — re-scan ground truth (the actual code, not any doc)
-
+> **Correction 2026-12-21:** `src/atlas-form-builder/` is gone; sources are listed in [`atlas-forms-tools-reference.md`](../../Knowledge/Form/mcp-servers/atlas-forms-tools-reference.md) (124 control types in `packages/types-js/src/control.types.ts`).
 - **Control registry**: `C:\BizFirstGO_FI_AI\BizFirstAiStudio\src\atlas-form-builder\src\controls\` —
   the real control-type source of truth. Get the current real list/count yourself; do not carry over
   the "115/113" numbers above without re-deriving them.
@@ -61,7 +61,7 @@ are snapshots from the last build — restate them as "verify this is still true
   value (100ms as of the last build; the second stale spec claimed 5 seconds — this exact number is a
   known trap, re-verify it explicitly rather than assuming it hasn't changed).
 - **RAG chunking mechanics**: `TextChopper.Chop()` in `BizFirst.Ai.Octopus.Abstraction`
-  (`C:\BizFirstGO_FI_AI\BizFirstAI.V21\...`) — confirm the real chunking behavior is still fixed
+  (the internal V21 repo) — confirm the real chunking behavior is still fixed
   1024-character, word-boundary splitting, 12-word overlap, **with no awareness of file or markdown-
   header boundaries**. This is the technical justification for the Tier 2 consolidation strategy below
   — if this mechanism changes (e.g. a future RAG pipeline upgrade adds header-aware chunking), the

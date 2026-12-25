@@ -31,3 +31,7 @@ List count matches the confirmed import, source text is recorded, the user knows
 | Count shows Pending, not subscribed | people start Pending until they confirm | explain; do not mark them confirmed |
 | Count too low | invalid or duplicate rows | report the skipped rows |
 | Quota refusal | 3 imports per hour | wait |
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22: the browser import is on the list page in Audience Manager (`/audience-administration/lists/{listID}`). Agent-added suppression entries are Manual; an admin may remove Manual entries only, at `/audience-administration/suppression`. From Claude in Chrome the MCP tools are not reachable today. Exact parameters: [`mcp-tools.md`](../../Knowledge/NewsletterAgent/mcp-tools.md).

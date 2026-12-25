@@ -1,5 +1,15 @@
 # Deploy Workflow to Production
 
+> **Correction 2026-12-21 (checked against the backend source).** The Workflow MCP server has **no**
+> `validate_workflow`, `deploy_workflow`, `get_workflow_versions`, `update_workflow`,
+> `execute_workflow`, `get_execution_status` or `get_execution_history` tool. Deploying,
+> activating, rolling back and monitoring are the **person's steps** in Flow Studio and Flow
+> Insights. The agent's part: confirm the build with `get_workflow(processThreadId)` (and
+> `list_workflows` shows `isActive` / `isPublished` / `currentVersionID` read-only), give the person
+> this checklist, and record what they confirm. Reference:
+> [`06-mcp-server-reference.md`](../../Knowledge/WorkflowAgent/06-mcp-server-reference.md).
+
+
 ## Prerequisites
 
 - [ ] Workflow passes validation (`validate_workflow`)
@@ -91,6 +101,9 @@ Watch for:
 - [ ] First executions monitored
 
 ## Rollback Procedure
+
+> **Correction 2026-12-21:** person's step in Flow Studio; no MCP tool deactivates a workflow or restores a version.
+
 
 If workflow causes issues:
 

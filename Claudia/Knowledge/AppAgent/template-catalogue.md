@@ -10,6 +10,10 @@ them where possible).
 
 ## Status
 
+**Note 2026-12-21: there is no `list_templates` MCP tool** (21 App Studio tools, none lists
+templates; tracked as P11 in [`platform-requests.md`](platform-requests.md)). Get a real `templateID`
+from the user or the platform owner; never guess one.
+
 **No template IDs below are verified yet.** This table is a placeholder structure — before using it,
 call `list_templates` and fill in real `templateID`s, confirm the page list and content slots per
 template by reading the actual cloned app once, and mark each row `Verified <date>, AppID <id>` once

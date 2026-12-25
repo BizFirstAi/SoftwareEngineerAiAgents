@@ -19,3 +19,4 @@ Procedures every agent follows. Part of the Claudia agent kit; the entry point i
 | [`Procedure/General/ThemeSelectionAgent.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/General/ThemeSelectionAgent.md) | ThemeSelectionAgent — Theme Management Specification |
 | [`Procedure/General/theme-walkthrough.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/General/theme-walkthrough.md) | Theme Selection Step-by-Step Walkthrough |
 | [`Procedure/General/use-page-mcp-bridge.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/General/use-page-mcp-bridge.md) | Use the page's MCP bridge (Claude in Chrome) |
+| [`Procedure/General/fast-build.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Procedure/General/fast-build.md) | Fast build: a website or a workflow in minutes over MCP (exact call order) |

@@ -6,6 +6,8 @@ Knowledge files for FormAgent. Part of the Claudia agent kit; the entry point is
 
 | File | Title |
 |---|---|
+| [`Knowledge/Form/mcp-servers/atlas-forms-tools-reference.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Form/mcp-servers/atlas-forms-tools-reference.md) | Atlas Forms MCP Tools: current reference (15 tools) |
+| [`Knowledge/Form/test-platform-findings.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Form/test-platform-findings.md) | Forms: findings from the BizFirstAI Test Platform |
 | [`Knowledge/Form/atlas-forms-rag/agent/octopus-agent-guidelines.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Form/atlas-forms-rag/agent/octopus-agent-guidelines.md) | Octopus Agent Guidelines — Atlas Forms |
 | [`Knowledge/Form/atlas-forms-rag/agent/ragUploadDesign.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Form/atlas-forms-rag/agent/ragUploadDesign.md) | RAG Upload Design — Getting the Atlas Forms v2 Spec Into the Real Knowledge Base |
 | [`Knowledge/Form/atlas-forms-rag/v2/00-overview.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/Form/atlas-forms-rag/v2/00-overview.md) | Atlas Forms — Schema Overview |

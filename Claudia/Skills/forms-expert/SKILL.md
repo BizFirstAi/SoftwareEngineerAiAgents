@@ -17,7 +17,13 @@ Agent: [`FormAgent`](../../Agents/Builders/FormAgent/AGENT.md) (MCP `BizFirst.Ai
 Knowledge: [`atlas-forms-rag/v2/00-overview.md`](../../Knowledge/Form/atlas-forms-rag/v2/00-overview.md),
 [`common properties`](../../Knowledge/Form/atlas-forms-rag/v2/01-common-properties.md),
 [`conditional logic`](../../Knowledge/Form/atlas-forms-rag/v2/conditional-logic.md),
-controls in `Knowledge/Form/atlas-forms-rag/v2/controls/`. Forms from an Entity Manager entity (CRUD + search, widget; a saved form with DoesSupportWidget on appears in the App Studio Add panel under Forms): [`EntityManagerAgent`](../../Agents/Builders/EntityManagerAgent/AGENT.md). Tester: [`FormTester`](../../Agents/Testers/FormTester/AGENT.md).
+controls in `Knowledge/Form/atlas-forms-rag/v2/controls/`. Forms from an Entity Manager entity (CRUD + search, widget; a saved form with DoesSupportWidget on appears in the App Studio Add panel under Forms): [`EntityManagerAgent`](../../Agents/Builders/EntityManagerAgent/AGENT.md). Tester: [`FormTester`](../../Agents/Testers/FormTester/AGENT.md). Tester: [`FormTester`](../../Agents/Testers/FormTester/AGENT.md).
+AtlasForms MCP tools (on `/mcp`, verified 2026-12-21): `create_form`, `find_forms`, `get_form_schema`,
+`list_form_types`, `list_form_categories`, `add_form_control`, `update_form_control`,
+`remove_form_control`, `reorder_form_controls`, `set_form_enabled`, `create_form_group`,
+`list_form_groups`, `add_form_to_group`, `remove_form_from_group`, `list_form_group_memberships`.
+No submit or test tool. Form Studio's Build using AI page still shows a placeholder GitHub link
+(`REPLACE_ME_form-studio-agent`): ignore it and use `Claudia/AGENTS.md`. It has no MCP bridge.
 
 ## When to recommend
 
@@ -37,7 +43,7 @@ Contact/enquiry, quote request, booking request, signup, feedback, internal data
 2. Create the form with the agreed controls; use exact control type names from `controls/`.
 3. Add validation (email format, required) and a confirmation message.
 4. Place in the site with a `form` widget ([`widgets/form.md`](../../Knowledge/AppAgent/widgets/form.md)). Known limit: create/edit mode shows no submit button in some builds; check the live player.
-5. Submit a test entry; confirm where it arrived.
+5. Ask the person to submit a test entry in the live player (no MCP tool submits); confirm where it arrived.
 
 ## Done looks like
 

@@ -24,6 +24,6 @@ Spaces, Overview, Web address, Audience, Pages tree, New page, Page editor (edit
 
 ## Execution reality
 
-- MCP `docs_*` tools: public reads of published content and knowledge reads only. The tools for proposing edits, reporting issues and submission status are "not served yet". No MCP tool writes documentation.
+- MCP `docs_*` tools: public reads of published content and knowledge reads only. Correction 2026-12-22: the six `docs_*` tools are public reads; the knowledge reads are `search_docs` and `fetch_doc` (agent read, platform agent only). `/mcp/docs` is not reachable from Claude in Chrome today. See [`mcp-tools.md`](mcp-tools.md). The tools for proposing edits, reporting issues and submission status are "not served yet". No MCP tool writes documentation.
 - Write path today: the signed-in browser in the admin app, through its screens only. The agent does not call REST and never reads or copies a sign-in token from the browser. Engineers with their own API key may use `/api/v1/techdocs` (reference only; writes need an `Idempotency-Key` header and metadata edits need `If-Match`).
 - Reading public docs by agent is fine over MCP once published.

@@ -26,6 +26,8 @@ Rule: every noun (thing a user talks about) has exactly one owner skill. Other s
 | visitor feedback form, survey | forms-expert | |
 | users, roles, invitations | tenant-admin-expert | |
 | API key | tenant-admin-expert | |
+| credential (saved sign-in a workflow node, agent or server uses to reach an outside system) | connections-expert | workflow-studio-expert and agent-studio-expert hand over to attach the CredentialID; API keys stay with tenant-admin-expert |
+| registered server (database, API, storage, email connection record in the Server Registry) | connections-expert | workflow-studio-expert points nodes at the ServerID |
 | tenant email server (mail setup for the tenant) | tenant-admin-expert | |
 | domain connection (connect my own domain, host status) | tenant-admin-expert | blog, newsletter, discussions, documentation and forum experts hand off here |
 | tenant branding and billing | tenant-admin-expert | |

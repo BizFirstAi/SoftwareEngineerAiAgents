@@ -18,3 +18,7 @@ Mailbox providers set their own rules and change them. This file gives no numeri
 ## Reading results
 
 Report counts as the report gives them: recipients, delivered, bounced, complaints, unsubscribed, unique clickers, opens. Opens are approximate (mail apps may preload images); say so when quoting them.
+
+## Corrections 2026-12-22
+
+- Correction 2026-12-22: "verified" on an Email Delivery identity means a test message sent through the connection was accepted by the mail server. The app says it does not prove SPF, DKIM or DMARC. So never call a domain authenticated from that flag alone; DNS records belong to tenant-admin-expert.

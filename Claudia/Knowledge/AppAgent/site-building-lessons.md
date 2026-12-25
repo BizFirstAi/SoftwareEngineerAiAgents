@@ -30,7 +30,14 @@ in these docs (see §1).
   error" with no field-level hint. **Verified** 2026-10-xx, AppID 1122. Not confirmed one way or the
   other on the AppID 1121 build; check your own tool's error behavior if `create_widget` fails
   immediately with no useful message.
-- **Update 2026-11-12: `delete_widget` and `delete_section` are now real tools, including through the
+- **Correction 2026-12-21 (supersedes the 2026-11-12 note below):** the current MCP tool is
+  `delete_widget_placement(appID, widgetPlacementID)`, a soft delete of the placement only. There is
+  no `delete_section` MCP tool; section delete is a REST endpoint only. The rewritten Build-with-AI
+  bridge (`agentMcpBridge.ts`, Dec 2026) blocks **every** `delete_*`/`destroy_*`/`purge_*` tool with
+  no carve-out, so **through the bridge, hide with `display:none`** (`update_widget_placement`) and
+  build the replacement. `delete_app` is an ordinary write tool in `pre-main` (see the correction
+  below); never call it without the person's explicit yes.
+- **Update 2026-11-12 (outdated, see correction above): `delete_widget` and `delete_section` are now real tools, including through the
   Build-with-AI bridge** (both soft-delete; `delete_section` cascades to every widget in the section).
   The browser bridge's own blocklist used to match `delete_widget`/`delete_section` by the same
   `^delete_` regex that blocks `delete_app`/`delete_page`/`delete_server` — that was a bug (the
@@ -45,7 +52,11 @@ in these docs (see §1).
   hide-workaround is still the right move for a content EDIT, just not for a delete anymore. Plan
   content before creating widgets. (A separate, earlier `tools/list` check, 2026-09-18, also found no
   `update_widget_definition` and no `theme` param on `update_app` — consistent with the above.)
-- **`delete_app` and `delete_server` are now HumanOnly (2026-11-12)** — reclassified from the ordinary
+  **2026-12-21 check of the backend source:** still no `publish_app` (no MCP tool may publish, by
+  design), `update_section_style` or `update_widget_definition`; the app theme now exists as the
+  separate tools `set_app_theme` / `set_page_theme`.
+- **Correction 2026-12-21:** the HumanOnly change for `delete_app`/`delete_server` (commit `0173333e8`, 2026-11-13) is only on branch `mcpbridge1211` and is **not in `pre-main`**. In `pre-main`, `delete_app`, `delete_server` and `delete_credential` are ordinary write-tier tools; only `create_credential` is HumanOnly. Agents must still never delete: the browser bridge refuses every `delete_*` tool, and outside the browser deleting an app needs the person's explicit yes.
+- **(Outdated, see correction above) `delete_app` and `delete_server` are now HumanOnly (2026-11-12)** — reclassified from the ordinary
   Write tier to a tier that is structurally unreachable from an agent or API key, same tier
   `create_credential` already used. Calling either from an agent will be denied; this is intentional,
   not a bug to work around.
@@ -100,6 +111,7 @@ instead. Deleting a widget or section is no longer missing (2026-11-12) — use 
     `backgroundImage` (including `linear-gradient(...), url(...)`), `backgroundSize`, `backgroundPosition`,
     `minHeight`, `color`, `textAlign`, `fontSize`, `letterSpacing`, `textShadow`, `border`, `borderTop`,
     `borderBottom`, `borderRadius`, `boxShadow`, `overflow`, `marginTop`, `marginBottom`, `verticalAlign`.
+  - Verified 2026-12-25 (AppID 1529, hard-reloaded Player): `lineHeight` on the placement applies and cascades to `p`/`li` (`1.75` gave 24.5 px on 14 px text). `fontSize` on the placement does NOT reach `p`, `li` or `h1`: they stay 14 px and 28 px.
   - Verified NOT effective: `justifyContent` on the nav (menu stayed left-aligned); heading font size
     cannot be enlarged through the container (`fontSize` on a hero only slightly affected `h1`).
   - The separate raw `widgetContainer.css` string field is weaker still: it accepts exactly ONE flat
@@ -145,6 +157,8 @@ Widgets in a section stack vertically and there is no grid or wrapper widget. Fa
 `page-navigation` with `configuration {"orientation":"horizontal"}` replaces the fixed bars and reads
 `--color-bg-secondary`, `--color-text-secondary`, `--color-bg-tertiary`, `--color-text-primary`,
 `--color-border`. Set them through `widgetContainer.css`.
+
+**Link text colour (checked 2026-12-23 against `ThemeDerivation.cs` / `AppThemeTokenCatalog.cs` and a real build, AppID 1528):** the menu's link text also follows the app theme's `text-muted` token. `set_app_theme` never derives or contrast-corrects `text-muted` (only `text`/`bg`, `text`/`bg-panel`, `button-text`/`button-bg` and `text-inverse`/`color-primary` are checked), so it stays at the dark-theme default `#9a9ab0`. On a light page that is 2.5:1 and the nav is hard to read. Always pass `text-muted` in `set_app_theme` when the background is light.
 
 **CORRECTED and FULLY LIVE-VERIFIED 2026-11-26: `create_page` has NO `showInMenu` parameter at all —
 confirmed both in source (`CreatePageTool.cs`) and by a live `listTools()` call** (its real schema has
@@ -242,8 +256,7 @@ ends up with two menus).
 
 ## 8. Palette library (per industry)
 
-No MCP tool lets AppAgent set an app-level theme (§1), so these are hand-applied per widget placement
-via the `style` keys in §2 — not a shortcut around that limit, just a starting point so the agent
+Use these as the colours you pass to `set_app_theme` (§1; send `color-primary`, `bg`, `text` and `text-muted`), and where a placement needs its own colour, apply them through the `style` keys in §2. They are a starting point so the agent
 isn't guessing colors from scratch. Pick one by default based on the user's stated industry/audience;
 use the user's own colors instead if they volunteer them (don't override a stated preference).
 

@@ -12,11 +12,13 @@ verified_on: 2026-12-21
 
 # RAG / Knowledge Expert
 
-Platform apps: **Knowledge App** (registry `knowledge-app`; page: Collections, collection detail with members)
+Platform apps: **Knowledge App** (registry `knowledge-app`; routes `/knowledge-collections` and `/knowledge-collections/:id`, collection detail with members)
 and **Document Manager** (`document-manager`) for the files. Source: `src/doc-app/apps/knowledge-app`.
 Design background for retrieval: [`ragUploadDesign.md`](../../Knowledge/Form/atlas-forms-rag/agent/ragUploadDesign.md),
 [`workflow-creation-rag-design.md`](../../Knowledge/WorkflowAgent/workflow-creation-rag-design.md). No dedicated
-agent; MCP coverage for collections: TODO verify.
+agent. MCP is **read-only search** (verified 2026-12-21): `/mcp/knowledge` with `search_knowledge` and
+`fetch_knowledge_item`, over public content in collections marked for global search. No tool creates
+collections or uploads documents: the person does that in the UI.
 
 ## When to recommend
 
@@ -47,3 +49,5 @@ Collection with documents in ready state, test answers match the documents, agen
 - Remove sensitive documents the agent should not reveal; check visibility.
 - Scanned PDFs may not extract text: ask for text versions if answers are empty.
 - Keep documents current; stale answers are the top complaint.
+
+Read-only search over `/mcp/knowledge` (verified agent only, not from Chrome): [`KnowledgeSearchAgent`](../../Agents/Builders/KnowledgeSearchAgent/AGENT.md). All MCP servers, tiers and switches: [`mcp-servers-catalogue.md`](../../Knowledge/General/mcp-servers-catalogue.md) (verified 2026-12-22).

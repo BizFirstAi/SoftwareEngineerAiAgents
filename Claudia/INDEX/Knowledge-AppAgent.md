@@ -6,6 +6,7 @@ Knowledge files for AppAgent. Part of the Claudia agent kit; the entry point is 
 
 | File | Title |
 |---|---|
+| [`Knowledge/AppAgent/test-platform-findings.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/test-platform-findings.md) | App Studio: findings from the BizFirstAI Test Platform |
 | [`Knowledge/AppAgent/00-overview.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/00-overview.md) | AppAgent — Overview & Role |
 | [`Knowledge/AppAgent/01-app-model.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/01-app-model.md) | App Studio — Core Data Model & API |
 | [`Knowledge/AppAgent/02-widget-types.md`](https://raw.githubusercontent.com/BizFirstAi/SoftwareEngineerAiAgents/main/Claudia/Knowledge/AppAgent/02-widget-types.md) | Widget Types Reference Index |

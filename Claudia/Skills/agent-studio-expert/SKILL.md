@@ -4,8 +4,8 @@ description: Helps create and configure AI agents in Agent Studio (agents, teams
 kind: skill
 version: 1.0.0
 status: beta
-use_when: ["make a chatbot for my site", "create an AI agent", "build an assistant", "make an AI helper", "set up an agent team", "add an MCP server or API tool", "add a credential for an agent"]
-do_not_use_when: ["answer from my documents -> rag-knowledge-expert", "automate a task -> workflow-studio-expert"]
+use_when: ["make a chatbot for my site", "create an AI agent", "build an assistant", "make an AI helper", "set up an agent team", "add an MCP server or API tool"]
+do_not_use_when: ["answer from my documents -> rag-knowledge-expert", "automate a task -> workflow-studio-expert", "save a credential or secret -> connections-expert"]
 hand_off_to: ["rag-knowledge-expert", "workflow-studio-expert"]
 verified_on: 2026-12-21
 ---
@@ -14,9 +14,12 @@ verified_on: 2026-12-21
 
 Platform app: **Agent Studio** (registry key `octopus-admin`, source `src/octopus/apps/octopus-admin`).
 Sidebar pages (verified): AI agents, Agent teams, MCP servers, MCP server groups, MCP tools,
-AI functions, Credentials, Agent browser.
-No dedicated Claudia agent or knowledge folder exists yet: this skill is guidance only. MCP coverage
-for creating agents: TODO verify. Credentials: [`CredentialAgent`](../../Agents/Builders/CredentialAgent/README.md).
+AI functions, Credentials, Agent browser. Since Dec 2026 the sidebar is grouped into folders (Agents,
+Tools & functions, Security, Settings) with a Welcome page and "Offered MCP tools".
+No dedicated Claudia agent or knowledge folder exists yet: this skill is guidance only. **No MCP tool
+creates or edits agents** (verified 2026-12-21: the Octopus MCP has only `invoke_octopus_agent`), so
+the person creates the agent in the UI while you guide them. Agent Studio's Build using AI page
+(`/build-with-ai?from=<route>`) has no MCP bridge. Credentials: [`CredentialAgent`](../../Agents/Builders/CredentialAgent/README.md).
 Servers/tools background: [`Knowledge/Servers`](../../Knowledge/Servers/00-overview.md).
 
 ## When to recommend
@@ -48,3 +51,5 @@ Agent saved; 3 test answers judged good by the user; out-of-scope question handl
 - Never put secrets in agent instructions; use Credentials.
 - Do not promise abilities the attached tools do not give.
 - Teams are for several agents with a leader; do not suggest unless the user needs it.
+
+Run an existing agent over MCP: [`Knowledge/OctopusAgent/mcp-tools.md`](../../Knowledge/OctopusAgent/mcp-tools.md) (signed-in person only). All MCP servers, tiers and switches: [`mcp-servers-catalogue.md`](../../Knowledge/General/mcp-servers-catalogue.md) (verified 2026-12-22).

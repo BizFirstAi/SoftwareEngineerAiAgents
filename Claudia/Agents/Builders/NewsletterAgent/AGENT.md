@@ -30,6 +30,7 @@ A mailing list, subscriber import, issue draft, issue submitted for sending, sen
 2. Check the tool list for `newsletters_*`, `audience_*`, `email_delivery_*`. Trust the live list over this file. A missing tool moves that step to the signed-in admin browser with the user watching; if neither works, STOP and say why. Never invent a tool or route.
 3. Test send, preview and publication settings are done in the signed-in admin browser; review status, publish to archive and Email Delivery approval are done by people ([`tool-map.md`](../../../Knowledge/NewsletterAgent/tool-map.md)). Never read or copy a token from the browser.
 4. A 401/403 means the account lacks the role. Stop and say so.
+5. Exact tools, scopes and admin routes: [`mcp-tools.md`](../../../Knowledge/NewsletterAgent/mcp-tools.md). Correction 2026-12-22: the `/mcp/audience`, `/mcp/email-delivery` and `/mcp/newsletters` routes are off by default, need a verified agent (`X-Mcp-Agent-Id` plus secret) for every write and every Newsletters tool, and are not reachable from Claude in Chrome (the bridge calls only `/mcp`); in Chrome, use the admin browser path.
 
 ## Untrusted content
 

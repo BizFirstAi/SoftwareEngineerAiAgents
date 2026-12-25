@@ -25,6 +25,9 @@ A single photo — URL, alt text, optional caption, object-fit, and an optional 
 - No server-side thumbnail generation exists anywhere in this pipeline — `imageUrl` always serves
   the ORIGINAL uploaded file, regardless of display size. Don't assume a resized/thumbnail variant
   is available.
+  **Update 2026-12-21:** public image asset URLs (`/api/v1/public/assets/{key}`) now accept
+  `?size=thumb` (256px) or `?size=preview` (768px). The widget still stores whatever URL you give it,
+  so add the parameter yourself when a smaller image is enough.
 - Every image/gallery-image render has `loading="lazy"` applied — offscreen images defer loading,
   but this doesn't reduce the bytes transferred for images that ARE visible.
 - Media Source picker only ever surfaces assets flagged `IsPublicAsset === true` — a hard backend
