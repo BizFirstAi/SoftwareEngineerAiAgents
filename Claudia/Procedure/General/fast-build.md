@@ -35,7 +35,7 @@ contact?" Use only facts the person gives; never invent testimonials, prices or 
 | 6 | `update_page(appID, pageID, null, null, null, showInMenu: true, menuLabel, displayOrder: n, isDefault: <Home?>)` per page | `create_page` leaves pages out of the menu |
 | 7 | `create_widget(appID, "page-navigation", "Menu", "{\"orientation\":\"horizontal\"}", "header", appPageID: null)` | site-wide (`null` page); replaces the fixed menu bars; its own five `--color-*` variables are **not** set by `set_app_theme` (the tool says so), but its link text **does** follow the theme's `text-muted`; so seed `text-muted` in step 3, then check the link colour in the Player (see "Check before you report") |
 | 8 | `create_widget(appID, "content", "<Page> hero", "{\"content\":\"<html>\",\"format\":\"html\"}", "main", appPageID: <pageID>)` per page section | plain HTML only: **no `<style>`, no `allowScripts`** (rejected) |
-| 9 | `update_widget_placement(appID, widgetPlacementID: <appWidgetID>, styleConfiguration: "{…camelCase…}", widgetStyle: null, widgetCss: null, displayOrder: n, showInNav: null, navPosition: null)` | padding/background per section; values may not contain `{ } @` |
+| 9 | `update_widget_placement(appID, widgetPlacementID: <appWidgetID>, styleConfiguration: "{…camelCase…}", widgetStyle: null, widgetCss: null, displayOrder: n, showInNav: null, navPosition: null)` | padding/background per section; values may not contain `{ } @`. Add `lineHeight: "1.75"` to text sections (it cascades; checked 2026-12-25). `fontSize` on the placement does **not** reach `p`, `li` or `h1` (they stay 14 px / 28 px), so don't rely on it for bigger text |
 | 10 | Footer: one `content` widget in `"footer"`, `appPageID: null` | contact deep links `tel:` / `mailto:` |
 | 11 | `list_pages(appID)`, `list_widgets_in_app(appID)` | read back; fix anything missing |
 
@@ -49,6 +49,7 @@ each page.
   should stack, the menu should collapse to a hamburger, and nothing should scroll sideways.
 - Text contrast on every background: read the computed colour of the nav links, a body paragraph and a
   caption on each page, and compare with the background (4.5:1 for normal text). Do not judge by eye.
+- If the Player stays on "Loading…", test the backend (`https://localhost:10001/`) before suspecting sign-in or the build: a hung backend looks the same.
 - A hero on every page, sections that alternate `bg` and `bg-panel`, and every `displayOrder` set.
 - Any fact the person did not give (address, phone, email, hours, prices) is shown as a visible
   placeholder such as "[add phone]", and you list those placeholders in your report.

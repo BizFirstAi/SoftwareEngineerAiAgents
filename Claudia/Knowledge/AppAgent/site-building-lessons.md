@@ -111,6 +111,7 @@ instead. Deleting a widget or section is no longer missing (2026-11-12) — use 
     `backgroundImage` (including `linear-gradient(...), url(...)`), `backgroundSize`, `backgroundPosition`,
     `minHeight`, `color`, `textAlign`, `fontSize`, `letterSpacing`, `textShadow`, `border`, `borderTop`,
     `borderBottom`, `borderRadius`, `boxShadow`, `overflow`, `marginTop`, `marginBottom`, `verticalAlign`.
+  - Verified 2026-12-25 (AppID 1529, hard-reloaded Player): `lineHeight` on the placement applies and cascades to `p`/`li` (`1.75` gave 24.5 px on 14 px text). `fontSize` on the placement does NOT reach `p`, `li` or `h1`: they stay 14 px and 28 px.
   - Verified NOT effective: `justifyContent` on the nav (menu stayed left-aligned); heading font size
     cannot be enlarged through the container (`fontSize` on a hero only slightly affected `h1`).
   - The separate raw `widgetContainer.css` string field is weaker still: it accepts exactly ONE flat
