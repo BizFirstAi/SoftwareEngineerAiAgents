@@ -230,7 +230,7 @@ verified facts). Tools are called by name through MCP, not as raw REST paths.
 |---|---|---|
 | `create_project_with_app` | Create Project + auto-created App | `name`, `description`, `projectTypeID: 20` → `projectID`, `appID` |
 | `update_app` | Set app code/name/description | `appID`, `appCode`, `name`, `description` — no `theme` param; use `set_app_theme` |
-| `set_app_theme` / `set_page_theme` | App-wide / one-page `--app-var-*` palette | `appID` (+`pageID`), `theme` JSON of short keys (`{"color-primary":"#006994"}`), `strict?` — derives the rest and fixes WCAG AA contrast; relay its `adjustments` |
+| `set_app_theme` / `set_page_theme` | App-wide / one-page `--app-var-*` palette | `appID` (+`pageID`), `theme` JSON of short keys (`{"color-primary":"#006994"}`), `strict?` — derives the rest and fixes the text/bg, text/bg-panel, button and primary pairs to WCAG AA; **it does not derive or fix `text-muted`** (default `#9a9ab0`, 2.5:1 on light), so always send `text-muted` on a light theme; relay its `adjustments` |
 | `create_page` | Add page to app | `appID`, `name`, `title`, `slug` → `pageID` |
 | `create_section` | Add a layout section | `appID`, `sectionName`, `region?` (header|left|right|main|footer), `isPrimaryContentSection?` → `sectionName` — **must exist before any `create_widget` references its `sectionName`** |
 | `create_widget` | Place a widget in a section | `appID`, `widgetType`, `name`, `sectionName`, `configuration`, `appPageID?` → `widgetID`, `appWidgetID`. Rejects `allowScripts` and `<style>` in content. **`configuration` is a JSON STRING, not an object. `appPageID: null` = site-wide; any other value scopes to one page, including on header/footer regions.** |
