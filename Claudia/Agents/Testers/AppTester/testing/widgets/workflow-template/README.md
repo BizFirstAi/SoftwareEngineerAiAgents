@@ -11,13 +11,13 @@ Chat Now."
 Binds to one real ExecutionTemplate (defined in Flow Studio / WorkDesk) via an
 `executionTemplateID`, and renders a card showing that agent's name/description/icon with either an
 **Execute** button (one-shot run) or a **Chat Now** button — which one shows depends on the bound
-template's own **Type**, not something you configure on the widget itself.
+template's own **Type**. The widget's config can hide the Execute button and relabel the buttons, but it cannot change which kind of button a template gets.
 
-**Chat Now is an intentional full-page redirect, not an inline window.** Clicking it navigates the
-whole browser tab to ChatDesk (a separate app) for that ExecutionTemplate — this is by design (a
-locked decision, not a bug), not a chat window opening in place. Don't report "Chat Now doesn't
-open a chat panel here" as a bug — verify instead that it actually navigates to ChatDesk and that
-ChatDesk opens the right agent/template.
+**Where Chat Now opens depends on the widget's `chatDisplayMode`.** The default is `sidebar`: ChatDesk
+(a separate app) opens in a right-hand panel on the same page. `same-window` navigates the whole
+tab to ChatDesk, and `new-window` opens a popup (if the browser blocks the popup, it must fall back
+to the sidebar). Check the widget's actual `chatDisplayMode` before judging the result, and verify in
+every mode that ChatDesk opens the right agent/template.
 
 ## 2. How to add one
 
@@ -39,8 +39,9 @@ the ID. Use the Toolbox path above instead unless you have a specific reason not
   input needed — a real "Executed successfully — no input needed" message, (b) the execution
   suspends for input — the real Form/Chat window renders **inline, right there, synchronously**
   (new — see §6), or (c) it fails — a real visible error, not a silent swallow.
-- [ ] Click **Chat Now** — confirm it navigates the whole tab to ChatDesk for the right agent (see
-  §1 — this is a full-page redirect by design, not an inline window).
+- [ ] Click **Chat Now** — confirm ChatDesk opens for the right agent in the place `chatDisplayMode`
+  says (sidebar by default; see §1). Repeat for `same-window` and `new-window`, including a blocked
+  popup falling back to the sidebar.
 - [ ] Click the **Executions** button/link — confirm a real history popover opens showing past runs
   for this template (status, time, error if any) — see §6.
 - [ ] Edit an existing Workflow Agent widget — confirm you can rebind it to a different
@@ -89,3 +90,9 @@ the ID. Use the Toolbox path above instead unless you have a specific reason not
   form/chat, confirm the reply actually goes through (this uses real authenticated submission — a
   known bug where replies silently failed due to a wrong/unauthenticated URL was found and fixed
   this session, so a regression here would be a high-priority report).
+- [ ] **Result placement**: `resultDisplayMode` `selector` (default) shows the run's status and any Form/Chat inline in the widget; `modal` shows them in an overlay. `formDisplayPosition` (`widget`, `modal`, `right-sidebar`), when set, wins for the Form/Chat shown when a run pauses for input.
+- [ ] **Button options**: set `showExecuteButton` to false — the Execute button disappears from the card but Chat Now and the Executions button are unaffected. Set `executeButtonLabel` / `executionsLabel` — the text changes; an empty value falls back to "Execute" / "Executions". Set `showExecutions` to false — the Executions button and its list both disappear.
+- [ ] **Card appearance**: try each `appearance` value (`card`, `inline`, `minimal`, `banner`, `compact`, `outlined`, `custom`) — layout changes, text stays readable in light and dark themes, and it merges into the page. A missing or unknown value must render the original `card`.
+- [ ] **Custom appearance**: with `appearance: "custom"`, a `customTemplate` using `{title} {description} {icon} {button} {executions}` renders those parts. Try `<script>`, `<style>`, `<iframe>`, `<a href>`, `<img>`, an `onclick=` attribute and a `style=` attribute — none of them may take effect, and no network request may be made from the template. A `customClassName` with odd characters keeps only names that start with a letter or `_` and use letters, digits, `_` and `-` (max 12 names).
+- [ ] **Chat display mode**: `chatDisplayMode` is `sidebar` (default), `same-window` or `new-window`; an unknown value acts as `sidebar`.
+- [ ] **Shared chrome**: with a `chrome` object, header, footer, image and container show only when `showHeader` / `showFooter` / `enableContainer` are `true` (they are never turned on just because a title or image exists). With no `chrome` key the widget looks exactly as it did before.
